@@ -1,0 +1,53 @@
+\section{Fitting a hierarchy to every large torus}\label{sec:r2}
+
+Consider one coordinate circle. At each scale the construction replaces an interval by an ordered string of shorter intervals. The numbers of two types in the string obey a unimodular recursion. One linear combination grows like length. The other decays at exactly the reciprocal rate, so after multiplying by a transverse area it still grows. That second combination controls the free energy cost of fitting the period.
+
+We begin with two independent copies, one per sign. Write $H_+,H_-$ for their Hamiltonians. In this intermediate version the perturbation is a tensor sum of separate perturbations, and the writer uses the appropriate copy. The final material has both choices in one alphabet. The sign used in a comparison can depend on the side length. Neither local rule does.
+
+Write $b$ for a large integer specified in \Aref{r3}. Put
+\begin{equation*}
+\lambda+\lambda^{-1}=b,\quad \lambda>1,\quad p=\lambda^{-1},
+\qquad d(A)=1-p,\quad d(B)=-p .
+\end{equation*}
+An $A$ gives $b-1$ children, a $B$ gives $b$. Exactly one child is $A$ in each case. Its position is in a distinguished internal slice described below. The rest are $B$. Types are copied transversely on each axis. The operator on single-axis functions is
+\begin{equation*}
+S=\begin{pmatrix}1&b-2\\1&b-1\end{pmatrix},\qquad
+l_j=S^j{\bf1},\quad Sd=p d .
+\end{equation*}
+In particular $\det S=1$. The lengths of the cells in level-$j$ units are $v_j=l_j/\lambda^j$ and are $1+O(1/b)$ uniformly. Indeed $w={\bf1}-d/(\lambda-p)$ satisfies $Sw=\lambda w$. A block covers its prescribed physical lengths exactly. Use the max norm, and half-open cells for integration.
+
+For sign $e=\pm1$ put $d_e=e d$. On an ordinary cell with type triple $x$, the three signed quantities are
+\begin{equation*}
+D_{j,a}(x)=p^j d_e(x_a)\prod_{a'\ne a}l_j(x_{a'}),\qquad a=1,2,3.\tag{2}\label{eq:r2}
+\end{equation*}
+Each is additive under inflation. It integrates the signed count $p^j d_e$ of an interval over its transverse \textbf{physical} area. Its absolute value per cell is at most $C\lambda^j$. On any completely inflated line of physical length $L$ the sum before transverse integration is $e(n_A-pL)$ for an integer $n_A$.
+
+Use the sign of the nearest integer to $pL$ minus $pL$. Then
+\begin{equation*}
+r=\|pL\|_{\mathbb R/\mathbb Z}\in(0,1/2),\qquad
+r\ge 1/((b+1)L).
+\end{equation*}
+The lower bound follows from the nonzero integer $(n_A-pL)(n_A-\lambda L)$. The material contains both signs. Choosing one is a rule for writing and reading.
+
+\textbf{Terminal words.} For each sign choose a rational $\rho_e$ with $e(\rho_e-p)$ between $\lambda^{-26}$ and $2\lambda^{-26}$. Dyadic precision $O(\log b)$ suffices. Use circular terminal words with a transversely copied potential $u$ in $[0,2]$ on the denominator mesh of $\rho_e$. Require along each axis
+\begin{equation*}
+e(1_A-\rho_e)\ge u_{\rm next}-u .
+\end{equation*}
+An intact run of $n$ terminal cells has signed sum at least $\lambda^{-26} n-2$. A complete cycle has no endpoint loss. For the witness choose the $A$ indicators as successive differences of $\lfloor i n_A/n\rfloor$. Every subinterval has discrepancy at most one from its mean, including across a seam. For $a_i=e(1_{A_i}-\rho_e)$ with nonnegative period sum put
+\[
+ u_i=\max_{0\le m\le n}\Big(-\sum_{j=0}^{m-1}a_{i+j}\Big).
+\]
+Longer runs cannot improve this value. Thus $0\le u_i\le1$ and $u_i\ge u_{i+1}-a_i$. The potential is a terminal field, independent for each axis. Terminal cells have no CSS data, have marker one and otherwise fixed padding.
+
+\textbf{Fitting.} Set
+\begin{equation*}
+k=\lfloor\tfrac12\log_\lambda(L/r)\rfloor-10,\qquad
+m_j=L/\lambda^j,\quad V_j=m_j^3,\quad m_*=m_k.
+\end{equation*}
+Then $m_*\ge\lambda^{10}/\sqrt{b+1}$ and $m_*\le C_b\lambda^k$. Also
+\begin{equation*}
+\lambda^{-22}<r\lambda^{2k}/L\le\lambda^{-20}.\tag{3}\label{eq:r3}
+\end{equation*}
+Pull back the count row $(n_A,L-n_A)$ by $S^{-k}$, with $n_A$ the nearest integer. The result is integral. Its sum $n$ equals $m_*+O(r\lambda^k/b)$ by the formula for $w$. Its signed excess is $r\lambda^k$. Thus both entries are positive and the signed excess per interval is between $\lambda^{-22}/2$ and $2\lambda^{-20}$, below $\min(p,1-p)$ and above the terminal threshold. Take the distributed word just described in each direction. It inflates to the desired torus. The total \eqref{eq:r2} in \textbf{each} direction is $r L^2$ at all stages. This is the comparison configuration, with its lower thermal insertions summed later.
+
+The reason for the two signs is a scalar inequality. If $z\in r+\mathbb Z$, $0<r\le1/2$, and $z\ge -a$ with $a\ge0$, then $z\ge r-2a$. For $z=r-n<0$ use $n\le 2(n-r)$. A single preferred sign with residue arbitrarily close to one has no such uniform inequality.

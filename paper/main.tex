@@ -1,0 +1,102 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{bm}
+\usepackage{graphicx}
+
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={Superpolynomial passive quantum memory in commuting spin systems},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cen}{\mathrm{Z}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\pin}{\mathsf P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\D}[2]{D(#1\Vert #2)}
+\newcommand{\Db}{\mathfrak D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\definecolor{sea}{HTML}{086861}
+\definecolor{rust}{HTML}{AD411C}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newif\iflimitsincluded
+\limitsincludedtrue
+\newcommand{\DM}{Douglas and Mghirbi}
+\newcommand{\TT}[1]{\textup{#1}}
+\newcommand{\Aref}[1]{\hyperref[sec:#1]{\S\ref*{sec:#1}}}
+
+\title{\vspace{-1.6em}Superpolynomial passive quantum memory\\in commuting spin systems\\[.3em]
+\small Impossible in two dimensions, possible in three and undecidable from rational tables\\under complete local Davies--Metropolis noise at fixed positive temperature}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can matter preserve a qubit against heat as a magnet preserves a bit? For bounded finite-range commuting spins at fixed positive temperature under complete local Davies--Metropolis noise with a fixed rate scale, three is the least dimension allowing superpolynomial storage. At fixed Bell fidelity above one half, a qubit in a two-dimensional sample of $N$ sites lasts at most $O(N)$ time for any write and $O(1)$ for a thermal write, which sends the maximally mixed input to the exact Gibbs state. In three dimensions one crystal stores a growing register this way for stretched-exponential time on every sufficiently large cubic torus at inverse temperatures $1\le\beta\le2$. Small Hermitian changes of prescribed range repeated everywhere preserve this guarantee for Gibbs-stationary Markov dynamics with exponential spatial bounds. For this design and an earlier one tuned to a single temperature, arbitrarily weak periodic fields bound thermal-write lifetimes by a constant on large multiples of the period under a dissipation floor. For the balanced material at $1\le\beta\le2$, small bounded iid changes of prescribed range give a diverging lower bound on storage time with high probability under per-centre dynamical bounds. Even at $\beta=1$, no algorithm decides superpolynomial thermal-write storage from a rational commuting table at a fixed rational threshold strictly between one half and one. The reduction uses exact cancellations and allows the site dimension to grow.
+\end{abstract}
+\begin{center}\small\begin{minipage}{.93\linewidth}\centering
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).
+\par\medskip\phantomsection\label{archive}Archive and programs: doi:10.5281/zenodo.25206124.
+This manuscript was first deposited there on 14~December~2026.
+\end{minipage}\end{center}
+\noindent{\small\textit{Keywords}\quad passive quantum memory, self-correction, Gibbs states, Davies noise, undecidability\par
+\noindent\textit{2020 MSC}\quad 81P45, 81P50, 82B20, 82C10, 03D35\par}
+\clearpage
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.43em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{landscape}
+\input{intervals}
+\input{local}
+\input{repair}
+\input{accounts}
+\input{selection}
+\input{channels}
+\input{material}
+\input{register}
+\input{bank}
+\input{computation}
+\input{lifetime}
+\input{boolean}
+\iflimitsincluded
+\input{pattern}
+\input{pinning}
+\input{disorder}
+\fi
+\input{discussion}
+\appendix
+\input{imports}
+\input{programs}
+\input{references}
+\end{document}

@@ -1,0 +1,17 @@
+\section{What remains open}\label{open}
+
+Three dimensions suffice because a fluctuating classical pattern can choose a quantum code locally. A change to the pattern is itself a thermal event. Any proposed explanation of the storage time must therefore control changes of code as well as errors within one code. The exact thermal write is one way to ask this question without supplying an unusually cold sample. It can require detailed knowledge of the Gibbs state. The theorem gives no efficient preparation algorithm for that state.
+
+The local dimensions are enormous. Even the small exponent in Theorem~\ref{B} depends on a dilation chosen after the range of the perturbation. The uniform perturbation theorem concerns changes repeated at every site. Requiring tolerance of an arbitrary local change at every site separately is stronger. Exact frequency resolution presents a further issue for noncommuting interactions, since a local coupling can acquire extended frequency components \cite[Theorem 17.1]{crystal}.
+
+\iflimitsincluded
+The weak fields exploit a layout which can end, with no continuing quantum memory at the end. The balanced construction of \cite[\S13]{crystal} has no terminal mode. A perfect periodic reference for that rule would have all its periods divisible by arbitrarily high powers of the dilation, by repeated recognition. Thus it escapes these two criteria. Its lifetime under general spatial perturbations is unknown. The independent-disorder result is a lower bound. For example the iid law concentrated at zero on the interval crystal retains the stretched-exponential time of Theorem~\ref{B}.
+
+Can one fixed uniform three-dimensional material protect a qubit against every sufficiently weak local imperfection? For thermal writes under the dissipation floor the periodic fields rule out such an all-sides guarantee for the tuned and interval designs at $\beta=1$. The question for general uniform materials stays open.
+\fi
+
+The reduction uses exact equality of syndrome ranks and exact sign cancellations. It gives no open set of undecidable instances and no sharp unrestricted arithmetical classification. Fixing the onsite dimension as well as the range and strength would pose a different decision problem. In the plane the lifetime for arbitrary preparation may still grow inside the linear bound, and the noncommuting case is open.
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The work combined mathematical derivation and language-model assistance with finite computation. We separated the local change of quantum coordinates from the probability estimates, kept the signed costs explicit through the summation over defects, and compared both channel bounds with the same Bell experiment. For the discrete rules we used exact arithmetic, independent evaluations of local cases and deliberate changes to the rules to test whether the checks distinguish them. The thermodynamic estimates and the reduction from halting are mathematical arguments. The finite computations have the scope specified in Appendix~\ref{programs}.

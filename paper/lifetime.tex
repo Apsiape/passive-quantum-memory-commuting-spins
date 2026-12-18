@@ -1,0 +1,134 @@
+\section{Storage and loss for one machine}\label{sec:single}
+
+We prove Theorem~\ref{C}. In the nonhalting case the controller leaves a spin symmetry. In the halting case even a tiny asymmetry suffices, because the onset size in the decision problem may depend on the machine.
+
+\subsection{Nonhalting inputs}\label{sec:u5}
+
+\subsubsection{Summing the spin walls}\label{sec:u5.1}
+
+We check \eqref{eq:u2} directly. There is a minor periodicity issue when replacing spin walls by a gas of connected sets. For fixed $\xi$, divide the spin sum by two and regard a wall configuration as a binary gradient on bonds. All have even sums around squares, and zero periods. A box pays $b_i$ if and only if some internal bond is in the wall. Enlarge the bond adjacency to include bonds in the same possible box as well as bonds on a common square. It has bounded degree. A component of a gradient has even square sums. If it has fewer than $\epsilon_0 L$ bonds for a sufficiently small fixed $\epsilon_0>0$, it has zero periods by the box argument in \Aref{u4}. Disjoint nonadjacent such components with even square sums give a gradient in every combination.
+
+Use only these small components as polymers with adjacency exclusion. A component $D$ has activity
+\begin{equation*}
+z_D(\xi)=
+\exp\left[-\beta D_s|D|-\sum_{i:C_i\ {\rm has\ an\ internal\ bond\ in}\ D} b_i\right]
+\ \le e^{-D_s|D|}.\tag{U16}\label{eq:u7}
+\end{equation*}
+Tests in \eqref{eq:u7} read only local full records. Omitting the period constraint and allowing the larger components gives an upper bound on the true spin sum divided by two. The ratio of that upper bound to the small gas is at most
+$\exp(\sum_{|D|\ge\epsilon_0 L}e^{-D_s|D|})\le 1+CN e^{-cL}$,
+using the connected-set count and dropping exclusions against large components. The small gas is a lower bound. This comparison is uniform \textbf{before} normalizing over bank records.
+
+The logarithm of the small gas satisfies \eqref{eq:u2} with arbitrarily large prescribed $A$ on choosing $D_s$ last. To recall the estimate, a template for an activity, including data lookups, paths and adjacency buffer, has at most $C_2|D|$ sites. There are at most $C_3^m$ possibilities of size $m$ reaching a site. Weight the suprema by $\exp((A C_2+2)m)$ and choose $D_s$ so the resulting local sum is much smaller than $e^{-A}/C_2$. In the formal connected logarithm the absolute alternating sum over connected subgraphs of an incompatibility graph is bounded by its number of spanning trees. For example assign to a graph its greedy spanning tree in fixed edge order. All further edges allowed for that tree form a Boolean interval, so the signed sum for the tree has modulus at most one. Root at a member reaching the tested site. Summing unordered children exponentiates their total rooted weight, at most $|D|$ in the exponent by induction using the adjacency buffer. This pays for the tree sum, with the logarithm's factorial cancelling the labellings. The strict slack gives absolute convergence on a disk beyond unit activity scale and identifies the logarithm by exponentiation from zero. Use unions of buffered supports. This also works for winding clusters in the log. The resulting functions are translation invariant. Thus the bank lemma applies, with a further $O(Ne^{-cL})$ probability error. In particular there is no perturbative comparison costing $\exp(cN)$.
+
+\subsubsection{Writing and recovery}\label{sec:u5.2}
+
+Use $m_0$ independent copies of the wrapped two-sign bank at each site with summed Hamiltonian. Take $m_0$ fixed so
+\begin{equation*}
+1-\tfrac34\,2^{-m_0}>f_* .
+\end{equation*}
+The bath is the full basis on the \textbf{combined site}. Independence is used only for the initial thermal state. Select the size-appropriate constituent in each copy by the arithmetic of \Aref{r2}. In the virtual representation choose the first such constituent passing the spin-only plus test of \Aref{u4}. If there is none, reject. Otherwise use its bank decoder on $P$, rejecting if that fails. This defines a partial algebra $\Pi(X)$ by direct sum with zero on rejection. Transport it by $U$ to the physical space. Write $P_{\rm use}=\Pi(I)$.
+
+All choices are in direct sums over classical labels and full virtual signs. The thermal state is scalar there, so on acceptance it factors as $I/2$ times a multiplicity state. In particular $\Pi$ commutes with $\sigma$. The decoder extracts the qubit, returning $I/2$ on rejection. A channel preparing from an independent thermal sample swaps the input with the accepted factor and discards the old contents, leaving the rejected branch as it was. Equivalently generate the mixture of accepted multiplicity states with the input qubit, plus the rejected substate times the input trace. This is a channel with \textbf{exact} thermal mean. It needs no retained label. At $t=0$
+\begin{equation*}
+F(0)=\tfrac14+\tfrac34\operatorname{Tr}\sigma P_{\rm use}
+\ge 1-\tfrac34\,2^{-m_0}-o(1).
+\end{equation*}
+
+Take $r=\lfloor L^\kappa\rfloor$ in \Aref{u4} with $0<\kappa<\min(\nu,1)$. Except on a subspace of weight $O(e^{-cL^{a'}})$ for some $a'>0$, every selected-sign spin test is stable under a fixed-radius edit, every plus choice has minus components of diameter $O(r)$, and all the corresponding bank records are good. These are properties of classical data and virtual records. Bounds \eqref{eq:u1}, \eqref{eq:u6}, \eqref{eq:u7} and \Aref{u4} give the claim by a finite union, without assuming conditional independence of the two tests. Denote this good projection in physical space by $G'$. Then
+\begin{equation*}
+[B,\Pi(X)]G'=0\tag{U17}\label{eq:u8}
+\end{equation*}
+for every fixed-radius edit needed in the generator.
+
+For precision, fix input and output classical data of the edit. The selection remains unchanged. If no constituent is selected both partial actions vanish. For a selected constituent the two controlled unitaries cancel on unchanged remote minus components, so the virtual edit there is supported in a ball of radius $O(r+1)$ by \Aref{u3}. This reasoning holds even if the other copies have macroscopic minus components. Take matrix coefficients on all unselected factors. To apply \eqref{eq:u1} between two specified letter strings, retain the changed local letter matrix units and take the desired block of the commutator. The other letters agree and $\pi$ is block diagonal in them. Even a coefficient chosen using the entire two classical strings is then an instance of the local matrix identity for that block. Thus \eqref{eq:u1} applies also to target rejection and off-diagonal syndrome blocks. This proves \eqref{eq:u8}.
+
+For $\|X\|\le1$, \eqref{eq:u8} on the local products in each Lindblad summand and its Hamiltonian part gives
+\begin{equation*}
+\|\mathcal L\Pi(X)\|_{2,\sigma}\le CN\sqrt{\operatorname{Tr}\sigma(I-G')},
+\qquad \|Y\|_{2,\sigma}^2=\operatorname{Tr}\sigma Y^\dagger Y .
+\end{equation*}
+Indeed each local summand vanishes on the right of $G'$, by moving the observable past the right factors there and using unitality. Its operator norm is bounded. The adjoint evolution contracts this weighted norm by the unital Schwarz inequality and stationarity. Integrating gives the same bound times $t$ on drift. For a traceless Pauli $X$, the decoded observable is $\Pi(X)$ and the encoded $X/2$ is $\sigma\Pi(X)$. In the Bell expansion weighted Cauchy--Schwarz bounds each change of correlation by this drift. A smaller positive exponent $\eta$ gives $F(t)>f_*$ throughout the requested stretched exponential. This proves the positive direction at fixed threshold. The constant rejection probability is deliberate. This reduction does not assert error tending to zero.
+
+\subsection{Halting inputs and all thermal encoders}\label{sec:u6}
+
+We work on the \textbf{physical} system. For a typical classical string every plus island in every constituent of every copy has the slice bound $C\log L$ from \Aref{u4}. Call such strings regular, and write $\varepsilon_L=o(1)$ for the exceptional Gibbs probability. This event does not constrain any quantum signs. The classical marginal agrees in the two representations. In a regular string all quantum checks split into two classes.
+
+\begin{itemize}
+\item Within a minus region the common eigenbasis can be a product, $X$ basis on $A$, $Z$ basis on $B$.
+\item Plus checks are entirely inside single plus islands. On each, extend the commuting Pauli rows to a maximal commuting Pauli list on its qubits. Spare or unused qubits can be treated individually. Such a list has a rank-one joint basis, by extending an isotropic binary subspace one vector at a time until it has half the symplectic dimension, then using the trace of the joint projectors.
+\end{itemize}
+
+There are no checks left joining these classes. Classical register projections together with these bases, and any energy eigenbasis in exceptional strings, define a rank-one pinching $\mathcal D$ on the material that fixes $\sigma$.
+
+\subsubsection{A cost bound for dephasing}\label{sec:u6.1}
+
+Include identity on the reference throughout. Put $\tau=I_R/2\otimes\sigma$ and
+\begin{equation*}
+\mathcal C(Z)=\sum_{x,\alpha}\|[B_{x\alpha},Z]\|_{2,\tau}^2 .
+\end{equation*}
+For some fixed polynomial $P_0$, with $P_{\rm reg}$ the regular-string projection,
+\begin{equation*}
+\big\|(Z-\mathcal D Z)P_{\rm reg}\big\|_{2,\tau}^2\le P_0(L)\mathcal C(Z).\tag{U18}\label{eq:u9}
+\end{equation*}
+First pinch the classical registers in the site basis, obtaining $Z_0$. These commuting orthogonal projections in weighted operator space cost at most the sum of their squared errors. Each site error is bounded by the sum of squared commutators with its classical one-letter projections, by decomposing columns. All these onsite tests, and each individual physical one-slot Pauli below, are bounded in the commutator sum up to fixed constants by expansion in the complete basis. The number of registers at a site is fixed for the table. Moreover the classical pinching commutes with commutation by any fixed quantum Pauli and is contractive, so we may estimate the following costs on $Z_0$.
+
+Within any regular string $c$ let $\sigma_c$ be its normalized quantum Gibbs state and use $\tau_c=I_R/2\otimes\sigma_c$. For each Pauli $T$ of the commuting completion, its conjugation is an involutive isometry in this norm. The projection averaging it with identity has squared error $\|[T,Z_{0,c}]\|_{2,\tau_c}^2/4$. The projections commute and their product is the quantum pinching. It remains to compare the long $T$'s with one-slot operations.
+
+Order the slots of the island in consecutive first-coordinate slices of the lifted enclosure, breaking ties arbitrarily. Write $T$ as a product in that order, ignoring phases and identity factors. For every partial product $T'$ along the order,
+\begin{equation*}
+T'\sigma_c T'^\dagger\ \le\ \exp(C r)\,\sigma_c,
+\qquad r=C_1\log L .\tag{U19}\label{eq:u10}
+\end{equation*}
+Indeed away from a bounded number of slices about the moving cut, a check sees either the full $T$ or identity, so it commutes. The enclosure is much smaller than the period, and no enabled homogeneous row crosses to a different island. The incomplete slice also has $O(r)$ sites. Only $O(r)$ rows can change sign by bounded incidence. The conjugated Hamiltonian and the old one commute and differ in norm by $O(r)$, proving \eqref{eq:u10}. The single-slot tests in the other regions are even simpler.
+
+Expand $[T,Z_{0,c}]$ by the product rule, choosing the order so the factors on the right are the partial products in \eqref{eq:u10}. Left unitaries cost nothing. By Cauchy--Schwarz the squared commutator costs at most
+\begin{equation*}
+(\#\text{slots}) e^{Cr}\sum_{j\ {\rm in}\ T}
+\|[T_j,Z_{0,c}]\|_{2,\tau_c}^2
+\end{equation*}
+with $T_j$ the one-slot Pauli. There are $O(N)$ generators and $O(N)$ slots. Replace the selected one-slot terms by a sum over all slots and all three Paulis, then sum with the probabilities of the strings. This avoids any exponential count of conditional bases. Since $e^{Cr}$ is polynomial, this and the first pinching prove \eqref{eq:u9}. This step is why an upper bound on diameter alone of order $\log L$ would have been less useful.
+
+\subsubsection{Dissipation and the exact Gibbs mean}\label{sec:u6.2}
+
+Let $\rho_u=({\rm id}\otimes T_u E)(\Phi)$ and $Z_u=\rho_u\tau^{-1}$. For every allowed write,
+\begin{equation*}
+0\le \rho_0\le 4\tau,\qquad
+\|Z_0^{\rm in}\|_{2,\tau}^2=\operatorname{Tr}\rho_0\tau^{-1}\rho_0\le4,
+\quad Z_0^{\rm in}=\rho_0\tau^{-1}.
+\end{equation*}
+For the first bound pinch the two reference blocks at cost a factor two by Cauchy--Schwarz, and each diagonal block is bounded by their sum $\sigma$. The norm bound follows by applying the first inequality to the sandwiched density. Here $Z_0^{\rm in}$ distinguishes the initial density ratio from the pinched matrix of \Aref{u6.1}.
+
+For the Davies generator the ratio $Z_u$ evolves by the Heisenberg dissipator with Hamiltonian term $-i[H,Z_u]$. This follows by moving $\tau$ to the right in each jump term, using $\tau B_\omega^\dagger=e^{-\beta\omega}B_\omega^\dagger\tau$ and pairing the rates. Thus
+\begin{equation*}
+-\frac{d}{du}\|Z_u\|_{2,\tau}^2
+=\sum_{x,\alpha,\omega}\min(1,e^{\beta\omega})
+\|[B_\omega,Z_u]\|_{2,\tau}^2
+\ge c\,\mathcal C(Z_u).\tag{U20}\label{eq:u11}
+\end{equation*}
+The identity follows by applying stationarity to the generator on $Z^\dagger Z$ and subtracting the two product terms. The inequality sums the bounded list of frequencies of each onsite operator using the rate floor. No logarithm of a singular state is necessary.
+
+Since the pinching projections commute with $\tau$, $\mathcal D\rho_u=(\mathcal D Z_u)\tau$. This is a separable state between reference and material. Factoring out $\sqrt\tau$ twice, \eqref{eq:u9} on regular columns and the norm bound on the remaining columns give
+\begin{equation*}
+\|\rho_u-\mathcal D\rho_u\|_1
+\le \sqrt{P_0(L)\mathcal C(Z_u)}+ 2\sqrt{\varepsilon_L}.
+\end{equation*}
+In the last term use that $I-\mathcal D$ is an orthogonal projection in the weighted norm. Some $u\in[0,t]$ has $\mathcal C(Z_u)\le4/(ct)$ by \eqref{eq:u11}. Further evolution and any final decoder are system channels. Separable states have Bell overlap at most $1/2$, by first checking product vectors. Hence
+\begin{equation*}
+F(t)\le\tfrac12+2\sqrt{\varepsilon_L}
++2\sqrt{P_0(L)/(ct)} .\tag{U21}\label{eq:u12}
+\end{equation*}
+A sufficiently large polynomial time proves the negative branch, including for coherent encoders spanning classical strings and arbitrary joint use of all copies. The proof requires no mixing estimate for the classical magnet or for the computational fields.
+
+\subsection{Degrees and uniformity}\label{sec:u7}
+
+The finite construction of \Aref{u2} and \Aref{u3} translates one and the same list everywhere. In particular it never queries $L$, a halting time or a designated origin. The register choice in \Aref{u5} belongs to the channels allowed by the question. All energies and matrix entries are rational by \eqref{eq:u5}, the Pauli form and the bank construction above. The classical sign expectation uses $\tanh\beta$ only in the proof. All inverse temperatures in the given interval use the same padding bound, worst-case coupling constants and geometric estimates. The two signs, finitely many copies, and the controller alphabets can all be included at one primitive site.
+
+The complement of blank-input halting is $\Pi^0_1$-complete. Explicitly for any computable predicate $R(x,n)$, build the machine that searches successive $n$ for a false $R(x,n)$, halting exactly when it finds one. This supplies the many-one reductions for both tests. Even the promise between the two quantitative conclusions in \Aref{r1} is undecidable. For a decidable syntax family take machine indices $i$ in a total numbering and append a free classical register of dimension $i+2$ to the canonical table, with its dimension visible in the syntax. One can instead factor out the fixed bank dimension and try all indices up to the site dimension, regenerating the finite tables and comparing canonical strings. Membership is decidable, and an inverse index is computable on the image. The extra register is harmless by \eqref{eq:u8} with spectator coefficients and by including it in the classical pinching. Thus on this family the yes sets are exactly $\Pi^0_1$-complete. No uniform separation of yes and no images inside a bounded, fixed-dimensional parameter space is claimed.
+
+For the unrestricted problem one can recover the upper bounds directly. The optimized minimum Bell overlap $G_L(T)$ is a computable real at finite size. Use real algebraic spectra, projections and frequency equalities, compute the finite matrix exponentials with error bounds, and mesh time using a generator norm. Compact channel Choi constraints are semialgebraic. Approximate the target $\sigma$ by a rational Hermitian trace-one matrix to accuracy $a/3$ and allow $2a/3$ error in Frobenius norm. Every exact pair is allowed. If the relaxed mean is $\sigma'$, mix the encoder with weight $z$ with the replacement state $\sigma+(1-z)(\sigma-\sigma')/z$. This is positive for $a/z$ below a computable positive lower bound for $\lambda_{\min}(\sigma)$, enforces the exact target and costs at most $z$ in fidelity. Take $z\to0$ with $a/z\to0$. Rational approximation of the objective on bounded boxes and real closed field optimization now give both bounds. With non-strict thresholds the last tests are co-c.e., so
+\begin{equation*}
+\forall d\ \exists n\ \forall L\ge n\quad G_L(L^d)\ge f_*
+\quad\text{and}\quad
+\exists k,n\ \forall L\ge n\quad G_L(\exp(L^{1/k}))\ge f_*
+\end{equation*}
+give the stated $\Pi^0_3,\Sigma^0_2$ upper bounds. The construction so far detects the existence of \textbf{one} finite witness. In particular it does not implement the changing size quantifiers needed to prove these upper bounds sharp. For strict success the finite test $G_L(T)>f_*$ is c.e. The corresponding upper bounds are $\Pi^0_4$ and $\Sigma^0_3$. Both reductions have strict slack. No equality test for a general computable real is being assumed.

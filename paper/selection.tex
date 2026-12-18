@@ -1,0 +1,116 @@
+\section{Finding a terminal grid or an earlier clean grid}\label{sec:r6}
+
+All probabilities here are under the positive auxiliary law in \Aref{r5} for the selected sign. Write
+\begin{equation*}
+{\cal D}_{j,a}=D^{\rm live}_{j,a}+\sum_{i<j}Z_{i,a},\qquad
+W_j=B_j+s^j h_j,\qquad U_* = g^k V_k .
+\end{equation*}
+The signed sums may combine different levels at the same spatial position. Each contribution is recorded at the level where it stopped.
+
+\subsection{Cancellation of the area term}\label{sec:r6.1}
+
+Consider almost every axial line in a fixed direction. Begin with its microscopic count in the residual history, assigning an arbitrary type at the initial holes. At each step add the stopped sum to the live sum. Telescoping \eqref{eq:r8} gives a line function $z$ at stage $j$ within an error of a member of $r+\mathbb Z$, with integrated absolute error $\le C_b B_j$. Its integrated negative part is at most $C_b(B_j+\lambda^j h_j)$ by the run and continuation bounds in \Aref{r4.2}. If $z_0\in r+\mathbb Z$ is that initial count, then
+\begin{equation*}
+(r-z)_+\le 2(-z_0)_+ + |z-z_0|\le 2(-z)_+ +3|z-z_0|.
+\end{equation*}
+Consequently for each axis
+\begin{equation*}
+\int(r-z)_+\le C_b W_j,\qquad {\cal D}_{j,a}\ge rL^2-C_b W_j .\tag{13}\label{eq:r13}
+\end{equation*}
+Transverse integration in this display is in physical area. In \eqref{eq:r9} replacing all $c_{i,a}$ by $c_{j,a}$ costs at most $C_b\sum_{i<j} t_i$, by \eqref{eq:r2},\eqref{eq:r10}. This is paid by a fraction of $K_0T_j$. Take $D_0$ large enough to absorb $C_b F W_j$ with room left. In particular
+\begin{equation*}
+-\sum_a c_{j,a}{\cal D}_{j,a}\le
+-R_j+C_b F W_j - (F/2)\sum_a({\cal D}_{j,a}-rL^2)_+,\qquad
+R_j=rL^2\sum_a c_{j,a}.\tag{14}\label{eq:r14}
+\end{equation*}
+
+For any fixed integer $d_0'$ and $j=k-d_0'$ with $d_0'\ge0$, the witness of \Aref{r2} inflated to $j$ gives, for the normalized sum $\mathcal Z_j$,
+\begin{equation*}
+\log\mathcal Z_j\ \ge\ -R_j-C_b U_* - C_b V_j .\tag{15}\label{eq:r15}
+\end{equation*}
+Indeed there are no gaps, the trace is at least one by CSS positivity, and the marker total is $g^{k-j}n^3$. Use \eqref{eq:r10} for the other terms. This record includes the entire lower insertion logarithm. The constant on $U_*$ is independent of $d_0'$. This independence matters below.
+
+Count all ordinary corners and labels in $O(V_j)$ bins at cost $C_b(1+j)V_j$ in the log, including the regular bank dimension. Their complement fixes the shapes. Bound the tail and short terms before the decoration sums, absorbing the marked remainder by the negative marker energy. Use \eqref{eq:r11} and \eqref{eq:r14}. For some $c_b>0$ one obtains
+\begin{equation*}
+\begin{gathered}
+\log\sum_{X_j}{\rm wt}_j(X_j)\exp\!\left\{c_b\left[
+W_j+T_j+g^j M_j+2^j\sum_G P_\partial(G)
++\sum_a({\cal D}_{j,a}-rL^2)_+\right]\right\}
+\\ \le -R_j+C_b(1+j)V_j .\end{gathered}\tag{16}\label{eq:r16}
+\end{equation*}
+This is a tilted \textbf{sum}, so it applies to the geometrical budget of a randomly chosen $X_j$. The $h$ in \eqref{eq:r13} and in the tilt is for the classical holes, whereas $P_\partial$ is for ordinary gaps.
+
+Choose a fixed large integer $d_0'$ later and put $j_0=k-d_0'$. Since $(1+j_0)V_{j_0}=o(U_*)$, \eqref{eq:r15}--\eqref{eq:r16} show that, except with probability $C e^{-cU_*}$, the bracket in \eqref{eq:r16} at $j_0$ is bounded by $C_* U_*$, with $C_*$ independent of the chosen fixed offset. We work on this event. The total old stopped signed amount in absolute value is at most
+\begin{equation*}
+C (\lambda/g)^{j_0} T_{j_0}
+\le C C_* (g/\lambda)^{d_0'}\lambda^k V_k.\tag{17}\label{eq:r17}
+\end{equation*}
+By \eqref{eq:r3}, $rL^2\ge\lambda^{-22}\lambda^k V_k$. Choose the offset large enough that \eqref{eq:r17} is below $rL^2/10$, and also that
+\begin{equation*}
+\operatorname{vol}(E_{j_0})/V_{j_0}
+\le M_{j_0}/V_{j_0}\le C_*(g/\lambda^3)^{d_0'} <1/100 .\tag{18}\label{eq:r18}
+\end{equation*}
+Take the offset at least two. Both choices are size independent. In particular each live signed sum at $j_0$ is at least $0.8rL^2$ for large $L$ by \eqref{eq:r13}, since $U_*=o(rL^2)$.
+
+\subsection{Locating a comparison scale}\label{sec:r6.2}
+
+Let $j_1=k+14$. If $m_*$ is below a sufficiently large \textbf{fixed} threshold $M_*$, then $U_*\le M_*^3g^k=o(2^{j_0})$. The boundary term in \eqref{eq:r16} precludes any proper nonempty ordinary gap set at $j_0$, and \eqref{eq:r18} with its bound on $M_{j_0}$ excludes full gaps. We already have a clean ordinary grid. This case covers extremely close rational approximations.
+
+Otherwise choose $M_*$ large enough that every test through $j_1$ fits. Follow the \textbf{actual} record from $j_0$. By \eqref{eq:r7}, including its repair convention,
+\begin{equation*}
+h_i\le C_b U_* s^{-i},\qquad
+h_i/m_i^2=o(1),\qquad j_0\le i\le j_1 .\tag{19}\label{eq:r19}
+\end{equation*}
+For the second inequality use $m_*\le C_b\lambda^k$ and $g\lambda<s$. All offsets here are fixed. In this range a colour (terminal, active, missing) occupies all but $C m_i h_i$ volume. In fact its indicator changes only at the hole boundary. The $L^1$ variation estimate follows by joining two uniform random points by three axial segments. The probability of a boundary hit on a segment is at most $C h_i/m_i^2$ by projecting a unit net. Multiplying by $V_i$ gives the claim. When the hole fraction is small, the predominant colour is active or terminal. If active is predominant, the next hole fraction is still small, since only the old holes, terminal minority and a fixed block collar about the old boundary can fail to project. Quantitatively this costs at most $C_b m_i h_i$ child volume by packing and \Aref{r4}. Start with \eqref{eq:r18}. The same estimates hold if a repair is needed before the projection.
+
+At some $H\in[j_0,j_1]$ the predominant colour must be terminal. Otherwise the integrated contribution of all additionally stopped cells before $j_1$ is at most
+\begin{equation*}
+C_b\sum_{i=j_0}^{j_1-1}\lambda^i m_i h_i=o(rL^2),
+\end{equation*}
+by \eqref{eq:r19}, \eqref{eq:r3} and the fixed offsets. Repair and projection errors satisfy the same bound by \eqref{eq:r8}. The remaining live amount at $j_1$ is at most $C\lambda^{j_1} V_{j_1}\le C\lambda^{-6}rL^2$, contradicting the lower bound at $j_0$. Here the last $C$ is an absolute packing constant since $v_j$ is uniformly near one. This argument allows arbitrary intervening isolated insertions. It has not conditioned the measure at $H$ on an earlier test.
+
+\subsection{Comparison to three intact lines}\label{sec:r6.3}
+
+We now prove that at any of these finitely many $H$, the joint event of predominant terminal mode, $h_H$ satisfying \eqref{eq:r19}, and \textbf{some ordinary gap} has probability at most $Ce^{-c g^k}$. This separate estimate avoids any use of a Markov property of the successive records. Put $m'=m_H$ and $h'=h_H$. The exceptional case of an entirely missing classical packing is excluded by predominance.
+
+First discard cases with $W_H>\delta_1 L^2$ or $\sum_a({\cal D}_{H,a}-rL^2)_+>\delta_1 L^2$, for a sufficiently small fixed $\delta_1>0$. For $H>k$ the witness \eqref{eq:r15} may be unavailable at $H$, so a normalization detail is needed. \textbf{One must use a comparison at the same stage.} The following split handles that issue.
+
+Use \eqref{eq:r16} at $H$ whether or not a full terminal grid of side $L$ with signed sum $r$ on each axis exists there. From level $k$ to $H$ the common factors removed per unit of total rescaled volume have log bounded by $C_b$ at each step, by the bounded sources and stable tensors of \Aref{r5}. The partition sums before division are identical. Hence
+\begin{equation*}
+|\log\mathcal Z_H-\log\mathcal Z_k|\le C_b V_k,\qquad
+|R_H-R_k|\le C_b\lambda^{-k}rL^2\le C_b V_k
+\end{equation*}
+for $H>k$. In particular \eqref{eq:r15} with a changed constant holds throughout the finite band, whether or not a grid exists at $H$. Thus \eqref{eq:r16} discards the stated cases with probability $Ce^{-c L^2}$ since $U_*+(1+H)V_H=o(L^2)$. This use of common factors relies on retaining the signed component separately rather than absorbing it into the volume pressure.
+
+In each axial direction all but $O(h'/m'^2)$ of the lines are entirely terminal. Indeed lines avoiding the hole boundary have constant mode, and nonterminal volume is $O(m'h')$. On a full terminal line the \textbf{live} sum is in $r+\mathbb Z$ and positive, hence at least $r$. All but a small fixed fraction of those lines have sum exactly $r$. To see this, let $z$ include all stopped contributions as in \eqref{eq:r13}. Its integrated positive excess over $r$ is at most $\delta_1 L^2+C_b W_H$, by \eqref{eq:r13} and the retained total. The old stopped negative parts cost at most $C_b B_H$. A live excess of at least one is thus possible on measure at most $(1+C_b)\delta_1 L^2$. Take $\delta_1$ small. We have a set of relative measure at least $1/2$ of full lines of exactly the required charge in each direction.
+
+There is a choice of three such lines for which the terminal product grid $Y$ differs from the classical packing on volume at most $C_b m' h'$ in current units, counting also a fixed collar of the differing cells. Here are details of the comparison. At a point in terminal mode compare the axial field, including the physical interval endpoints and the copied potential, to that on a uniform parallel line at the same axial coordinate. Join transversely by two coordinate segments. In a filled terminal component these data are constant along either segment. Averaged over the point and the comparison line the chance of failure is at most $C h'/m'^2$ by the same projection bound as above. Conditioning the comparison line to be in the retained half costs a factor at most two. Choose the lines independently and sum the errors, including the minority volume. Outside that set the three interval records agree, hence the product cell and basic terminal data agree. To count whole cells one can compare the triple of endpoints and data throughout each intersection. If an old terminal cell has even one agreeing interior point, it is exactly that product cell, with the same basic fields. All other old cells are wholly discrepant. The same holds for product cells, counting holes as discrepant. Packing bounds their number and the cost of fixed collars, including overlaps. This proves the claim. Even when $h'=0$ the construction is valid and gives the identical classical array. A marker or counter not specified by the three terminal words would require a different argument here.
+
+The product grid is admissible at $H$ by deterministic inflation, with nonzero clean trace. Its ordinary weight includes the lower-level gases and is evaluated at $H$. Divide by this weight \textbf{before} summing over candidate grids. The ideal signed contribution is exactly $-R_H$. By \eqref{eq:r13}--\eqref{eq:r14} the possible gain of the competitor costs a fraction of the historical and current classical reserves and of $K_0 T_H$. The ordinary marker, short terms and regular trace differ at a cost in log at most
+\begin{equation*}
+C_b(1+K)g^H m'h' + C K g^H M_H + C_b g^H M_H .
+\end{equation*}
+For the second term $C$ is a packing constant independent of $b$, since missing markers are counted on cells themselves. The last $C_b$ is independent of $K$. In this comparison the clean terminal grid has no live qubits. The regular bank of a competitor is trivial on matching terminal interiors, and cut registers are already included in \eqref{eq:r11}. The tail on both arrays has absolute value at most $C_b V_H e^{-\delta_0 a_H}$. It is harmless here since $V_H$ is at most exponential in $H$.
+
+At fixed $Y$, enumerate ordinary changes and omissions within this budget. A grid cell is missing or changed, or lies in a fixed collar of a change, on at most $C_b(m'h'+M_H)$ cells. For uncovered product cells charge the gap volume with its fixed thickening. The number of choices in the log is at most
+\begin{equation*}
+C_b(1+H+\log(2+m'))(m'h'+M_H).
+\end{equation*}
+Indeed specify the changed subset of $Y$ and list the other ordinary corners by physical mesh positions and letters. Their complement specifies the shapes. The classical packing inside the gaps need not be enumerated again. One can bin $h',M_H$ upwards in unit multiples with zero kept separate, since every nonzero value is bounded below. Use \eqref{eq:r11} after taking the pointwise upper bounds, so the selection of $Y$ may itself depend on the decorations. Now
+\begin{equation*}
+(1+H+K g^H)m'=o(s^H)
+\end{equation*}
+because $m'\le C_b\lambda^H$ and $g\lambda<s$. Also $A_0=b^2K$ dominates the missing marker and other ordinary costs. The weight sum in each nonempty error bin relative to $Y$ is bounded by
+\begin{equation*}
+C\exp[-c_b(s^H h'+g^H M_H+2^H\sum_G P_\partial(G))] .\tag{20}\label{eq:r20}
+\end{equation*}
+One may drop the last term before summation. Summing over bins and then over $Y$, using $\sum_Y{\rm wt}_H(Y)\le\mathcal Z_H$, bounds the probability with \textbf{any gap} by $C e^{-c g^k}$. For a proper nonempty gap set the stronger $C e^{-c2^k}$ follows. Keeping this distinction is essential for full gaps.
+
+\subsection{Acceptance and descent}\label{sec:r6.4}
+
+Combine the finite union in \Aref{r6.3} with \Aref{r6.2}. With probability $1-Ce^{-c g^k}$ there is a level at or above $j_0$ where the ordinary record has no gap. If $X_{j+1}$ is full, $Y_j$ is everywhere active and full, and any difference from $X_j$ requires an insertion. Sum \eqref{eq:r12} over at most $C_b N$ bins at each level, using only conditioning on that next output. Hence for $2\le l<j_0$,
+\begin{equation*}
+\Pr(X_l\text{ fails to be full active})
+\le C e^{-c g^k}+CN e^{-c2^l}.\tag{21}\label{eq:r21}
+\end{equation*}
+All conclusions here are about a static law. No thermal trajectory has been required to preserve the auxiliary marks.

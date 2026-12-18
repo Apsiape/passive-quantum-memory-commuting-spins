@@ -1,0 +1,135 @@
+\section{Low energies, thermal contacts and larger registers}\label{sec:r9}
+
+\subsection{A whole low-temperature interval for one material}\label{sec:r9.1}
+
+For \eqref{eq:r26} there is a further strengthening. Fix any finite range in advance. Allow as perturbations any sufficiently small translation-invariant \textbf{functions of local bare records}, including the letters, which rows are enabled, and their measured signs. For example a sum of real lookup tables on translated bounded lists of these outcomes is allowed. Use a small uniform sup norm per anchor, including incidences. This is a commuting family and allows independent rounding of the penalties and interactions between nearby signed outcomes. Choose the window and component collars above this range. The same choices of material and perturbation radius work for \textbf{all $1\le\beta<\infty$}, hence $0<T\le1$ in units $k_{\rm B}=1$. This includes the ideal material. The full Hermitian perturbation ball of \Aref{r8} has only been proved on compact positive inverse-temperature intervals.
+
+Here are the uniform estimates. Omit the positive expansion and use the ordinary auxiliary packing without marks from that expansion. Use the bare-comparison thresholds of \Aref{r7}. At level zero on deep windows put the perturbing log table evaluated on the all-positive signs in $f_0$, bounded by $C\beta\epsilon$. Charge its other values within the fixed strip to the initial components at cost $C_b\beta\epsilon$ per unit of thickened volume. Commutation with every bare projection and scalar action there give exactly this weight, with no change in the quantum trace calculation. Now measure \textbf{all log bounds in units of $\beta$}, in particular use $\beta a_j$ in the insertion and tail exponents and multiply the reserves in \eqref{eq:r11} by $\beta$. The traced entropies, placements and counts divided by $\beta$ cost at most their old bounds. The initial short input divided by $\beta$ is bounded and enters \eqref{eq:r4},\eqref{eq:r27} just once, like a new short logarithm. The unscaled later short logarithms are bounded by $C_b e^{-\delta_0\beta a_j/2}$ by the same tree proof. Thus the three type coefficients and the command coefficient \textbf{divided by $\beta$} obey the previous uniform estimates, and all absorption choices can be made at $\beta=1$ using these upper bounds. In \eqref{eq:r15}--\eqref{eq:r16} and the tilted comparison of \Aref{r8} every log budget acquires the same factor $\beta$, leaving the geometric cutoffs unchanged. The finite sum over error bins in \eqref{eq:r20} is only easier with that factor. In particular
+\begin{equation*}
+\operatorname{Tr}\sigma(I-P_{\rm good})\le C e^{-c\beta g^k}\tag{29}\label{eq:r29}
+\end{equation*}
+uniformly in $\beta\ge1$, after absorbing polynomial factors for sufficiently large $L$. All field coefficients in the Hamiltonian itself are unchanged.
+
+For these perturbations every accepted record is scalar on the message and the thermal swap is exactly Gibbs preserving on maximally mixed input. The \textbf{same} sample swap and decoder work across temperatures, given the appropriate sample. The abstract input-to-material channel uses the thermal sample and so may vary with temperature. For bounded-range stationary dynamics with common norm bounds, the probability and Pauli drift estimates give \eqref{eq:r1} with $g^k$ replaced by $\beta g^k$ up to the available number of qubits. Indeed the commutator with the thermal state is now zero and the Bell argument costs only \eqref{eq:r29} and $t C N\sqrt{C e^{-c\beta g^k}}$. The exact complete Metropolis--Davies contact has the required upper bounds even as $\beta$ increases. Its smallest upward rate need not stay bounded below as $\beta\to\infty$.
+
+\textbf{Spectral consequence.} At fixed sufficiently large $L$ send $\beta$ to infinity in \eqref{eq:r29}. If a nonzero rejected or unsafe record had energy $E<E_{\min}+c g^k$, its probability would be at least $\exp[-\beta(E-E_{\min})]/\dim{\cal H}$, a contradiction. Decreasing $c$ if necessary, the whole spectral window below this cutoff is good. It carries the message tensor factor. Every matrix on a ball as in \eqref{eq:r23}, compressed to that window, acts as identity on the factor times a multiplicity matrix. Indeed the spectral projection commutes with $\pi(X)$ and \eqref{eq:r23} applies. Products with projections back to the window after each operation also act trivially on the message. Equivalently a sequence of local matrix blocks between energy records that implements a nontrivial change there must visit energy at least $E_{\min}+c g^k$. This is a subsystem barrier. It permits free microscopic multiplicities and makes no assertion about heating an arbitrary ground-state preparation at a fixed positive temperature.
+
+\subsection{Spatially separated bath operations}\label{sec:r9.2}
+
+There is another extension of \eqref{eq:r1}, including for the full perturbed ball at fixed $1\le\beta\le2$. Add local-generator summands supported on \textbf{arbitrary sets} of at most $c_0 g^k$ sites, with sufficiently small $c_0>0$ and polynomial total completely bounded norm. The sites may be arbitrarily far apart. A remainder of total norm $e^{-c g^k}$ is allowed. Only the full generator must preserve the state and generate physical dynamics. This includes power-law spatial couplings of bounded body order meeting those hypotheses. The statement is about dynamical summands. Long-range terms in the Gibbs Hamiltonian are a different question.
+
+For an operator $B$ on $w$ sites, there are size-independent $a\in(0,1/2)$ and $C$ with
+\begin{equation*}
+\|\sigma^{-a}B\sigma^a\|\le e^{Cw}\|B\| .
+\end{equation*}
+Indeed for maximum interaction cardinality $d$ and per-site norm sum $J'$ the absolute commutator series at time $a\beta$ is bounded by
+$\sum_{n\ge0}(2a\beta J')^n\prod_{i<n}(w+i d)/n!$
+times $\|B\|$, since each new term must touch the union so far. Sum the binomial series at $2a\beta J'd<1/2$. This choice keeps the imaginary-time comparison inside the convergence interval even for noncommuting terms.
+
+For $Y=[A,O]$ with $A$ an onsite contraction, \eqref{eq:r22}--\eqref{eq:r23} give $\|Y\|_{2,\sigma}\le Ce^{-c g^k}$. Schatten interpolation on the strip from $Y$ to $Y\sqrt\sigma$ gives
+\begin{equation*}
+\|Y B\|_{2,\sigma}
+\le \|Y\sigma^a\|_{1/a}\|\sigma^{-a}B\sigma^a\|\|\sigma^{1/2-a}\|_{1/(1/2-a)}
+\le \|Y\|^{1-2a}\|Y\|_{2,\sigma}^{2a}e^{Cw}\|B\|.
+\end{equation*}
+The last Schatten factor is one. Telescope the commutator of a product of onsite matrix units, using this estimate on each suffix. A map on $w$ sites expands into at most $d_s^{4w}$ two-sided products of product matrix units, $d_s$ the site dimension, with each coefficient bounded by the map norm by evaluating on one matrix unit. Subtract its identity value as in \Aref{r7.2}. The resulting drift is at most $C w e^{C'w-c' g^k}$ times its original norm. Choosing $c_0$ small proves the claim by \eqref{eq:r24}. A stretched-exponential tail in the \textbf{number} of sites similarly gives a stretched exponential with the corresponding reduced exponent. For the record perturbations of \Aref{r9.1}, take $a=a_*/\beta$ with $a_*$ fixed sufficiently small. Equations \eqref{eq:r23} and \eqref{eq:r29} give $\|Y\|_{2,\sigma}\le C e^{-c\beta g^k}$, so the interpolated estimate still decays as $e^{-c_1 g^k}$ uniformly for $\beta\ge1$.
+
+\subsection{Concrete baths}\label{sec:r9.3}
+
+For commuting finite-range terms the Heisenberg orbit of an onsite matrix uses only the incident terms. All its frequency components are on that fixed ball. There are boundedly many since the local matrix algebra has bounded dimension. This argument applies after a commuting deformation, even through frequency coincidences. With Hermitian Hilbert--Schmidt orthonormal onsite matrices $A$, use
+\begin{equation*}
+A_\omega=\sum_{E'-E=\omega}\Pi_E A\Pi_{E'},\qquad
+\kappa(\omega)=\min(1,e^{\beta\omega})
+\end{equation*}
+and the sum of $\kappa(\omega)\mathcal D[A_\omega]$ on states, where $\mathcal D[B]\rho=B\rho B^\dagger-\{B^\dagger B,\rho\}/2$, together with $-i[H,\rho]$. Paired frequencies give stationarity. The stationary product identity for a fixed or purely oscillating observable forces all its jump commutators to vanish, since the state is faithful and the rates positive, including at zero. Summing frequencies recovers every onsite direction, so only scalars survive. Norm contractivity excludes peripheral Jordan blocks. This gives the full primitive Davies example. Other bounded rate functions with thermal balance, arbitrary fixed-support couplings and admissible stationary coherent additions are covered by the same upper bound. Completeness is useful for excluding a frozen controller. The survival estimate does not use a floor.
+
+For the noncommuting ball use for example \cite[\S16]{crystal}. For each $A$ average over $z\in[-1,1]$ the generators $\mathcal D[J_z]-i[B_z,\cdot]$, adding $-i[H,\cdot]$ once, where
+\begin{equation*}
+J_z=(e^{-a x^2-\beta x/4+izx})_{x={\rm ad}_H}A,\quad
+B_z=\tfrac i2\tanh(\beta{\rm ad}_H/4)(J_z^\dagger J_z),\qquad a>0 .
+\end{equation*}
+$J_z\sqrt\sigma=\sqrt\sigma J_z^\dagger$ and the displayed commutator cancels the dissipative Gibbs error entry by entry. Independence of finitely many exponentials on the $z$ interval and the nonvanishing Gaussian imply primitivity by the same product identity. The Gaussian time kernel and Lieb--Robinson localization give exponential spatial tails. For the correction use the sine representation with kernel $(4/\beta)/\sinh(2\pi t/\beta)$, taking the geometric mean of the local commutator $O(t)$ estimate and spatial error near zero before integration, as in DM. Telescoping the resulting approximants gives the required completely bounded map estimates. This example is an engineered fixed-linewidth stationary bath. Individual exact transitions of a noncommuting perturbation can instead be nonlocal.
+
+\subsection{A larger register, uniformly in the bath}\label{sec:r9.4}
+
+The following improvement removes the factors of message dimension in the error estimates. It also allows a common choice of channels for all the indicated baths at a fixed thermal state.
+
+Take any depth $l<j_0$ with $2^l/\log L\longrightarrow\infty$. For the spatially exponential baths of \Aref{r1}, set $W=\min(2^l,g^k)$. There are codes with
+\begin{equation*}
+m\ \ge c (L/\lambda^l)^3,\qquad
+E(I/2^m)=\sigma,\qquad
+\sup_{0\le t\le e^{cW}}\|R T_{t,0} E-{\rm id}\|_\diamond
+\le C e^{-cW}.\tag{30}\label{eq:r30}
+\end{equation*}
+At $l=\lfloor k/2\rfloor$ this gives at least order $L^{3/2}$ qubits uniformly, with the time in \eqref{eq:r1}. Taking $l=\lceil2\log_2\log L\rceil$ gives order $L^3/(\log L)^{6\log_2\lambda}$ qubits through $\exp(c(\log L)^2)$. These are joint guarantees. The section uses direct one-sided commutation on balls, so \eqref{eq:r30} is stated for the spatial bath assumption. \Aref{r9.5} gives the extension to dispersed supports.
+
+\textbf{Preparation near a product.} Take $2m$ available fresh qubits, with the rest in the multiplicity. Use $P=P_{\rm acc}$, $G=P_{\rm good}$ at depth $l$. In the accepted factorization with full message dimension $q^2$, $q=2^m$, one has $G=I_{q^2}\otimes G_0$ since goodness tests only a bare record. By \eqref{eq:r21} and the argument of \eqref{eq:r24}, $1-\operatorname{Tr}\sigma G\le C e^{-cW}$ and $\|[\sigma,\pi(U)]\|_1\le C e^{-cW}$ uniformly over full register Paulis. Polynomial losses are absorbed because $W/\log L\to\infty$. Normalize $G\sigma G$ and twirl on the full register. The result
+\begin{equation*}
+\sigma_g=I_{q^2}/q^2\otimes \tau_g
+\end{equation*}
+on $G$ satisfies $\|\sigma_g-\sigma\|_1\le C e^{-cW}$. Indeed gentle projection costs at most twice the square root of the failed weight plus normalization. On $G$ each Pauli changes the projected state by the compressed commutator divided by the success probability. Averaging needs no count factor.
+
+\textbf{Dimension-free drift.} For any matrix $B$ supported on a short ball \eqref{eq:r23} and its identity case imply $BG=PBG$, with
+\begin{equation*}
+BG=I_{q^2}\otimes B_0
+\end{equation*}
+as a map from $G$ to $P$, by intertwining the full matrix algebra. Thus for each short Schr\"odinger summand, on inputs supported on $G$ \textbf{both} sides of every elementary map $B(\cdot)C^\dagger$ factor through identity on the full message, with outputs supported on $P$. Let $\mathcal L_{*,s}^{\rm sh}$ be the sum of those terms. On any joint message-reference input $\omega$ of trace norm one,
+\begin{equation*}
+\big\|({\rm id}\otimes\mathcal L_{*,s}^{\rm sh})(\omega\otimes\tau_g)\big\|_1
+=\|\mathcal L_{*,s}^{\rm sh}(\sigma_g)\|_1
+\le CN\|\sigma_g-\sigma\|_1+\|\mathcal L_{*,s}^{\rm long}\|_\diamond .
+\end{equation*}
+The equality follows because the output is $\omega$ tensored with the \textbf{same} multiplicity matrix as for the maximally mixed input. The inequality uses only stationarity of the sum. The long part costs another tail norm. Variation of constants with the propagator from $s$ to the final time now gives the desired error for product preparation. This argument also permits extra noise on a joint finite environment with stationary product state $\sigma\otimes\tau_{\rm env}$, fresh initial environment $\tau_{\rm env}$, and the same map bounds in \textbf{material support} with arbitrary environment action. Use $G\otimes I$, put $\tau_{\rm env}$ in the multiplicity and trace it out at the end. Environment-only trace-preserving generator terms fixing $\tau_{\rm env}$ can be omitted from the bound if they separately annihilate these product preparations. Such reduced dynamics need not be Markovian. The assumption of a stationary product reference is substantive.
+
+\textbf{An exact encoder without a dimension cost.} On the full accepted factor take the positive matrix
+\begin{equation*}
+B=\operatorname{Tr}_{\rm mult}\big[P(\sqrt\sigma-\sqrt{\sigma_g})^2P\big].
+\end{equation*}
+Its trace is at most $\|\sigma_g-\sigma\|_1$ by Powers--St{\o}rmer \cite{PS}. Identify an eigenbasis of $B$ with a maximally entangled basis on $q\otimes q$, for instance by shift-clock translates of a Bell vector. Each vector of this chosen orthonormal basis has reduced state $I_q/q$. Thus $\operatorname{Tr}_2 B=(\operatorname{Tr} B)I_q/q$ also at degeneracy. Use the decoder in this factorization. Use the first factor as the message and prepare the second maximally mixed. Denote by $D$ the decoder for the first factor with the usual maximally mixed rejection. Define a CP map
+\begin{equation*}
+F_\rho(X)=q\sqrt\rho\,D^*(X)\sqrt\rho .
+\end{equation*}
+Then $F_{\sigma_g}$ is exactly the product preparation just estimated and $F_\sigma(I/q)=\sigma$. Let $Z=\sqrt\sigma-\sqrt{\sigma_g}$. For any joint input state $\omega$ with arbitrary spectator put $Y=q({\rm id}\otimes D^*)(\omega)\ge0$. Suppressing spectator identities gives
+\begin{equation*}
+\operatorname{Tr}Z Y Z=\operatorname{Tr} B+\operatorname{Tr}[(I-P) Z^2]
+=\|Z\|_2^2.
+\end{equation*}
+Indeed the partial trace over the second factor of $B$ is scalar, and the rejected coefficient uses $\operatorname{Tr}\omega=1$. Expanding the difference of the two sandwiches and using Hilbert--Schmidt Cauchy--Schwarz, with $\operatorname{Tr}\sqrt{\sigma_g}Y\sqrt{\sigma_g}=1$, gives
+\begin{equation*}
+\|F_\sigma-F_{\sigma_g}\|_\diamond\le 2\|Z\|_2+\|Z\|_2^2=:\varepsilon'.
+\end{equation*}
+Here one uses the pure-state characterization for a Hermiticity-preserving difference with spectator, or applies the same bound to a purification. In particular $\|F_\sigma^*(I)-I\|\le\varepsilon'$. The channel
+\begin{equation*}
+E(X)=\frac{F_\sigma(X)+
+\operatorname{Tr}\big(((1+\varepsilon')I-F_\sigma^*(I))X\big)\sigma}
+{1+\varepsilon'}
+\end{equation*}
+is CP and trace preserving, has exactly the desired thermal mean and differs from product preparation by $O(\varepsilon')$ in diamond norm. This proves \eqref{eq:r30}. The choice of eigenbasis uses only the thermal state and record projections. If the ideal product preparation alone is desired approximately, a test of $G$ and replacement on an actual sample suffices in mean by the same trace-distance estimate.
+
+For the record-diagonal hypothesis of \Aref{r9.1} the product argument works directly with the conditional thermal state on $G$, exact replacement and the complementary thermal branch. With a fixed support radius and common rate bounds it gives the time exponent $c\beta W$ for the full number of available seeds, with no factor of $\beta$ in the required number of seeds.
+
+To conclude Theorem~\ref{B}, take $l=\lfloor k/2\rfloor$. Then $2^l\asymp g^k\ge c_b L^\eta$ and $\lambda^l\le C_b\sqrt L$. For a smaller register, supply the remaining inputs maximally mixed and discard their outputs. This preserves the thermal average, and channel composition cannot increase the diamond error in \eqref{eq:r30}.
+
+\subsection{Dispersed supports at the larger rate}\label{sec:r9.5}
+
+In fact the dispersed-support extension and \eqref{eq:r30} compose. Use $w\le c_0 W$ in \Aref{r9.2}. Here is a check that does not assume a product of local errors stays safe.
+
+Write $X_1,\ldots,X_w$ for onsite contractions in their order of application. Start on the product $\sigma_g$ of \Aref{r9.4}. For each prefix $V_i=X_i\cdots X_1$,
+\begin{equation*}
+\|(I-G)V_i\sqrt{\sigma_g}\|_2\le C e^{Cw-cW}.
+\end{equation*}
+Replace the square root by $\sqrt\sigma$ at exponentially small cost, and use the short imaginary-time interpolation of \Aref{r9.2} with $Y=I-G$, $B=V_i$. For the projected prefix $V'_i=G X_i G\cdots G X_1 G$ the distance $\|(V_i-V'_i)\sqrt{\sigma_g}\|_2$ is at most $i$ times that bound. Insert $G$ on the \textbf{left} of $V_i$, then use contraction and the bound for the shorter prefix. The cost at step $i$ of projecting the already projected history, $\|(I-G)X_i V'_{i-1}\sqrt{\sigma_g}\|_2$, is therefore at most $i$ times the bound, with $V'_0=G$. This last map on $G$ intertwines the entire message, including after the exit projection, by \eqref{eq:r23}. Its norm on a purification of \textbf{any} joint message input times $\tau_g$ is exactly the same. Telescoping the first exits now bounds the vector error of replacing a full word by its projected word on every such input by $C w^2 e^{Cw-cW}$. Apply to both sides of a matrix-unit map and use trace norm contraction under partial trace. The projected maps factor exactly, as in \Aref{r9.4}. The expansion cost $d_s^{4w}$ and the polynomial total map norm are absorbed by reducing $c_0$. This proves the claim for fixed compact temperature intervals. A map decomposition is used for the proof only.
+
+\subsection{Readout resources}\label{sec:r9.6}
+
+For the computational-frame decoder of \Aref{r7} there is a polynomial-size implementation once the finite rules are fixed. This concerns circuit size with ordinary ancillas and classical processing, allowing collective operations at read and write.
+
+Resolve the bare letters and enabled commuting Pauli signs at readout. This gives exactly the desired partial trace since the accepted multiplicity is a direct sum over records. Simulate the bare packings and truncated searches on the physical mesh. There are $O(\log L)$ levels, at most polynomially many cells, spatial entries and elementary registers (even retaining every previous layer), fixed neighbourhoods in level indices and $O(\log L)$-bit positions. One can scan all positions and test all pairs to group components. Comparisons with powers of $\lambda$ and selection of $k$ are exact in the quadratic ring with polynomial bit lengths. The printer tests on finite symbols are fixed tables. The geometrical thresholds can be rational or algebraic. No partition sum or sign-price minimizer is evaluated by the decoder.
+
+On a fixed branch implement the common puncture isometry of \cite[\S8]{crystal} by coherent measurement of the omitted rows and controlled correction on the indicated ordinary slots. Each such list is bounded by the fixed box constants. Missing clean slots can be supplied in a fixed state. Keep the old private registers untouched and keep syndrome wires. Apply the truncated Clifford stages and the finite chamber eliminations. Crucially, choosing a basis of a local multiplicity subspace in the abstract direct sum can be skipped. The isometry before this choice already displays the continuing factor, with the unused wires in a subspace of their original ambient registers. Embedding the multiplicity isometrically in such registers does not change the channel obtained by discarding them. Every operation that is passed up acts on specified continuing slots, with private registers carried as spectators. No matrix on an arbitrary merged component is synthesized. Extract the designated fresh factors and discard everything else. Reversible versions of the record and geometry computations allow controlled exchange on a sample, reversing the isometries afterwards. The exchange preserves the range on each accepted branch since it acts on a tensor factor, so the computed record uncomputes. For coherent perturbations a measurement of the whole record at the write would in general disturb the sample. Only the acceptance test need be measured.
+
+The \Aref{r9.4} eigenbasis can also be replaced by a polynomial-size \textbf{nonuniform} Clifford choice at constant cost in qubits. Start with $3m$ bits on the full factor, $q=2^m$, $Q=q^3$, and choose the $m$ output bits after a Clifford on these bits. For the positive matrix $B$ in \Aref{r9.4} put $b_0=\operatorname{Tr}B$. In the expansion of $q\operatorname{Tr}_{\rm spare}(U B U^\dagger)-b_0 I$ in unnormalized output Paulis, each nonidentity coefficient is the expectation against $B$ of a conjugated nonidentity Pauli. Uniform Clifford conjugation is transitive on these up to sign (single-bit basis changes and controlled additions reduce each to one $Z$). The mean squared coefficient is at most $Q b_0^2/(Q^2-1)$ by Pauli orthogonality. The expected squared Hilbert--Schmidt norm of the difference is at most $q(q^2-1)Q b_0^2/(Q^2-1)\le b_0^2$. Some choice therefore has $q\operatorname{Tr}_{\rm spare}(U B U^\dagger)\le2 b_0 I$. That upper bound suffices for the sandwich argument. A Clifford has polynomial-size synthesis by symplectic elimination, clearing one anticommuting pair at a time with single-qubit Cliffords, controlled additions and swaps, then correcting Pauli signs. This proves a size bound for readout. Finding that choice from a perturbed Gibbs state efficiently, implementing the exact square-root write, and producing a thermal sample efficiently are not claimed.
+
+\subsection{Choice of the slow marker}\label{sec:r9.7}
+
+A range of exponents is possible. Fix $f\ge2$ integral before choosing the geometry. Take $g=2^{1-1/f}$ and marker values $2^{a/f}$ for $0\le a<f$, in addition to zero. Value one emits one marker of index $f-1$. Positive index $a$ emits two of index $a-1$. Thus every child sum is exactly $g$ times the parent value. The proof of \eqref{eq:r6} gives $M(G)\le\theta(\sum M(F')+b^{-2}n_t)$ for \textbf{any} $\theta>1/2$ fixed in advance. The volume coefficient can be made arbitrarily small first by $M_0$ and then by $b$, while two children pay the floor with coefficient $1/2$. A lone child over the smallness threshold pays with coefficient $1/100$, and a lone small child with terminal exterior or a terminal-only region provides order $b^3$ cells. Choose $1/2<\theta<1/g$. Use $(1+g\theta)/2$ in place of $0.87$ in the component payment and take $K_0=(1-g\theta)K/10$. Enlarge the later constants to absorb the errors with that slack. Equations \eqref{eq:r7},\eqref{eq:r19},\eqref{eq:r20} still work since $g\lambda<s$. The marked source bound uses only the mass identity and \eqref{eq:r27} uses it on the slow part. Also $g<2$ in the bounded-$m_*$ argument. Use $l=\lfloor(1-1/f)k\rfloor$ and take $\lambda$ large enough that the register count dominates $g^k$ and the spatial tail is adequate. This gives $\eta=\tfrac12(1-1/f)\log_\lambda 2$ in \eqref{eq:r1}. The dilation may increase with $f$. This comparison concerns the exponent in levels, and gives no numerical optimum in physical lengths.

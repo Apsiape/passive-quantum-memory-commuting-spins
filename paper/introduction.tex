@@ -1,0 +1,81 @@
+\section{When does a material keep a qubit?}\label{sec:r1}
+
+A magnet can lose almost all microscopic information about its preparation and still remember the sign of its magnetization. A quantum memory must preserve two incompatible observables and their correlations with a remote system. Can a fixed rule for the interactions between neighbouring spins do this without a controller, a supply of fresh qubits or a record kept outside the sample?
+
+We study this question in equilibrium. The writer receives half a Bell pair. The material by itself then looks exactly like a thermal sample. The reader has access to the whole material, once. The issue is how long the reader can recover entanglement. Even arbitrarily slow relaxation of some observables is consistent with immediate loss of all quantum information.
+
+\subsection{The experiment}
+
+Use finite-dimensional spins and $H=\sum_a h_a$, with site dimension, term diameter, norm and incidence bounded by $d_0,r,J,z$. A crystal is one finite list of local terms summed over all translates. On a torus use all sides beyond neighbourhood aliasing. Write $N$ for the number of sites and $\sigma=e^{-\beta H}/\tr e^{-\beta H}$ for the Gibbs state. For a $q$-level message let $\Phi_q$ be the normalized maximally entangled projector. A writer $E$ and reader $R$ are channels. With material evolution $T_t$ put
+\[
+ F_q(t)=\tr\big[\Phi_q(\id\otimes R T_t E)(\Phi_q)\big].
+\]
+A thermal write satisfies $E(I_q/q)=\sigma$. This constrains only the average input. The reference stays inaccessible throughout. A separable state has overlap at most $1/q$, by Cauchy--Schwarz on product vectors and convexity. Write $F=F_2$. Our trace norm has no factor $1/2$.
+
+For the dimension and decision questions use the complete Davies--Metropolis contact \cite{Dav}. For each site $x$ use a Hermitian Hilbert--Schmidt orthonormal basis $B_{x\alpha}$ of the full matrix algebra. If $\Pi_E$ are the spectral projections of $H$, put
+\begin{align*}
+ B_\omega&=\sum_{E'-E=\omega}\Pi_E B_{x\alpha}\Pi_{E'},\\
+ \mathcal L_*(\rho)&=-i[H,\rho]+\kappa\sum_{x,\alpha,\omega}
+ \min(1,e^{\beta\omega})\big(B_\omega\rho B_\omega^\dagger-
+ \tfrac12\{B_\omega^\dagger B_\omega,\rho\}\big).
+\end{align*}
+Here $\kappa>0$ is fixed, also at frequency zero. Pairing opposite frequencies gives stationarity. For commuting terms, only incident terms enter the evolution of an onsite matrix. The number of frequencies, support of each component and generator norm per site are therefore bounded uniformly. We use $\kappa=1$ in the examples. An arbitrary extra Gibbs reset could destroy storage in any dimension.
+
+\subsection{The dimension threshold}
+
+Two earlier theorems settle existence at fixed temperature. We give their bounds to specify the comparison precisely.
+
+\begin{mainthm}[Dimension threshold {\cite[Theorems A--C]{sheet}, \cite[Theorem A]{crystal}}]\label{A}
+For bounded finite-range commuting spins on hypercubic lattices under the contact above at fixed positive temperature, three is the least dimension allowing superpolynomial passive qubit storage at a fixed Bell advantage $F\ge1/2+\delta$, $0<\delta<1/2$. In two dimensions every preparation has lifetime $O(N)$, and thermal writes have lifetime $O(1)$. In three dimensions a fixed crystal permits stretched-exponential storage with thermal writes.
+\end{mainthm}
+
+Balasubramanian, Davydova and Lin \cite[Theorems 1.1--1.2]{BDL} establish superpolynomial passive qubit storage for a non-uniform family of three-dimensional stabilizer Hamiltonians.
+
+On a square lattice with open or periodic axes take any $0\le\beta<\infty$. Positions and terms may vary with size. Even with an extra Gibbs-preserving Markov generator, the joint states $\rho_u$ before recovery satisfy, with $D_u=D(\rho_u\Vert I_q/q\otimes\sigma)$ and natural logarithms,
+\begin{align*}
+ t(F_q(t)-1/q)_+^2&\le C_\beta(D_0-D_t)
+ \le C_\beta[D(\rho_{\mathrm{mat},0}\Vert\sigma)+2\log q],\\
+ C_\beta&=\kappa^{-1}\exp[C(d_0,r,z)(1+\beta J)^2].
+\end{align*}
+At $F\ge1/2+\delta$ the bounds are $2C_\beta\log 2/\delta^2$ and $C_\beta N(3\log d_0+2\beta zJ)/\delta^2$, respectively for thermal and arbitrary writes. Even a time-specific reader obeys these inequalities. Two disjoint families of strips give two descriptions of the slow observables. Projection onto the center gives a common measurement basis. Inserting this measurement once at a uniformly random time produces the entanglement-breaking comparison in \cite[Theorem B]{sheet}. Classical records may remain long after the bound takes effect.
+
+On every sufficiently large cubic torus of side $L$, the tuned example of \cite[Theorem A]{crystal} works at $\beta=1$. For any other fixed $\beta>0$ use $H/\beta$, which preserves the Gibbs weights, the frequency grouping and the Metropolis factors. The rescaled coherent term still has bounded local strength. For sufficiently large even $n$ set $\eta=1/(n+1/4)$. There are channels for $m\ge c L^{3\eta/4}$ qubits or any smaller register, $q=2^m$, with
+\begin{equation}\tag{1}\label{eq:r1}
+ E(I_q/q)=\sigma,\qquad
+ \sup_{0\le t\le\exp(cL^\eta)}\|R T_t E-\id_q\|_\diamond\le C e^{-cL^\eta}.
+\end{equation}
+The bound also holds for stationary Markov evolutions with $O(L^3)$ uniformly bounded fixed-radius local maps, including time-dependent ones. The example has classical letters that specify which quantum checks are active. The contact acts on those letters too. Commutation holds separately in each classical block, although changing a letter can exchange two incompatible checks.
+
+\subsection{One crystal on a temperature interval}
+
+Use Markov dynamics with channel propagators between all pairs of times and piecewise continuous time-local generator. Stationarity means that every propagator fixes $\sigma$. Require a decomposition of the Heisenberg generator into maps on balls with sum of completely bounded norms at most $C_0 N$ and sum above radius $u$ at most $C_0 N e^{-c_0u}$. Include any coherent part in this budget and fix common $C_0,c_0>0$.
+
+\begin{mainthm}[Uniform changes of the interaction]\label{B}
+Fix a finite range $r_p$. There are a commuting crystal $H_0$ in three dimensions and $\epsilon>0$ such that for $1\le\beta\le2$ and any translation-invariant Hermitian $V$ of that range with
+$\sup_x\sum_{S\ni x}\|V_S\|\le\epsilon$, the Gibbs state of $H_0+V$ admits \eqref{eq:r1} on every sufficiently large cubic torus. Here $m\ge c L^{3/2}$ or any smaller register, $\eta=\frac14\log_\lambda 2>0$ for a fixed dilation $\lambda$, and the dynamics may be any stationary evolution with the spatial bounds above.
+\end{mainthm}
+
+One pair of channels for each state and register works throughout the interval of times and for all baths with common bounds. The perturbation can vary with $L$. The exact Davies contact qualifies whenever the perturbed interaction has a commuting decomposition with common local bounds. For general Hermitian changes a primitive contact with fixed nonzero linewidth qualifies. For the ideal interaction and small uniform changes of local record energies the result extends to all finite $\beta\ge1$. Sections~\ref{sec:r8} and~\ref{sec:r9} prove these assertions.
+
+\subsection{Can a local table predict the lifetime?}
+
+Fix a rational $1/2<f_*<1$. Use the complete contact with $\kappa=1$, a thermal write and one reader throughout each tested interval, with $F(t)\ge f_*$ including at zero. The superpolynomial test asks for success through $L^d$ for every positive integer $d$ on all sufficiently large sides depending on $d$. Diagonal selection gives a single sequence of channel pairs. The stretched-exponential test asks for success through $\exp(L^\eta)$ for some $\eta>0$ on all sufficiently large sides. Constants in \eqref{eq:r1} can be absorbed by decreasing $\eta$. The input is a finite list with Gaussian-rational entries. Commutation is decidable by checking the finitely many overlapping offsets.
+
+\begin{mainthm}[One rational crystal]\label{C}
+Both tests are undecidable at $\beta=1$. A computable map takes a blank-input machine to a real rational commuting crystal of common finite range and bounded term strengths. On all sufficiently large sides, nonhalting gives $F>f_*$ through $\exp(L^\eta)$ for some common $\eta>0$. Halting gives $F(t)\le1/2+o(1)$ for every admissible pair and every $t\ge L^d$ for some finite $d$.
+\end{mainthm}
+
+The same output table works for $1\le\beta\le2$. Local dimensions can grow with the input. Even the large-time converse concerns every thermal writer, including one designed after inspecting the entire sample Hamiltonian.
+
+\begin{mainthm}[Boolean combinations]\label{D}
+For each test any finite Boolean combination of halting queries reduces computably to one table of common range. Both tests are many-one complete for the $\omega$-c.e.\ sets on a decidable family. For unrestricted inputs at $\beta=1$ the respective upper bounds are $\Pi^0_3$ and $\Sigma^0_2$.
+\end{mainthm}
+
+Here the spin coupling can grow with the input. On false instances the Boolean reduction gives a fixed margin below threshold after polynomial time. The upper bounds use non-strict success. Section~\ref{sec:u7} gives the strict variant. The reductions also apply if success is required only at the final time.
+
+\iflimitsincluded
+\subsection{Dependence on position}
+
+An imperfection repeated at long intervals can select the very layout in which the hierarchy ends. Theorems~\ref{E} and~\ref{F} give $F(t)\le1/2+C/\sqrt t$ on sufficiently large multiples of a fixed period, for the tuned and interval designs, respectively. These bounds concern all thermal writers and readers at $\beta=1$ and at each fixed finite $\beta\ge1$, respectively. The field can be arbitrarily weak. The bath must satisfy the stated dissipation floor. Theorem~\ref{G} shows how a nearly uniform cube in an independent random sample yields a diverging lifetime. The strength of this guarantee depends on the disorder law and the material.
+\fi
+

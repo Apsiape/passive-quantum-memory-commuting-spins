@@ -1,0 +1,133 @@
+\section{An integer energy table for the memory}\label{sec:u12}
+
+The decision problem asks for rational input. One might round the interaction \eqref{eq:r26}, but the reduction also changes the relative weights of complete syndrome sectors. We prove the required version directly. Equations with prefix U refer to this reduction.
+
+A \textbf{bank} has classical letters and a fixed number of qubits per site. Given any letters, it has a local list of commuting positive-sign $X$-only and $Z$-only Pauli rows $S_i$ (CSS checks), possibly dependent. It has a letter energy and pays $J(I-S_i)/2$ on enabled rows. Encode unused slots by one-bit rows. A \emph{record} is all letters and the simultaneous signs of all enabled rows. Denote its projection by $P_\xi$. We need the following property from a fixed rational bank, actually a tensor sum of two such banks.
+
+\begin{lem}[Rational bank]\label{bank}
+
+There are acceptance and good projections $P\ge G$ that are sums of records and a qubit algebra $\pi$ with unit $P$, acting on a qubit tensor factor on each accepted record with a common frame. In particular it commutes with every record projection. For some constants $a,\nu>0$, on every sufficiently large side,
+\begin{equation*}
+\Pr(G^c)\le C e^{-cL^a},\qquad
+[B,\pi(X)]G=0\quad\text{for every matrix on a ball of radius } L^\nu .\tag{U1}\label{eq:u1}
+\end{equation*}
+Here $X$ is any qubit matrix. The frame can depend on size. The assertions hold uniformly for $1\le\beta\le2$. On each constituent bank independently we may multiply the ordinary record weights $\operatorname{Tr}P_\xi\, e^{-\beta E_\xi}$ by $\exp\Psi(\xi)$. The log is a sum of translation-invariant local functions on connected templates $U$, with
+\begin{equation*}
+\sup_y\sum_{U\ni y} e^{A|U|}\|\psi_U\|_\infty\le e^{-A}.\tag{U2}\label{eq:u2}
+\end{equation*}
+Use $A$ sufficiently large and fixed. Include in a template paths connecting its arguments and the local neighbourhoods used to read signs. Periodize the same short rules, allowing long winding terms satisfying the bound. The estimates also allow size-dependent translation-invariant rules locally on the torus. The distance extension in \Aref{u13.1} is needed for Boolean combinations. If there is one switch per constituent, apply \eqref{eq:u1} to the sign selected by $L$, leaving the other unused.
+
+\end{lem}
+
+The reweighting sees the \emph{full signs}. The ball radius in the matrix claim grows as a power. Below, both properties are proved together.
+
+\subsection{Integer costs and reweighted records}\label{sec:u8.2}
+
+Marker labels are $0,1,g$, where $g=\sqrt2$ is an analysis weight. A zero parent emits nothing, a unit emits one $g$, and $g$ emits two units. Use the first child corner and the next site on the first axis when needed. Other children are zero. The children sum to $g$ times the parent weight. The total number $q_i(z)$ of nonzero labels after $i$ inflations from label $z$ obeys the exact child recurrence and
+\begin{equation*}
+g^i z/g\le q_i(z)\le g^i z .\tag{U3}\label{eq:u15}
+\end{equation*}
+In particular $q_0=1_{\{z\ne0\}}$. Use the following Hamiltonian for the constituent before the switch \eqref{eq:u5},
+\begin{equation*}
+J\sum_{\rm bonds}1_{\rm mismatch}
++J\sum_{\rm enabled\ rows}(I-S_i)/2
++K\sum_{\rm sites}1_{\{z\ne0\}}
++F e\sum_{x,a}1_{\{x_a=A\}} .\tag{U4}\label{eq:u16}
+\end{equation*}
+Here $F,K,J$ are positive integers chosen in that order after the geometry. Subtracting the constant $F e p$ per direction per site in estimates is immaterial. Neither $g$ nor $p$ is used as an energy. Enable rows only where a fixed collar of the anchor matches, with margin exceeding the incidence radius as in \cite[\S5]{crystal}, ``The interaction''. Include private $Z$ pins on unused physical slots. Enabled neighbours have consistent CSS incidences even on irregular letter strings. The common positive space is nonzero by the separate binary row-product argument. All checks in \eqref{eq:u16} are literal table lookups and Pauli matrices. This also avoids assuming that rounding an arbitrary commuting table preserves commutation.
+
+Use \Aref{r2} separately with each sign, the same CSS subdivision, steps A1--A5 with the corner command, and B1--B5 with $s_b=s=\lambda^{6/5}$. In particular the chamber switch is the deletion rule including the original placement reference. An $X_j$ record carries the auxiliary classical cells only for estimation. Write $z=\zeta$ and $Z_{i,a}$ for the signed totals on $Z_i$. We have $W_j=B_j+s_b^j h_j$, $\mathcal D_{j,a}=D^{\rm live}_{j,a}+\sum_{i<j} Z_{i,a}$ and \eqref{eq:r13} for the selected sign.
+
+Apply C1--C8 with $\chi=0$, $\kappa_s=1/g$ and $\alpha=1/(2g)$. The scalar log in \eqref{eq:u2} is the initial tail, with $A$ larger than the initial exponent and the fixed costs of reading the collars. The estimates of \eqref{eq:r10} and \eqref{eq:gC3} apply with $q_j(z)$ in the slow energy. In particular \eqref{eq:u15} pays both the terminal allowance and the marked short terms. The pointwise cancellation before the component sum is unchanged. The isolated bound now has only $e^{-a_i/2}$, so we repeat the comparison at the last scale without using boundary doubling.
+
+\subsection{A single tilted comparison}\label{sec:u12.1}
+
+Use just the selected sign. Put $U_*=g^k V_k,\ R_j=rL^2\sum_a c_{j,a}$. Replacing all frozen coefficients by $c_{j,a}$ in a bound costs at most $C_b\sum_{i<j}t_i$ by \eqref{eq:r2},\eqref{eq:r10}, paid by a fraction of $K_0T_j$. Equations \eqref{eq:r13} and \eqref{eq:gC2} bound the resulting signed log above by
+\begin{equation*}
+-R_j+C_b F W_j-(F/2)\sum_a({\cal D}_{j,a}-rL^2)_+ .
+\end{equation*}
+Use the reserves in \eqref{eq:gC3} with slack. Counting ordinary corners and labels in $O(V_j)$ bins, and bounding the regular trace by its full dimension, costs $C_b(1+j)V_j$ in the log. Their complement fixes gap shapes. The marked part of \eqref{eq:r10} is paid by \eqref{eq:u15} and the rest costs $O_b(V_j)$. Therefore for some $c_b>0$, writing ${\rm wt}_j$ for the normalized-by-volume weights of \eqref{eq:gC2},
+\begin{equation*}
+\log\sum_{X_j}{\rm wt}_j(X_j)
+\exp\left\{c_b\left[W_j+T_j+g^j M_j+
+\sum_a({\cal D}_{j,a}-rL^2)_+\right]\right\}
+\le -R_j+C_b(1+j)V_j .\tag{U5}\label{eq:u26}
+\end{equation*}
+This bound sums the decorations only after using their pointwise costs against \eqref{eq:gC3}.
+
+For $j=k-d_0$ with any fixed nonnegative offset, inflate the fitted grid of \Aref{r2} to $j$. It has no gaps and a nonzero clean trace. Its level-$j$ marker cost is at most $2K g^k n^3$ by the exact recurrence. Its weight includes the lower insertion sums. Thus the log of the full sum at that stage obeys
+\begin{equation*}
+\log{\cal Z}_j\ \ge -R_j-C_b U_*-C_b V_j .\tag{U6}\label{eq:u27}
+\end{equation*}
+The constant on $U_*$ is independent of $d_0$. This is a witness in the \emph{transformed} sum. A microscopic perfect array by itself would lose the bulk entropy.
+
+Since $(1+j)V_j=o(U_*)$ for every fixed offset, at $j_0=k-d_0$ the bracket of \eqref{eq:u26} is at most $C_* U_*$, except with probability $C e^{-c U_*}$, with $C_*$ independent of the offset. At this stage the absolute sum of older stopped charges in any direction is at most
+\begin{equation*}
+C(\lambda/g)^{j_0}T_{j_0}
+\le C C_* (g/\lambda)^{d_0}\lambda^k V_k .
+\end{equation*}
+Choose the fixed $d_0\ge2$ large by \eqref{eq:r3}, so this is less than $rL^2/10$ and
+$M_{j_0}/V_{j_0}\le C_*(g/\lambda^3)^{d_0}<1/100$.
+Since $U_*=o(rL^2)$, \eqref{eq:r13} now gives
+\begin{equation*}
+0.8rL^2\le D^{\rm live}_{j_0,a}\le rL^2+C_b U_* .\tag{U7}\label{eq:u28}
+\end{equation*}
+The upper bound uses the \textbf{negative part} of older stops from \eqref{eq:r8}, at most $C_b B_{j_0}$. Taking absolute values before summing would lose this estimate.
+
+\subsection{Finding the comparison grid}\label{sec:u12.2}
+
+If $m_*$ is at most a sufficiently large fixed constant $M_*$, then $h_{j_0}\le C_*g^k M_*^3/s_b^{j_0}=o(1)$. A proper nonempty hole has boundary bounded below. Full holes are excluded by the ordinary volume bound. Thus the classical packing is full at $H=j_0$. Compare directly with that whole matching packing as an ordinary array, whether active or terminal. Its live charge is identical. This case needs no separate ordinary boundary exponent.
+
+Otherwise choose $M_*$ large enough that all tests through $j_1=k+14$ fit. Follow the \textbf{actual forward records} from $j_0$. By \eqref{eq:r7} and the fact that repairs do not increase $h_i$, throughout this fixed band
+\begin{equation*}
+h_i\le C_b U_* s_b^{-i},\qquad h_i/m_i^2=o(1)\tag{U8}\label{eq:u29}
+\end{equation*}
+since $m_*\le C_b\lambda^k$ and $g\lambda<s_b$. Divide the classical packing into three colours, active, terminal and missing. One colour occupies all but $C m_i h_i$ volume. Indeed join two uniform random points by three coordinate segments. A colour change requires a hole boundary hit, with probability $O(h_i/m_i^2)$ by projecting a unit net. The small initial missing fraction excludes a missing majority. After an active majority the new missing fraction remains small, since only the old missing and terminal minority and a fixed block collar of the old boundary can fail to project. These cost $O_b(m_i h_i)$ child volume. The same estimates hold across repairs, which change the classical array only in small boxes with a hole boundary.
+
+Some $H\in[j_0,j_1]$ must have a terminal majority. Otherwise the total additional absolute stopped amount and projection errors are at most
+\begin{equation*}
+C_b\sum_{i=j_0}^{j_1-1}\lambda^i m_i h_i=o(rL^2)
+\end{equation*}
+by \eqref{eq:r3},\eqref{eq:u29}. But at $j_1$ the entire live amount is at most $C\lambda^{j_1}V_{j_1}\le C\lambda^{-6}rL^2$, contradicting \eqref{eq:u28}. The last $C$ is an absolute packing constant. Also, at every reached $H$ in the band,
+\begin{equation*}
+D^{\rm live}_{H,a}\le rL^2+C_b U_* .\tag{U9}\label{eq:u30}
+\end{equation*}
+Indeed the live amount can grow only by projection/repair errors and the negative part of new stops, bounded by \eqref{eq:r8},\eqref{eq:u29}. This way of transporting the upper bound uses no partition normalization at a stage above $k$.
+
+At a terminal majority put $m'=m_H,\ h'=h_H$. All but $O(h'/m'^2)$ of the lines in each direction are entirely terminal, by the boundary projection and minority volume. A full terminal circle has live charge in $r+\mathbb Z$ and positive, hence at least $r$. The total absolute contribution on other lines is $O_b(\lambda^H m'h')=o(L^2)$ by the uniform per-cell bound per line and \eqref{eq:u29}, since $m'\le C_b\lambda^H$. Equation \eqref{eq:u30} and $U_*=o(L^2)$ give a fraction at least $1/2$ of complete terminal lines of charge \textbf{exactly} $r$ in each direction.
+
+Choose one such line per direction. They can be chosen so the product array $Y$ differs from the classical packing on at most $C_b m'h'$ cells including a fixed collar. For each direction compare the axial data at a uniform point with a uniform parallel line at that coordinate. Connecting transversely by two coordinate segments gives error probability $O(h'/m'^2)$, including minority volume. Restricting the line to the indicated half costs at most a factor two. Sum for three independent choices. If the three interval endpoints, types and potentials agree even at a single common interior point, the two basic terminal cells coincide completely. All other cells cost their volume. Disjoint interiors with uniformly bounded aspect ratios convert this to the cell count and permit enlarging by a fixed collar for the overlap letters. Terminal markers are prescribed. This proves the assertion even when $h'=0$. The product is a legitimate full terminal array because its only nonconstant fields are these axial words, and it has charge $rL^2$ per direction.
+
+\subsection{Excluding a single gap}\label{sec:u12.3}
+
+At any candidate stage $H$ compare a record having the indicated grid with the ordinary gap-free record $Y$ at the \textbf{same stage}. A full matching array is an admissible output by inflation with all positive rows, whose space is nonzero. Its weight includes all earlier gases. In the terminal case \eqref{eq:r13} and the estimate for changing coefficients preceding \eqref{eq:u26} pay every possible signed gain out of $C_b F W_H+C_b\sum_{i<H}t_i$. In the full classical case of bounded $m_*$ live terms cancel exactly and the earlier negative stops are paid by $C_b F B_H$. This latter comparison works even if the common live charge is larger than $rL^2$.
+
+Write $M=M_H$. In the large-period terminal case a regular interior on which the arrays coincide has no quantum degrees at this level. In the bounded-$m_*$ case the total regular bank dimension costs only $O_b(V_H)=O_{b,M_*,d_0}(1)$ in the log. In either case the extra log cost, apart from the already allocated historical reserves, is bounded by
+\begin{equation*}
+C_b(1+K)g^H m'h' + C K g^H M + C_b(1+g^H)M + O_{b,M_*,d_0}(1)
++ C_b V_H e^{-\delta_0 a_H} .\tag{U10}\label{eq:u31}
+\end{equation*}
+In the first case of \Aref{u12.2} take $h'=0,\ m'=m_H$. The absolute $C$ multiplying $K M$ counts missing marker sites themselves, by the cell packing and \eqref{eq:u15}, without a large strip multiple. The other $C_b$ multiplying $M$ is independent of $K$. On unchanged ordinary cells marker costs agree exactly. Tail terms are $o(1)$ since $V_H$ is at most exponential in $H$.
+
+For each fixed $Y$ list the changed or omitted cells and replacement ordinary positions, using at most
+\begin{equation*}
+C_b(1+H+\log(2+m'))(m'h'+M)
+\end{equation*}
+bits up to a constant factor. Indeed gaps cover at most $O(M)$ whole cells with their unit thickening. The other disagreements have the preceding product-word bound. The complement of the chosen ordinary cells fixes gap shapes. Sum remaining decorations by \eqref{eq:gC3}, after the pointwise comparisons, allowing even a choice of $Y$ depending on the decorations. Bin $M,h'$ upwards at fixed unit resolution, keeping zero separate and using the positive lower bound on nonzero values. Now $ (1+H+K g^H)m'=o(s_b^H)$ since $g\lambda<s_b$. Also $A_0=b^2K$ dominates \eqref{eq:u31}'s missing-marker and ordinary terms. Thus for $M>0$ the sum relative to the weight of $Y$ in each bin is at most
+\begin{equation*}
+C e^{-c_b(s_b^H h'+g^H M)} .\tag{U11}\label{eq:u32}
+\end{equation*}
+Summing bins and then using $\sum_Y{\rm wt}_H(Y)\le{\cal Z}_H$ bounds the probability of a gap \textbf{and} the comparison properties by $C e^{-c g^k}$. The earlier tilt is only used to show that a stage with those properties is reached with large probability. We have not conditioned \eqref{eq:u32} on that tilt or on a stopping time. A union over the fixed band and \eqref{eq:u26}--\eqref{eq:u30} show that some $X_H$, $H\ge j_0$, is gap-free except with probability $C e^{-c g^k}$.
+
+\subsection{Descent and local matrices}\label{sec:u12.4}
+
+If $X_{i+1}$ is gap-free, $Y_i$ has no gaps and is active everywhere, even if the parent is terminal. A difference from $X_i$ needs an isolated insertion. Apply \eqref{eq:gC5} on this event at every intervening level, with at most $C_b N$ bins per level. For $l=\lfloor k/2\rfloor$, both $X_l$ and $X_{l-1}$ are therefore full active except with probability
+\begin{equation*}
+C e^{-c g^k}+C_b N\sum_{i\ge l-1}e^{-a_i/2}
+\le C e^{-c' L^a}
+\end{equation*}
+for some $a>0$, by \eqref{eq:r3} and $k\ge \frac12\log_\lambda L-O(1)$. We have no auxiliary quantum expansion marks. Use this \textbf{same ordinary rule} on the full letter and sign records in the decoder, ignoring the extra classical estimator. Accept when $X_l$ is full active, and require the preceding level also for good. On acceptance the fresh qubit of the first level-$l$ site in a fixed physical corner order is free. Undoing the reductions with all multiplicities retained yields the advertised factor and direct sum algebra.
+
+For clarity the intertwinement needed in \eqref{eq:u1} is the matrix argument of \cite[\S8]{crystal}, ``The one-edit property'', with unequal lengths. On a nonzero input-output block of a matrix initially supported in radius $w$, all letter and sign changes are in that ball with a fixed additional collar. Away from it the common local constraints commute past the matrix and act as identity on the constrained spaces. During a step include changes in capped searches and the isolation tests, all affected omitted rows and coherent maps, and the support of changed complete Clifford stages. The new radius is at most $w/\lambda+C D$ in the rescaled distance, enlarging the fixed constant for the initial collar. Indeed the isolation search has radius $D\lambda+O(r_0)$, boxes within either configuration are separated by $D\lambda$, and there are only the two layers of box maps (input and output) and the fixed number of cut stages. Common distant maps cancel. The inverse mesh uses actual corners. A merger changes no distant register by \Aref{r5.3}. Private matrix coefficients already removed may be arbitrary. This proves the estimate inductively for the spatial differences and the continuing operator. The extra classical estimator is absent from these operations.
+
+Take $w\le \lambda^{l/2}$. At level $l-1$ the support and differences fit a fixed ball about the edit. On a good source the entire surrounding array is full active. The target holes there, if any, form one small isolated group by choosing the grouping distance larger than the last difference diameter and the cap accordingly. The radius estimate can use $20D$ for the additive term by taking $b\gg r_0,R$ and $D$ larger than the propagation margins. The centred box can be enlarged by fixed constants when bounding omitted rows. Shell uniqueness forces the same repaired grid, also when there are only letter changes. Use one common enlarged puncture on both sides, extending the actual syndromes by zeros on newly omitted checks. The two protected half-steps give identity on the \textbf{whole continuing factor} by \Aref{r3.1}, up to a matrix on the discarded factors. Eliminating chambers and the sparse step retains this identity. The target is accepted and has the same ordered grid and qubit frame. Applying this to every block gives $[B,\pi(X)]G=0$. Since $\lambda^{l/2}\ge c_b L^{1/8}$, a fixed $\nu<1/8$ works. This completes \eqref{eq:u1} and the proof of the bank lemma.

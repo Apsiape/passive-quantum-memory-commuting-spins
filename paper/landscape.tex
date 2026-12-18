@@ -1,0 +1,89 @@
+\subsection{How a memory can be hard to recognize}
+
+There are two separate obstacles. First, a periodic box rarely has the side length a recursive code would choose. A mismatch along one line can cost energy on a whole plane. We keep the signed discrepancy on each line in the free energy, even when it is much larger than the cost of a quantum defect. To compare a damaged array with an intact one we copy three lines from the array itself. This keeps the leading cost unchanged. The proof uses a classical reconstruction that can cross larger holes than the quantum decoder can repair.
+
+Second, a permanent bias towards a bad layout could be detected from a local energy table. We generate the bias by summing variables in a plane. The terms that distinguish the signs of a spin survive exactly when a finite computation accepts. The spin selects where two commuting checks act, as in Figure~\ref{fig:switch}. Even knowledge of their joint multiplicities does not reveal which observables they protect.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[black!7,rounded corners=3pt] (.02,1.29) rectangle (6.12,2.63);
+\foreach \xx/\cap in {0/{One bank},7.35/{Separate banks}}{
+ \begin{scope}[xshift=\xx cm]
+ \node[font=\small\bfseries] at (3.2,2.95) {\cap};
+ \foreach \y/\bank in {1.95/$A$,0.65/$B$}{
+ \node at (.37,\y) {\bank};
+ \draw[black!40] (1,\y)--(5.7,\y);
+ \foreach \p in {1.25,2.65,4.05,5.45}{
+ \draw[black!55,fill=white] (\p,\y) circle (.095);
+ }}
+ \draw[line width=1.1pt,sea] (1.25,1.95)--(1.25,2.39)--(4.05,2.39)--(4.05,1.95) (2.65,1.95)--(2.65,2.39);
+ \foreach \p in {1.25,2.65,4.05} \fill[sea] (\p,1.95) circle (.087);
+ \node[sea,right] at (4.2,2.39) {$X$};
+ \end{scope}}
+\foreach \xx/\yy/\zbar/\zend in {0/1.95/-.35/-.146,7.35/.65/-.42/0}{
+ \begin{scope}[xshift=\xx cm,yshift=\yy cm]
+ \draw[line width=1.1pt,rust] (2.65,\zend)--(2.65,\zbar)--(5.45,\zbar)--(5.45,\zend) (4.05,\zend)--(4.05,\zbar);
+ \foreach \p in {2.65,4.05,5.45} \draw[rust,line width=1pt] (\p,0) circle (.146);
+ \node[rust,left] at (2.5,\zbar) {$Z$};
+ \end{scope}}
+\draw[black!22] (6.85,.08)--(6.85,2.93);
+\end{tikzpicture}
+\caption{The same two checks have four joint sign sectors of equal rank in both pictures. On the left the supports overlap twice, so the checks commute. On the right an onsite basis change makes every row diagonal. The construction switches whole components, which preserves dependencies among rows.}\label{fig:switch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+\toprule
+System & What varies & Thermal-write conclusion\\
+\midrule
+Commuting sheet \cite{sheet} & Arbitrary bounded local data & Constant time at fixed Bell excess\\
+Periodic Pauli solid & Periodic 3D Pauli rules of \cite[Theorem A]{Threshold} & Constant time under complete Davies noise\\
+Tuned crystal \cite{crystal} & Side length at one temperature & Stretched exponential on every large torus\\
+Theorem~\ref{B} & Temperature and a common interaction table & Stretched exponential for a growing register\\
+Theorems~\ref{C} and~\ref{D} & Rational local rule at fixed temperature & Undecidable for either lifetime test\\
+\iflimitsincluded
+Theorems~\ref{E} and~\ref{F} & A weak periodic onsite field & Constant time on large multiples of the period\\
+Theorem~\ref{G} & Independent local terms & A diverging lower bound under the stated laws\\
+\fi
+\bottomrule
+\end{tabular}
+\caption{The quantifier on the interaction changes the conclusion. The upper bounds use a dissipation floor. A lower bound on time uses an upper bound on how fast the bath can act.}\label{landscape}
+\end{table}
+
+\subsection{Relation to earlier work}
+
+\paragraph{Quantum information and thermalization.}
+Brown et al.\ \cite[\S III.G]{BLPSW} and Terhal \cite{Ter} distinguish criteria for self-correction. Ground-space splitting, efficient recovery and tolerance of arbitrary local changes impose separate requirements. Alicki and the Horodeckis \cite{AHHH} studied protected thermal observables in four dimensions. Chesi et al.\ \cite[Theorem 1 and \S6.1]{CLBT} developed the logical-subsystem description for mixed encodings. The exact mean in this paper is compatible with a strongly message-dependent material state.
+
+Bravyi and Terhal \cite{BT} give a planar stabilizer barrier obstruction. Bravyi, Poulin and Terhal \cite{bpt} bound the rate and distance of local planar codes. Alicki, Fannes and Horodecki \cite{afh}, Temme \cite{Tem} and Lucia et al.\ \cite{lucia} study relaxation for specific classes of commuting models. Kastoryano and Brand\~ao \cite[Secs.\ VI--VIII]{kb} relate clustering and Gibbs sampler gaps. See also the chain results of \cite{rapid,entropy,kacr} and the entropy inequalities of Stengele et al.\ \cite{css,doubles}. Gibbs preparation with classical randomness \cite{hastings,hj} and phase criteria based on circuits \cite{mks} concern closely related static questions. The planar converse \cite{sheet} bounds memory even when classical equilibration takes much longer.
+
+\paragraph{Three-dimensional designs.}
+Yoshida \cite{Yos} considered translation and scale symmetry. Haah's code \cite{Cubic} avoids string logicals. Its barrier, temperature-dependent size window and eventual rapid thermalization are studied in \cite{Barrier,BH} and \cite[Theorem 1.1]{SCCW}. Other approaches include fractal products \cite{Bre}, welding \cite{Mic,SY}, the proposals of Lin, Wang and Hsieh \cite{LWH}, cored products \cite{RKTY}, symmetry protection \cite{RB,SN} and restricted moves with growing local dimension \cite{Guo}. Xu and Xu \cite{XX} address partial self-correction. Yin, Li, Placke and Khemani \cite[Theorem 1]{YLPK} relate slow relaxation to local redundancies. The periodic Pauli obstruction in \cite[Theorem A]{Threshold} and the free-energy criteria of \cite{free} motivate the use of fluctuating check lists.
+
+Balasubramanian, Davydova and Lin \cite[Theorems 1.1--1.2]{BDL} give recursive three-dimensional CSS storage with thermal initialization. See also the scale-eight realization \cite{Scale}.
+
+Hayden \cite[Theorem 7.5]{Hay} treats thermal protection and perturbative stability at zero temperature. Part II of the \href{https://github.com/pmhayden/passive-quantum-memory}{companion formalization} treats joint stability for designed open boxes, with bounds on perturbed Gibbs weights and drift of decoded observables. Part II allows spatially varying finite-range perturbations up to a fixed strength on these non-uniform boxes, while Theorem~\ref{B} gives exact thermal writes for one crystal under small translation-invariant changes on every sufficiently large cubic torus. Yuan \cite[Theorem 11, Definition 35 and Sec.\ IV]{Yua} obtains near-optimal exponents with thermal encoding. His nesting and layer descent \cite{Yua,Yua2} enter through \cite[\S3]{crystal}. See \cite{Yua3} for code parameters. Liu, Ma and Fang \cite{LMF} and Yin, Li, Khemani and Rakovszky \cite{YLKR} study stability of thermal phases including the four-dimensional toric code. Those perturbations can vary across the sample. Here a single interaction rule generates its layout on every large cubic torus.
+
+\paragraph{Local rules and dynamics.}
+The classical construction uses the fixed-point tiling method of Durand, Romashchenko and Shen \cite{DRS} in the balanced form of \cite{order}. For a different equilibrium construction see \cite{MT}. The expansion estimates use the polymer methods of Koteck\'y and Preiss \cite{KP} and Fern\'andez and Procacci \cite{FP}. The distance estimate in \Aref{u13.1} uses single-site comparison as in \cite{comparison}. The thermal contacts are related to the constructions in \cite{CKG,DLL,GCDK}. Thorngren studies classical storage by gauge averaging \cite{Gauge}. Autonomous correction and periodically driven circuits have different dynamical resources \cite{DOA,DST,circuits}.
+
+\paragraph{Undecidability.}
+Cubitt, P\'erez-Garc\'ia and Wolf \cite[Definitions 1--2 and Theorem 3]{CPW} prove undecidability of a promised spectral-gap problem for translation-invariant nearest-neighbour Hamiltonians on the square lattice at fixed local dimension. See \cite{BC1} for one dimension, \cite{BCW,PLC} for phase diagrams, \cite{SM} for closed-system thermalization and \cite{Lin} for dissipative rapid mixing. A memory test asks about correlations with a reference. In our reduction both answers have integer energies and distinct energies are separated by at least one. Their spacing alone cannot distinguish the answers.
+
+Our earlier passive-storage results \cite[Theorems A and C]{old} use computable families or spatially varying layouts. The equal-spectrum switch in \cite[\S4]{old} preserves even the rank at each assigned syndrome. We combine it with an exact finite-temperature computation test, fluctuating spin domains and a converse for every thermal writer on one translation-invariant table.
+
+\iflimitsincluded
+\paragraph{Fields and disorder.}
+Imry and Ma \cite{IM} compared random-field gains with domain costs. Aizenman and Wehr \cite{AW} proved rounding results in low dimensions. Bricmont and Kupiainen \cite{BK} proved low-temperature order for the three-dimensional Ising model in a weak random field. For the quantum rounding theorem see \cite{AGL}, and for long-range order in random fields see \cite{DZ}. Mi\k{e}kisz \cite{Patterns} studies local pattern fluctuations and Vojta \cite{Rare} surveys rare regions.
+
+Pastawski et al.\ \cite{Pert} studied adversarial perturbations. Landon-Cardinal et al.\ \cite{Long} examined instabilities of long-range proposals. Kay \cite{Kay} studied a perturbed toric code, and Bravyi and K\"onig \cite{Majorana} studied disorder-assisted protection by localization. The fields here reward a prescribed periodic termination of the code. The iid lower bound uses the probability of finding one nearly homogeneous box, without assuming an ordered phase for the disordered sample.
+\fi
+
+\paragraph{Reading guide.}
+For storage, \Aref{r2} fits the hierarchy to the side length. The comparison in \Aref{r6.3} suppresses damaged layouts. Sections~\ref{sec:r8.3}--\ref{sec:r8.4} compare the two orientations in a single material even near a tie. Section~\ref{sec:r9.4} converts the resulting protected factor into an exact thermal write. The finite rules and the induction justifying that comparison occupy \Aref{r3}--\Aref{r5}. For undecidability one can take Lemma~\ref{bank} as input and start at \Aref{switch}. The full converse is in \Aref{u6}, and the extension beyond one machine is in \Aref{u13}.
+\iflimitsincluded
+For the obstruction from periodic fields, \Aref{i1} gives the address argument and \Aref{w2} gives a criterion based on reconstruction. The iid proof in \Aref{i11} is independent of the periodic upper bounds.
+\fi

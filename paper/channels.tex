@@ -1,0 +1,59 @@
+\section{From a typical record to a quantum channel}\label{sec:r7}
+
+\subsection{Observable register}\label{sec:r7.1}
+
+Use DM's two ordinary repair geometries, distinct from the extra classical packing. Only the ordinary auxiliary reduction in \eqref{eq:r21} reads the positive expansion marks. For bare letters and signs use smaller projection and isolation constants $P_B,D_B$ fixed first, then $P>P_B+2C_0+10$ and $D>100(D_B+P)$ where $C_0$ covers the local operations. With $r_0$ now fixed by the auxiliary cap, take bare grouping distance much larger than $r_0+D_B$, and bare cap large enough for a ball of radius $100(r_0+100D_B+1)$ with thickening. Choose the common overlaps and puncture capacities after both repair boxes are fixed. Initially bare gaps are contained in auxiliary ones. In a removed auxiliary component all bare holes there fit one small bare group, if present, and are isolated with active exterior. The common intact shell determines the same repairs even if the bare array was filled. Elsewhere discrepancies are within a fixed small box margin of residual auxiliary gaps. Auxiliary retained blocks therefore survive in the bare array identically, by the projection slack. Terminal exteriors left in both arrays cause no difficulty since projection excludes them. This proves containment and agreement at every scale by induction. The higher redundancy estimator never enters the decoder.
+
+Put $l=\lfloor k/2\rfloor$. Accept full active bare arrays at $l$, and call them good if also full active at $l-1$. Write $P_{\rm acc}$ and $P_{\rm good}$ for the corresponding bare projections tensored with identity on the other layer. From \eqref{eq:r21}, since $2^l\asymp g^k$, for the perturbed state
+\begin{equation*}
+\operatorname{Tr}\sigma(I-P_{\rm good})\le Ce^{-c g^k}.\tag{22}\label{eq:r22}
+\end{equation*}
+On acceptance keep all multiplicities and choose the first $m$ fresh qubits of level $l$ ordered by cell corners in a fixed physical domain. There are at least $c m_l^3$ available, much more than $g^k$. Undoing the reductions gives a factor $\mathbb C^q\otimes\mathcal M$ on the accepted space, with the same computational frame across the direct sum of bare records. Let $\pi(X)$ be the matrix on this factor extended by zero. The decoder extracts the factor on acceptance, returning $I_q/q$ otherwise. Thus
+\begin{equation*}
+D^*(X)=\pi(X)+(\operatorname{Tr}X/q)(I-P_{\rm acc}).
+\end{equation*}
+
+For every matrix $B$ supported in a ball of radius $\lambda^{l/2}$,
+\begin{equation*}
+[B,\pi(X)]P_{\rm good}=0 .\tag{23}\label{eq:r23}
+\end{equation*}
+Here is the application of the one-edit argument. A configuration block of $B$ initially changes only nearby letters, constraints and signs. In a reduction the radius of difference, including the compressed map on surviving registers, is at most $w/\lambda+C D_B$ for input radius $w$. This uses capped search, isolation, cut and only boundedly many layers of disjoint box identifications, with common remote projections already holding on the two sides. The strip keeps individual registers even at a merger. In the present printer the extra computations reconstruct letters in a bounded parent neighbourhood, and the additional classical restoration is \textbf{omitted} in this induction. At $l-1$ the surviving change fits one small bare box. On the full active source any changed target gaps there are repaired to the same grid, or the same grid is forced without a gap. Use one enlarged puncture for the matrix block, excluding the affected positions, omitted rows and parity images in the two protected meshes. One sector descends by parity before avoidance, the other meets a safe mesh immediately. Tree potentials on the common avoiding union differ by layer constants, hence by parent stabilizers on the constrained space when the actual syndrome is extended by zeros. The residual phase acts only on the syndrome factor. Thus the block acts as identity on the full virtual continuing factor. Further chamber elimination and real descent preserve this identity. All selected qubits and the order of corners agree in the target. This proves \eqref{eq:r23} for arbitrary coherent blocks, including matrices on the unused layer by taking coefficients there. This argument requires the positive-syndrome and nonzero-syndrome versions of the mesh lemma.
+
+\subsection{Dynamics with spatial tails}\label{sec:r7.2}
+
+For $O=\pi(X)$ with $\|X\|\le1$ write $\|A\|_{2,\sigma}^2=\operatorname{Tr}\sigma A^\dagger A$. Make individual local summands annihilate identity by replacing $\Phi(A)$ with $\Phi(A)-\Phi(I)A$. This at most doubles the norm bound and has zero net change. Expanding a short summand as a sum of $U A V$ and moving $O$ past $V$ on $P_{\rm good}$ shows its output vanishes on the right of that projector. The \textbf{map norm}, with no expansion cost, then bounds its weighted norm by its norm bound times $\sqrt{\operatorname{Tr}\sigma(I-P_{\rm good})}$. For the tail use its full norm. The same estimate applies to the Hamiltonian commutator taken separately. Thus for some $d_*>0$,
+\begin{equation*}
+\|{\cal L}_t O\|_{2,\sigma}+\|[H,O]\|_{2,\sigma}
+\le C N(e^{-c g^k}+e^{-c\lambda^{l/2}})\le \Delta=e^{-d_* g^k}.\tag{24}\label{eq:r24}
+\end{equation*}
+A unital CP map with stationary dual state contracts the weighted norm by Schwarz. Integrating $\partial_t T_{t,0}^*O=T_{t,0}^*{\cal L}_t O$ gives a bound $t\Delta$ on drift. The same holds for $D^*(X)$ up to a factor two. More generally the proof needs only the corresponding short norm times the square root of \eqref{eq:r22} and the sum of long norms. Spatial tails $e^{-cR^\alpha}$ for any $\alpha>0$ work with exponent $\eta$ if $\lambda^{\alpha/4}\ge g$ (at equality absorb fixed factors), and with the smaller power $\min(\eta,\alpha/8)$ otherwise.
+
+For a Hermitian $O$ as above, $\|[\sigma,O]\|_1\le\beta\Delta$. Integrate $-\beta\sigma^s[H,O]\sigma^{1-s}$ and use three-lines against a contraction. At each endpoint this is Hilbert--Schmidt Cauchy--Schwarz and anti-Hermiticity. In particular for a nonidentity Hermitian register Pauli $P$, choosing an anticommuting register Pauli and using their commutator gives $|\operatorname{Tr}\sigma\pi(P)|\le C\Delta$. Also
+\begin{equation*}
+\|[\sqrt\sigma,\pi(P)]\|_2\le C\sqrt\Delta+
+2\sqrt{\operatorname{Tr}\sigma(I-P_{\rm acc})}.
+\end{equation*}
+Apply the Powers--St{\o}rmer inequality to the Hermitian unitary $\pi(P)+I-P_{\rm acc}$ conjugating $\sigma$, and subtract the complement. These estimates do not assume that the perturbed thermal state commutes with any record projection.
+
+\subsection{Exact marginal and diamond norm}\label{sec:r7.3}
+
+Use normalized maximally entangled projector $\Phi_q$ with reference first. Set
+\begin{equation*}
+\omega=q(I\otimes\sqrt\sigma)({\rm id}\otimes D^*)(\Phi_q)(I\otimes\sqrt\sigma)
+=\frac{1}{q}\sum_P P^{\mathsf T}\otimes\sqrt\sigma D^*(P)\sqrt\sigma .
+\end{equation*}
+It is positive and its material marginal is exactly $\sigma$. Its reference marginal $\rho$ satisfies $a=q\|\rho-I/q\|\le Cq^2\Delta$ by the Pauli expectations. Define the encoder by its normalized Choi state
+\begin{equation*}
+\widehat\omega=\frac{\omega+[(1+a)I/q-\rho]\otimes\sigma}{1+a}.
+\end{equation*}
+The added term is positive of trace $a$. This gives both desired marginals, without postselection. For $\omega$ the decoded Bell overlap is
+\begin{equation*}
+q^{-2}\sum_P\operatorname{Tr}\sqrt\sigma D^*(P)\sqrt\sigma\, T_{t,0}^*D^*(P).
+\end{equation*}
+The identity contributes one inside the sum. Replacing each sandwich by $\sigma\pi(P)$ for the nonidentity terms costs at most the square-root commutator bound. Weighted Cauchy--Schwarz and \eqref{eq:r24} then give $\operatorname{Tr}\sigma P_{\rm acc}+O(t\Delta)$ per term. The Choi adjustment costs at most $a$ in overlap. Bell infidelity is therefore at most
+\begin{equation*}
+C\left(e^{-c g^k}+\sqrt\Delta+t\Delta+q^2\Delta\right).
+\end{equation*}
+Diamond distance is at most $2q$ times the square root of this expression by purification of the input from the maximally entangled vector and the pure-state trace-distance bound. Taking $m\le c g^k$ and $t\le\exp(c g^k)$ with sufficiently small constants proves \eqref{eq:r1} since $g^k\ge c_b L^{(\log_\lambda 2)/4}$. It gives the stronger size-dependent scale $g^k$ when rounding is particularly favourable.
+
+An actual thermal sample has a simpler write. Test acceptance and swap the input with the factor, discarding the old contents. On rejection discard the input and keep the rejected sample. Pinching costs $O(\sqrt{\operatorname{Tr}\sigma(I-P_{\rm acc})})$ in trace norm on the mean. Pauli twirling the accepted factor then costs $O(\Delta)$ by the unitary commutator estimate, uniformly in register size. The result $\bar\sigma$ is a product with $I/q$ on acceptance. The nonidentity Bell coefficients of the mean write are $\bar\sigma\pi(P)$ in the expansion above. The same drift bound gives exponentially small mean infidelity and exponentially small mean marginal error. For each fixed bath and any ensemble of mean $\sigma$, each sample's Bell overlap is $CN$-Lipschitz in time by the generator bound. On a net up to $\exp(d g^k)$ of spacing $\exp(-d g^k)/(1+CN)$, Markov's inequality with threshold $\exp(-d g^k)$ and the union bound give simultaneous exponentially small infidelity except on exponentially small probability for sufficiently small $d$. This is a separate typical-sample assertion. In the unperturbed case the mean sample write is exactly thermal since each bare configuration is maximally mixed on its space.

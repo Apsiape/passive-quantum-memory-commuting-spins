@@ -1,0 +1,428 @@
+\section{Periodic fields on a hierarchy with error correction}\label{sec:w1}
+
+The interval construction hides the address of a command. Its redundancy gives a different way to select a terminating pattern. Reward agreement everywhere with one specified finite-depth array. A single changed parent requires many discrepancies in its descendants. Equations in this section use H.
+
+\begin{mainthm}[A field of zero spatial mean]\label{F}
+
+Take the material \eqref{eq:r26} with the parameter choices of step C8 and the dissipation floor of \Aref{w9}. The initial penalty scale in step C8 must be large enough for $\eta<\nu/4$ in \eqref{eq:w9}. For every $\epsilon>0$ there is a \textbf{single periodic, spatially mean-zero onsite field on the classical letters}, of norm at most $\epsilon$ per site, with the following property. For each fixed $1\le\beta<\infty$, on all sufficiently large cubic tori of side divisible by its period,
+\begin{equation*}
+\sup_{E,D:\ E(I_2/2)=\sigma}
+\langle\Phi|({\rm id}\otimes D T_s E)(\Phi)|\Phi\rangle
+\ \le\ \tfrac12+C_{\beta,\epsilon}/\sqrt{s},\qquad
+\sigma=\frac{e^{-\beta(H+V)}}{\operatorname{Tr}e^{-\beta(H+V)}}.\tag{H1}\label{eq:w1}
+\end{equation*}
+
+\end{mainthm}
+
+Here $\Phi$ inside a channel denotes the normalized Bell projector. We use the primitive bath of \Aref{w9} with a fixed nonzero linewidth, or stationary Markov dynamics with the same lower bound on dissipation. The constant can be immense. The field period, magnitude and lifetime bound are independent of the side. The quantifier on sizes is enough to disprove a guarantee on all sufficiently large tori. With common rate bounds on a compact temperature band the constant and size cutoff can be chosen uniformly. The same field works for the whole stated low-temperature range, including the ideal interval $1\le\beta\le2$. Small uniform changes of \textbf{record energies} allowed in \Aref{r9.1} can be included in the base material.
+
+Three scales compete. The ordinary gap cost grows like $g^k$, a live cell's signed cost can grow like $\lambda^k$, and changing a reconstructed letter requires at least order $q^k$ disagreements with $q\ge c t^2$. Here $g=\sqrt2$, $t=2^{n^2}$ and $\lambda=\Theta(2^nt)$.
+
+We use two depths. The reference terminates at $k$. We first sum thermal fluctuations only through $j=\lfloor\theta k\rfloor$, with $\theta>0$ small. The field strength $w$ satisfies
+\begin{equation*}
+w\lambda^{3j}\longrightarrow0,\qquad
+w q^k/\lambda^k\longrightarrow\infty .\tag{H2}\label{eq:w2}
+\end{equation*}
+After making the estimates we \textbf{fix} $k,j,w$ and take the side to infinity. This order also allows a spatial period independent of the side.
+
+\subsection{General criterion and notation}\label{sec:w2}
+
+Here are sufficient hypotheses for the criterion below. They specify the class without any assumption about performance in a spatial field, about which decoder is optimal, or about the existence of a gap in the bath generator. We spell out the unperturbed estimates so they can be replaced in other implementations.
+
+\textbf{Records and reduction.} A fixed finite classical letter at each site controls a bank of commuting Pauli rows on that letter assignment. All interaction terms are bounded finite-range functions of the letters and enabled signs. Their incidence is bounded. Each nonzero microscopic record $r$ fixes all these values. Its projector $P_r$ carries a scalar energy. There is a deterministic, local, multilevel reduction $r\mapsto X_i$ with length units comparable to $\lambda^i$. At any fixed depth the alphabet, including stored spatial decorations, is finite. Use periods large enough for all collars. We also need the following properties.
+
+\begin{itemize}
+\item A record $X_{i+1}$ gives a unique repaired predecessor $Y_i$. All predecessors are obtained by compatible, isolated insertions into $Y_i$. Empty lists are allowed. Restrictions, compatibility and restoration are local, as in step C1. Inverse lookup uses a bounded parent collar, with old data kept spatially. Forward tests, including those for a small isolated component, have bounded radius in parent units. The forward and inverse propagation through depth $i$ are at most $C\lambda^i$ in physical units. Constants may depend on the fixed material. In particular, component names are never read as global variables.
+\item For a fixed microscopic record, local changes of variables with both directions of bounded propagation through depth $i$ factor the record subspace into local multiplicities, fixed factors, and remaining spatial registers subject to commuting Pauli constraints. All choices are local in the record. This includes a padded unitary implementation on the relevant subspaces. At a terminal interior there are no remaining registers. Boundaries of gaps can carry arbitrary surviving constraints within the propagation bound. For the constant bound require in addition the disabling property of Lemma~\ref{blank} or an equivalent local patch rule with the same support and multiplicity bounds.
+\end{itemize}
+
+\textbf{Reference and distance.} For arbitrarily large $k$ there is a clean periodic terminal grid $Y_k^*$, period $B\asymp\lambda^k$ in physical units, with canonical all-positive microscopic inverse $r_*$. Use $Y_i^*$ for its intermediate arrays. The star always denotes the reference. Without the star $X_i$ is the variable record before repair and $Y_i$ is its repaired version, determined by $X_{i+1}$. All arrays below $k$ are active without gaps. Use cubes of side $B$ as bins. A bounded number of reference cells per bin suffices. The letters of $r_*$ are $c_x$. For any $r$, set
+\begin{equation*}
+d(r)=\#\{x:r_x^{\rm letter}\ne c_x\},\qquad
+m(r)=\#\{\text{enabled negative rows}\}.
+\end{equation*}
+At level $i$ the ordinary packing is the array on which the quantum reduction actually works. An auxiliary classical packing can fill some of its gaps. It agrees on the ordinary cells but confers no quantum recovery at the extra sites. If the two coincide, a single packing suffices. Let $N_k$ count reference cells missing or different in a \textbf{classical} reconstruction inside $X_k$, counting location and letter. Let $M_k$ be the total ordinary gap mass, dominating volume thickened by one in current units. A top ordinary record agrees with the reference off a bounded enlargement of at most $C(N_k+M_k)$ bins. More precisely the changed ordinary cells, missing reference cells and their fixed collars support all differences, including stored decorations and positions of remaining registers. Remaining constraints have bounded diameter in top units. The signed systems and local factors at later stages depend only on the surviving data, with the same continuing space for every choice of earlier isolated lists. Each insertion and all the data it replaces fit a ball of bounded radius in parent units. Spatial choices of the maps and their inverses admit the common gate and collar convention of \Aref{w3.4} and \Aref{w6}, with support and dependency radii uniform in depth in the current units. This allows records to be joined along a thick common collar that has only independent factors. Require
+\begin{equation*}
+N_k\le C q^{-k}\big(d(r)+m(r)\big).\tag{H3}\label{eq:w3}
+\end{equation*}
+A separate classical reconstruction matters here. A negative row can cause a quantum gap even when the entire classical pattern is recovered.
+
+\textbf{Unperturbed law.} Write $W_i$ for the pushforward of the unnormalized Gibbs weights to $X_i$, with any positive common scalar at each level. Use the ordinary conditional probabilities, which are unchanged by these scalars. Fix $1<g\le u<q$, $a_i=A_0g^i$, and sufficiently large $A_0$ after geometry. The constant $u$ bounds the growth of the top log gain. In the interval construction we use $u=\lambda$. The following bounds hold with fixed constants.
+
+\begin{enumerate}
+\item Given the parent, a list $I$ at $i$ has conditional probability
+\begin{equation*}
+\frac{1}{Z_i(Y_i)}
+\prod_{\alpha\in I} z_\alpha(Y_i)
+\exp\{\Psi_i((Y_i)_I)-\Psi_i(Y_i)\}.\tag{H4}\label{eq:w4}
+\end{equation*}
+\end{enumerate}
+
+The scalar activities are nonnegative local functions on the test neighbourhoods. The bounds on activities can be taken with the insertion labels, positions and support templates fixed independently of the exterior, and failed local tests assigned weight zero. Insertions that pass their individual tests are jointly legal exactly subject to their pairwise separation tests, and sublists are legal. The activity sum of suprema per unit bin is $\le e^{-c\beta a_i}$, \textbf{also after multiplying each by} $e^{\beta d_0 b_\alpha}$, where $d_0>0$ is fixed and $b_\alpha$ counts negative microscopic rows in the insertion's residual history. Terms in $\Psi_i$ have summable absolute local norm $\le e^{-\delta\beta a_i}$ with additional weight $e^{\delta\beta a_i l}$ for connected covering size $l$, including paths. A local norm sums the suprema of templates meeting any one unit ball, then takes the largest such sum. The support conventions and the large-dilation condition for transporting long terms are as in \Aref{w4}.
+\begin{enumerate}[start=2]
+\item For a fixed ordinary packing at $k$, denote by $n_o$ the number of reference cells that are missing or changed in it, including ordinary gaps. One may equivalently use a bounded enlargement. Require $n_o\le C(N_k+M_k)$. The top estimate used is
+\begin{equation*}
+\sum_{\rm decorations}
+\frac{W_k(X_k)}{W_k(Y_k^*)}
+\exp\{\beta d_0 b_{\rm top}-C_1\beta u^k N_k\}
+\le \exp\{C_2(1+k)n_o-c_1\beta a_k M_k\}.\tag{H5}\label{eq:w5}
+\end{equation*}
+\end{enumerate}
+
+Here $b_{\rm top}$ counts negative rows in the no-insertion inverse. The estimate is at fixed ordinary exterior and shapes, with $N_k$ evaluated \textbf{inside} the sum. The number of ordinary packings on a specified set of $h$ exceptional bins is at most $\exp(C(1+k)h)$. It suffices to enumerate the exceptional bins and changed regular data. Neither negative-row counters nor $N_k$ need be weights of a physical Hamiltonian.
+\begin{enumerate}[start=3]
+\item The microscopic inverse without insertions from $X_j$, denoted $r^0(X_j)$, has
+\begin{equation*}
+m(r^0(X_j))\le b_{\rm top}+\sum_{i=j}^{k-1}\sum_{\alpha\in I_i} b_\alpha .\tag{H6}\label{eq:w6}
+\end{equation*}
+\end{enumerate}
+
+Indeed each residual microscopic defect belongs to a surviving group until removed. A version with a fixed constant on the right suffices.
+
+\begin{prop}[Distance criterion]\label{criterion}
+
+Under the common hypotheses above, including the slack in the local insertion bounds of \Aref{w4} and the dissipation floor of \Aref{w9}, arbitrarily weak periodic onsite letter fields give a polynomial upper bound on thermal-write lifetime at any fixed positive Bell advantage on all large multiples of their periods. This uses the whole-component exchange of \Aref{w6} and \eqref{eq:w22}. With local disabling and the partial spatial cuts of \Aref{w8} the bound improves to \eqref{eq:w1}. In either case the field can have zero spatial mean if $\max_c\operatorname{freq}_{r_*}(c)\le1-\nu$ uniformly for some fixed $\nu>0$. The conclusions apply at a single temperature if the estimates are only given there.
+
+\end{prop}
+
+This is a distance versus energy test for deterministic reductions with a dilute gas of removable defects. The class is wider than printers with identifiable copies of any one signal.
+
+\subsection{Checking the hypotheses on the hidden interval printer}\label{sec:w3}
+
+\subsubsection{A periodic reference with no continuing quantum bank}\label{sec:w3.1}
+
+Use \Aref{r2}, \Aref{r3} and \Aref{r8}. The physical length of a level-$i$ cell on one axis is $l_i(x)=(S^i{\bf1})(x)$, with
+\begin{equation*}
+S=\begin{pmatrix}1&b-2\\1&b-1\end{pmatrix},\qquad
+\lambda+\lambda^{-1}=b,\quad p=\lambda^{-1},\quad b=hU\,1967\,2^n\,16t .
+\end{equation*}
+The normalized lengths $l_i/\lambda^i$ are between .99 and 1.01. Choose all terminal types B, signs $\tau_a=-$, and both endpoint potentials zero on each axis. The terminal test is satisfied since $-({\bf1}_A-\rho_-) = \rho_->0$ on B. Use the prescribed fast command \eqref{eq:r25}, slow marker one and forced padding. The real input complex is empty. This terminal cell repeats. Inflate $k$ times and set all enabled rows positive. The spatial period $B=l_k({\rm B})$ is an integer. A single tile need not admit any simulation at a tiny torus size. The periodic \emph{cover} supplies all collars and we work on large multiples. Positive rank follows from the CSS construction and the clean inverse. The placement of each centre and its whole overlap letter is now fixed.
+
+The uniform word was chosen for simplicity. There is no need to solve the nearest-residue fitting problem, to optimize the terminal sign in the unperturbed ensemble, or to reconstruct the hidden logic gate by gate from physical probes. For the positive one-sign version one can instead use all A and zero potentials. The two prescribed fields can be combined on common multiples for the tensor sum, with a split norm budget.
+
+\subsubsection{From recovery of an erased region to separation in Hamming distance}\label{sec:w3.2}
+
+For a microscopic record run \textbf{both} forward reductions of \Aref{r4} and \Aref{r5}. At $i$ count as wrong each reference cell not present at exactly its prescribed box with exactly its prescribed full letter in the classical packing. This defines $N_i$. A reference cell partly covered by a hole is wrong. The filled portion outside the wrong boxes is literally common to the two packings. The unit thickening of the union of wrong boxes costs at most $C N_i$. At the first step, deletions are fixed neighbourhoods of mismatches and minus signs. A mismatch requires a changed letter nearby. Thus $N_0\le C(d+m)$.
+
+\textbf{Claim.} For $0\le i<k$,
+\begin{equation*}
+N_{i+1}\le C_* t^{-2}N_i\tag{H7}\label{eq:w7}
+\end{equation*}
+with $C_*$ fixed before $n$. This includes the step \textbf{into} terminal mode.
+
+First do the ordinary isolated repairs. By step B1, if the classical array is already full in a repair box, shell uniqueness leaves it unchanged. Otherwise a change is within a bounded distance of an old hole. A fixed enlargement of the wrong boxes therefore covers the new disagreements. The box and reporter radii are chosen before $n$.
+
+Test a reference parent centre. Include its recognition and overlap collar in a child cube of side $C_A\lambda$ with fixed extra margins. If fewer than $c_*t^2$ original wrong boxes meet this enlarged cube, the unit thickening of the region of possible disagreement there has volume at most $C c_*t^2$. Choose $c_*$ sufficiently small. This suffices for the actual trial to qualify by volume. It also forces its output to be the reference.
+
+Here are details of that last implication. In the selected-line construction of step B2, exclude lines hitting the enlarged region of disagreement, including the actual holes. Equivalently discard the projections of a unit net covering it. Their area is $O(c_*t^2)$ in each transverse plane. Discard a coordinate if either relevant set of missing partners has length above $\sqrt{c_*}t$, allowing fixed factors. The discarded length is $O(\sqrt{c_*}t)$ by integration. In every transverse product of two repeat intervals, of lengths between $t/2$ and $2t$, there remain lines selected in the actual test that see only the prescribed array. One can take the union with the original trial exclusions, with their smaller-than-a-fixed-fraction margins. Such lines give active mode, all axial endpoints, types, repeat offsets and flags. An agreement point specifies the repeat on both lines, since the anchored cell endpoints, the offset, the length and the full axial type word for that repeat fix all its endpoints. The intact comparison lines thus fix the reference mesh throughout the smaller test region. For the repeated three-dimensional raw report take a crossing of three such lines in each repeat product. Such a triple exists by the three projected area bounds and the discarded lengths. The common report there determines the recovered report by the connected-grid uniqueness in step B2. Thus the common reconstructed interior is exactly the prescribed one, including the circuit data. Enlarging the trial margin covers the whole overlap read by recognition. The actual rule need not know which lines we selected for this comparison.
+
+The trial is at the actual permitted mesh point for that reference centre. It therefore retains this parent. Its \textbf{children} are active at every one of these tests, also when the proposed parent is terminal. No recovery of values inside an already terminal child region has been used. A wrong parent consequently needs at least $c_*t^2$ wrong child boxes in its enlarged cube. The cubes have bounded overlap by parent spacing. This proves \eqref{eq:w7}. In particular $q=t^2/C_*>\lambda$ for sufficiently large fixed $n$, as $h,U$ are already fixed. The conclusion applies to \emph{arbitrary} microscopic records, with no assumption about the density or shape of damaged patches.
+
+\subsubsection{Energies, gaps and insertion weights}\label{sec:w3.3}
+
+For the following application of \Aref{r5} there is no noncommuting source and no positive-expansion mark. Use the bare law. The common volume terms always cancel. Log costs below are in energy units, multiplying by $\beta$ for actual log weights. \eqref{eq:gC2} has four pertinent parts.
+
+\begin{itemize}
+\item Each live \textbf{classical} cell contributes a signed price of absolute value at most $C_b F\lambda^i$. Indeed $p^i l_i(x)l_i(y)=O(\lambda^i)$, and the fast label has bounded value times $\lambda^i$. The coefficients divided by $\beta$ are bounded. These sums include classical cells in ordinary gaps. At level $k$ the difference from the reference is at most $C_b F\lambda^k N_k$. All unmatched cells of the competitor are inside unmatched reference volume, and cell volumes are bounded below.
+\item Stopped prices of residual histories are controlled per gap by \eqref{eq:gC4}. Their possible gain is at most $C_b F B_i(G)+C_b F\sum_{r<i}\lambda^{-r}|Z_r(G)|$. This uses the signed type charge \textbf{together with} the fast marker and the end terms of a terminal run. By the order of $K,D_0$ this leaves a fixed positive portion of the reserves in \eqref{eq:gC3}. $B_i(G)$ includes initial thickened omissions of the residual history, hence controls its minus signs up to a fixed factor. The current boundary reserve is $3s^i h_i$ with $s=\lambda^{6/5}$. We never charge all missing volume at that speed.
+\item Lost ordinary slow markers cost at most $C K g^k(N_k+M_k)$. In particular, for an unchanged classical cell omitted only from the ordinary packing the constant on $K g^k M_k$ is a numerical packing constant. A missing cell has its interior in the gap. Changed short terms and the effect of a changed deep collar cost at most $C_b(1+g^k)(N_k+M_k)$, by \eqref{eq:r10} and step C5. The absolute local norm of the tail bounds its difference by $C_b e^{-\delta\beta a_k}(N_k+M_k)$ in log units. In a comparison involving decorations this counts changes to data \textbf{anywhere} in the gap. A covering by unit balls uses $O_b(M_k)$ balls.
+\item Beyond the private dimensions already allowed in \eqref{eq:gC3}, the regular rank costs at most $\exp(C_b(N_k+M_k))$ since the agreeing terminal interiors have no remaining bank. No choice of basis on an entire gap is counted. An ordinary packing on its changed bins has log count $O_b((1+k)n_o)$ up to a fixed collar, from bounded packing density and mesh positions. Its complement fixes the gap shapes.
+\end{itemize}
+
+Use the pointwise bounds first, then sum the products of scalar gap weights times private dimensions by \eqref{eq:gC3} at fixed exteriors. The term $-A_0g^k M_k$, $A_0=b^2K$, absorbs the losses proportional to $M_k$, leaving a fixed fraction. Here $b^2$ beats the numerical marker constant and $K$ is chosen after the $C_b$ of the short estimates. The losses proportional to $N_k$ are bounded by $C_1\lambda^k N_k$. This proves \eqref{eq:w5}, keeping a small fixed $d_0 b_{\rm top}$ from the residual reserve. In particular a full ordinary gap with zero boundary is covered. There is no appeal to a typical sign or typical arrangement of a gap's interior.
+
+Equation \eqref{eq:w4} is step C4. The same unused reserve on initial omissions gives the marked activity estimate by the proof of \eqref{eq:gC5}. A regular exterior costs at most the stated placement and collar factors, and the additional factor $e^{\beta d_0 b_\alpha}$ is paid \emph{before} summing its decoration. The gas itself remains unmarked. In \eqref{eq:w6} an earlier gap and its stored residual history pass to a unique parent group or are removed in an isolated box. Undoing an ordinary insertion in an intact region reinstates a clean lift there. No other negative row has a new owner. This is exactly the residual convention of steps C1 and C2. The same counting works with a bounded multiplicity if some stored strips are duplicated, by using a single owner. These arguments use step C8 with the record estimates of \Aref{r9.1} for finite $\beta\ge1$, so factors in the exponents scale with $\beta$, and the bounds on the geometric constants do not. We need no control of the exact coherent perturbation expansion.
+
+\subsubsection{Spatial and quantum inputs}\label{sec:w3.4}
+
+Use the puncture and cut statements of \cite[\S\S5,8,13]{crystal} and step C1. The puncture map extracts the omitted syndrome coherently and applies a local correction. On the continuing factor the changed constraints act as identity times a local projection on the other factors. Keep its range as a multiplicity. Use only complete Clifford stages at a cut, eliminate a whole chamber or leave it, and extract only individually generated fixed bits and genuinely free interior factors. Conjugated Pauli rows surviving restriction to the fixed bits are Pauli constraints or scalars. Remaining wires are stored individually. Every construction here is on a fixed record.
+
+One can implement the local identifications with pure padding and extend isometries on their input subspaces to unitaries, keeping the unused pads fixed. In the puncture step syndrome extraction with controlled correction has a local unitary extension before choosing the local range basis. This gives local representatives for all factor algebras in both directions. Compose with identical choices on identical collars. The bounds on propagation add geometrically, including if a new gap component joins very distant regions. The classical recovery used in \eqref{eq:w7} does nothing to the quantum state. At fixed depth, degrees, multiplicities and support sizes are finite with possibly very large constants. For local blanking use Lemma~\ref{blank}, retaining the fixed safety margins. Open edges require no new signs. These facts verify the spatial inputs in \Aref{w2}.
+
+\subsection{How the field acts after summing lower defects}\label{sec:w4}
+
+Write the added interaction as $w\sum_x v_x$, with $\|v_x\|\le1$ and
+\begin{equation*}
+v_x(a)-v_x(c_x)\ \ge\ \nu\,1_{a\ne c_x}.\tag{H8}\label{eq:w8}
+\end{equation*}
+Plain mismatch costs work with $\nu=1$. For zero spatial mean take
+\begin{equation*}
+v_x(a)=\operatorname{freq}_{r_*}(a)-1_{a=c_x}.
+\end{equation*}
+This is a diagonal operator of spatial average zero on each period. Its penalty is $1+\operatorname{freq}(a)-\operatorname{freq}(c_x)$ on a wrong letter. In the interval construction the offset advances inside a repeat of length $t$ or $t-1$ on every active line. A fixed microscopic letter fixes that offset. Thus each letter has frequency at most $1/(t-1)$, so $\nu=1/2$ suffices. The field is uniform on all the qubit banks, acting as identity there.
+
+Let $W_i^w$ include this perturbation, with exactly the same common scalars as $W_i$. For $X=X_j$ and $r=r^0(X)$, put $R_i=\log(W_i^w/W_i)$. The required estimate is
+\begin{equation*}
+R_j(X)-R_j(Y_j^*)\le
+-\beta w\nu\,d(r)+\eta\beta w\,[d(r)+m(r)],\qquad \eta<\nu/4,\tag{H9}\label{eq:w9}
+\end{equation*}
+provided $w\lambda^{3j}$ is sufficiently small. In particular the error counts microscopic differences, even if they are a vanishing fraction of a bin. An error proportional to $w B^3$ per changed bin would generally swamp the signal.
+
+\subsubsection{A local log estimate, including the dependence on the strength}\label{sec:w4.1}
+
+Here is a proof. Use $z$ complex in place of $w$ temporarily. All logarithms below are defined by the convergent expansion around zero field, with the ordinary real value at zero. At an inverse step denote the conditional partition sum in \eqref{eq:w4} with extra factor
+$\exp(R_i((Y_i)_I;z)-R_i(Y_i;z))$ by $Z_i^z(Y_i)$. Put $H_i(Y_i;z)=\log Z_i^z(Y_i)-\log Z_i(Y_i)$. Direct conditioning gives
+\begin{equation*}
+R_{i+1}(X_{i+1};z)=R_i(Y_i;z)+H_i(Y_i;z),\qquad
+R_0(r;z)=-\beta z\sum_x v_x(r_x^{\rm letter}).\tag{H10}\label{eq:w10}
+\end{equation*}
+We retain each correction as a function of the array on which it was born. In particular, evaluating \eqref{eq:w10} on the no-insertion inverse requires no new summation of the older corrections.
+
+We give the norm details, since using a small-activity estimate at the final depth $k$ for this dense field would be unjustified. There are fixed $C_b,c_b,\kappa>0$ such that, on the disc
+\begin{equation*}
+|z|\le r_i=\kappa\lambda^{-3i},
+\end{equation*}
+the two insertion logarithms $\log Z_i^z,\log Z_i$ at step $i$ have spatial expansions with local norm at most $C_b e^{-c_b\beta a_i}$ at exponent $c_b\beta a_i$ on connected covering size. On the half disc the difference $H_i$ has the stronger bound
+\begin{equation*}
+C_b |z|\lambda^{3i} e^{-c_b\beta a_i}.\tag{H11}\label{eq:w11}
+\end{equation*}
+Constants can change by fixed factors between occurrences.
+
+To verify this inductively, use a short diameter cutoff $D/4$ in current units, smaller than the isolation distance divided by the fixed support margins. Insertion overwrites have bounded diameter, and their test balls have radius $O(D\lambda)$. After inverse lookup from one parent a connected child support of size $l$ has size $\le C(1+l/\lambda)$, by sampling a covering tree at spacing $\lambda$ and adjoining lookup collars. If still long, it has size $\le C' l/\lambda$. Short supports stay short. An old template is carried as one function, including its location, without splitting into terms for the possible letters or corners. At most $C_b\lambda^{3(i-h)}$ unit bins at scale $h$ are needed to cover the preimage of a bounded lookup region at $i$. These are the rescaling conditions in the criterion. As in step C4, take the dilation large compared to fixed covering losses times $g$.
+
+For $|z|\le r_i$, all earlier steps $h<i$ are in their half discs. By \eqref{eq:w11} the carried short parts together with the original field have local norm at most
+\begin{equation*}
+C_b\beta |z|\lambda^{3i}
++ C_b|z|\lambda^{3i}\sum_{h<i}e^{-c_b\beta a_h}.
+\end{equation*}
+A template counted here can be located by any of its points in the preimage with the fixed lookup margins. The inverse radii over repeated steps sum geometrically in parent units. The long part has exponentially small local norm with exponent $\delta'\beta a_i$, decreasing the original fixed exponent once. Indeed a term staying long must have had $l\ge cD\lambda$ in the preceding units. The gain $\lambda/C'$ on covering size pays the fixed exponent loss of the log estimate below, the factor $g$ and the bounded number $O_b(1)$ of child bins. This argument applies to directly carried old long terms and newly born ones together. More explicitly, one can keep an incoming exponent $\delta'\beta a_i$, use $\delta'\beta a_i/C_0$ after the log, and require $g(l'+2)\le l/(2C_0)$ for long outputs of size $l'$. $C_0$ is a fixed covering and tree loss, independent of dilation. The spare exponential pays bin counts and yields incoming norm $\le e^{-\delta'\beta a_{i+1}}$ at the next step. Choose $\delta'$ sufficiently small after the test ball sizes and $A_0$ large after it.
+
+The short change splits over insertions. Take $\kappa$ small enough that it consumes less than one quarter of the activity exponent per insertion. Include it in $z_\alpha$ for the calculation of $Z_i^z$. For the original tail and the added long terms use a factor $1+(\exp(\Delta\psi)-1)$ per template, with $\Delta$ its change under the entire list. A selected factor must see an insertion. Its absolute majorant is $4\|\psi\|$, paid just once regardless of the number seen. Contact includes the whole insertion test ball, all incompatibilities and a fixed buffer of the support. A connected selection is one object in a gas of mutually excluding objects.
+
+For completeness, the two tree sums giving the log estimate are as follows. With the weight $e^{\delta'\beta a_i l/2}$, the local sum of primitive bounds is $\le C_b e^{-c_b\beta a_i}$. This uses $\delta'$ small enough to pay for the whole test ball of an insertion. For a fixed root of size $l$, unordered children cost at most $\exp(C l C_b e^{-c_b\beta a_i})\le e^l$ by induction on tree depth, retaining one unit of exponent for descendants. This counts connected selections by spanning trees. For the logarithm of the resulting exclusion gas the alternating sum over connected subgraphs is bounded by the spanning tree count. Indeed with a fixed edge order, group by greedy minimum tree. The extra allowed edges are independently optional, so each group contributes at most one in modulus. Rooting a term at a specified contact absorbs the root choice in the exponential-series factorial, giving the same unordered-child bound a second time. The two $e^l$ losses and fixed buffers are paid in the exponent $\delta'\beta a_i/C_0$. Test balls were counted in full before buffering. This proves an absolutely summable local series, uniformly also for complex $z$ and external data. Exponentiating agrees with the finite gas by the power series identity, initially at small activities and then throughout the bounds by absolute convergence. It gives a nonvanishing partition sum and an analytic logarithm. In forming these local functions, use the entire test neighbourhood for the activity, set a failed term to zero, and use the same bounded extension of any local template to unused data. Every compatible sublist is allowed. Thus each selected tail factor can evaluate its local change using just the insertions seeing its support, and the expansion need not test global admissibility. This is the ordinary step C4 argument with a small complex short tilt.
+
+Apply Cauchy's formula to the \emph{difference from the value at zero} on the disc of radius $r_i$. For $|z|\le r_i/2$ the resulting kernel has integrated absolute bound $2|z|/r_i$. The uniform sum of spatial suprema on the contour can be integrated directly. This proves \eqref{eq:w11} with no factor depending on the number of histories. The induction starts with the displayed $R_0$. The choices can be made with a fixed sufficiently small $\kappa$, since the contribution of the earlier corrections divided by $\beta |z|\lambda^{3i}$ is bounded by a fixed constant times $\sum_h e^{-c_b a_h}$, made small after the geometry and exponents are fixed.
+
+\subsubsection{Compare at the level where each correction arose}\label{sec:w4.2}
+
+The inverse $r^0(X)$ is an admissible microscopic configuration. Forward reduction of this very configuration through $j$ returns the arrays used on the right of \eqref{eq:w10}, with empty lists. If it differs from $r_*$ on $d$ letters and $m$ negative rows, the set of all differences of the level-$i$ spatial records is covered by at most $C_b(d+m)$ unit balls there. Changes in enablement are within a fixed microscopic collar of changed letters. Forward dependency has radius $C_b\lambda^i$, including B1 and B2. A change of a global component name is irrelevant. Only templates touching these balls can distinguish the arrays. Thus by \eqref{eq:w11}, the total correction in their log ratio is bounded by
+\begin{equation*}
+C_b |w|(d+m)\sum_{i<j}\lambda^{3i}\exp(-c_b\beta A_0 g^i).
+\end{equation*}
+The sum can be made arbitrarily small at the fixed geometric parameters by the initial scale of penalties. Absolute convergence holds even if the large volume multiplier dominates the first several ratios at smaller penalties. Apply \eqref{eq:w8} at the microscopic end. This proves \eqref{eq:w9}. For a compact or all-cold application the worst smallness test is at $\beta=1$.
+
+\subsection{A bound for an entire prescribed set of deviations}\label{sec:w5}
+
+For the general criterion choose $\xi,\theta$ with $0<3\theta\log\lambda<\xi<\log(q/u)$, $\theta<1$, and take $w=e^{-\xi k}$, $j=\lfloor\theta k\rfloor$. For the interval construction we may use $q\ge\lambda^{3/2}$, $w=\lambda^{-k/4}$, $\theta=1/24$ at sufficiently large fixed dilation. In either case take $k$ sufficiently large for the estimates below, with $w\le\epsilon$. The resulting lifetime constant need not improve as $k$ increases.
+
+Use the full split record \textbf{$X=X_j$} as comparison variable. Set $Y=Y_j^*$. Mark a bin of side $B$ if $r^0(X)$ differs there from $r_*$ in a letter or anchored row record, with disabled taken as a distinct value. Write $S(X)$ for the set of marked bins. The no-insertion inverse and forward map are mutual inverses on this set of representatives. In particular $S(X)=\varnothing$ forces $X=Y$.
+
+We prove, for any specified set $S$ of $h>0$ bins,
+\begin{equation*}
+\sum_{X:S(X)=S}\frac{W_j^w(X)}{W_j^w(Y)}
+\le \exp(-p_j h),\qquad p_j\ge c_b\beta a_j .\tag{H12}\label{eq:w12}
+\end{equation*}
+There is no cost proportional to the number of bins outside $S$.
+
+Run the reduction from $X$ to $X_k$, recording every list $I_i$ for $j\le i<k$. Put $n_I=\sum_{i=j}^{k-1}|I_i|$. Two locality facts will be useful.
+
+\begin{itemize}
+\item All the differences at $k$ and every listed insertion lie in a fixed enlargement of $S$ in $B$-bins. This follows by forward locality from $r^0(X)$. At level $i$ a cover of the possible locations uses at most $C_b h\lambda^{3(k-i)}$ unit bins. Enlargements here and below have radius independent of $k$.
+\item Conversely,
+\begin{equation*}
+h\le C_b(n_o+n_I)\le C'_b(N_k+M_k+n_I).\tag{H13}\label{eq:w13}
+\end{equation*}
+\end{itemize}
+
+For inverse lookup, differences arise only at a changed top cell, in a gap or at an insertion. A single insertion, including its stored earlier data, and its entire inverse influence lie in a ball of radius $C_b\lambda^{i+1}$. Top gaps are covered by the affected reference cells with bounded thickening. For the interval construction, a top ordinary cell missing classical agreement is already counted in $N_k$, and a missing ordinary cell that agrees classically is covered by $M_k$. There is no independent spatial decoration away from gaps and their strips. These are the support conventions on $n_o$ in \eqref{eq:w5}.
+
+Apply \eqref{eq:w9} and \eqref{eq:w3} to the \emph{actual forward path from the representative}. Since $wq^k/u^k\to\infty$ and $a_k=O(u^k)$, for large $k$
+\begin{equation*}
+R_j(X)-R_j(Y)
+\le -\beta(C_1 u^k+a_k)N_k+\beta d_0\,m(r^0(X)).\tag{H14}\label{eq:w14}
+\end{equation*}
+Indeed one can first replace $-3\nu d/4+\eta m$ by $-\nu(d+m)/2+2m$, then take $2w\le d_0$. The sign allowance is absorbed using \eqref{eq:w6}. This is why there is no need for even a small modification of the quantum penalties.
+
+For the remaining ratio $W_j(X)/W_j(Y)$, ordinary conditioning gives \textbf{exactly}
+\begin{equation*}
+\frac{W_k(X_k)}{W_k(Y_k^*)}
+\prod_{i=j}^{k-1}
+\left[
+\frac{Z_i(Y_i^*)}{Z_i(Y_i)}
+\prod_{\alpha\in I_i} z_\alpha(Y_i)
+\ \exp\{\Psi_i((Y_i)_{I_i})-\Psi_i(Y_i)\}
+\right].\tag{H15}\label{eq:w15}
+\end{equation*}
+The reference uses empty lists, whose probabilities are $1/Z_i(Y_i^*)$. The conditional partition sums for this formula are all \textbf{unperturbed}. In particular no hypothesis that a new inhomogeneous table still compensates local preferences enters the proof.
+
+By the local log estimate at zero field, the sum of the absolute log normalizer differences in \eqref{eq:w15} is at most
+\begin{equation*}
+C_b h\sum_{i=j}^{k-1}\lambda^{3(k-i)} e^{-c_b\beta a_i}
+=o(1)h .\tag{H16}\label{eq:w16}
+\end{equation*}
+Indeed $a_j$ grows exponentially in $k$ while the log of the volume factor grows only linearly. The change of each tail in \eqref{eq:w15} costs at most a constant per insertion by the bounded overwrite radius. Spend \eqref{eq:w6} on the marked activities and \eqref{eq:w5}. To keep a cost for $n_o$ when summing decorations, use $n_o\le C(N_k+M_k)$ \textbf{pointwise before summing}. In particular,
+\begin{equation*}
+e^{-\beta a_k N_k}
+\ \le\ e^{-c'\beta a_k n_o}e^{c_1\beta a_k M_k/2}
+\end{equation*}
+with sufficiently small $c'>0$. Use the resulting factor $e^{-c'\beta a_k n_o}$ for \eqref{eq:w13}, leaving half the gap penalty of \eqref{eq:w5} unused. This uses \eqref{eq:w5} only at fixed ordinary packing. For list sums one can take the activity suprema before summing any exterior, by \eqref{eq:w4}. Reserve $c''\beta a_j$ per insertion. Each remaining sum of marked activities per bin is still at most $e^{-c''\beta a_i}$, reducing $c''$ if necessary.
+
+Use \eqref{eq:w13} to extract $\exp(-c_b\beta a_j h)$ from the reserved factors. Enumerate top ordinary data in the fixed enlargement of $S$, at log cost $O_b((1+k)h)$, including the allowance in \eqref{eq:w5}. For the lists, drop all incompatibilities after taking the bounds. Unordered subsets have total weight at most the exponential of the sum of the single weights, giving another term of the form \eqref{eq:w16} in the log. In this procedure \eqref{eq:w14} and \eqref{eq:w13} are used on actual paths \emph{before} allowing extra choices. The inverse determines $X$, so no additional placement count is needed. The remaining exponents are absorbed by $a_j$. This proves \eqref{eq:w12}.
+
+A direct summation of \eqref{eq:w12} over all exceptional sets relative to the perfect reference would leave a factor $(1+e^{-p_j})^{(L/B)^3}$. At fixed $k$ this is unusable. The next step removes only the selected part of the sample.
+
+\subsection{Exchanging components without changing unrelated defects}\label{sec:w6}
+
+We give details of the localization, using the exchange argument of \Aref{i7} with the split variable and support from \Aref{w5}. They also give precise sufficient locality conditions for applying the general criterion to other inverse rules. Write $W=W_j^w$. Join marked bins at periodic max distance at most $d_*$, a fixed integer large relative to all propagation and strip radii in $B$-bins. Use spatial data before any naming of components. A record through level $k$ is fixed from $X$ above the split. In a fixed collar of the complement away from marked bins it agrees with the reference, which has no continuing top bank. Thus the remaining constrained registers at $k$ split among the components. All lower multiplicities have local supports of radius $O_b(B)$ in physical units. The same top components describe every microscopic history under $X$, even when the lower multiplicities vary.
+
+Here are two useful facts at fixed $k$.
+
+\begin{enumerate}
+\item If $P_{r^0(X)}$ is the residual microscopic projector, then up to a common scalar
+\begin{equation*}
+W(X)=e^{-\beta E^w(r^0(X))}
+\operatorname{rank}P_{r^0(X)}
+\prod_{i<j} Z_i^w(Y_i).\tag{H17}\label{eq:w17}
+\end{equation*}
+\end{enumerate}
+
+This is the probability of the empty lists below $j$ read backwards. In this formula the factors are the \textbf{tilted} partition sums on the residual arrays. The non-rank part is local with exponentially summable tails. In fact when evaluated from the microscopic representative, a scale-$i$ template of covering size $l$ reads within diameter $C_b(1+l)\lambda^i$ by forward locality. The sum of norms of terms extending across a separation of order $B$, touching a specified $B$-bin, is at most
+\begin{equation*}
+C_b\sum_{i<j}\lambda^{3(k-i)}
+\exp[-c_b\beta a_i \lambda^{k-i}]=o(1).\tag{H18}\label{eq:w18}
+\end{equation*}
+To count templates reaching from outside the bin use the norm at a bin-covering net with a forward lookup margin, or sum an extra cubic factor in $l$ against half the exponent. Here $j<k$ by a fixed fraction. The microscopic energy is finite range.
+\begin{enumerate}[start=2]
+\item In the representative, the rank is the product of the dimensions of the independent factors and the ranks of the remaining Pauli systems, one per component. This follows by running the fixed-record maps through $k$, also in \eqref{eq:w17}. Factors having identical local data have identical dimensions, irrespective of remote data. There is no extensive entropy of arbitrary labels at a cut between identical interiors.
+\end{enumerate}
+
+Suppose a specified connected set $U$ is an entire component of $S(X)$. Exchange the representative with $r_*$ in the $d_*/3$ neighbourhood of $U$. The two new records give $X'$ with $U$ erased and $X''$ with just $U$. Along the seam there is a full common collar. Forward tests therefore give exactly the stated exchange, with empty lists through $j$ on both records. Nonzero rank follows by taking the corresponding entire remaining components and local factors in decoded coordinates and using the common local inverse. Specifically the cones meeting the seam see only identical independent factors and fixed pads. Each inherited constraint has its required marginal. The rank products before and after coincide. For fixed $U$ the two outputs determine the input. By \eqref{eq:w17}--\eqref{eq:w18} the only uncancelled scalar terms must read differences on both sides and cost at most $o(1)|U|$. Thus
+\begin{equation*}
+\frac{W(X)}{W(X')}\le e^{p_j|U|/4}\frac{W(X'')}{W(Y)},\qquad
+{\mathbb P}(U\text{ an entire component})\le e^{-3p_j|U|/4}.\tag{H19}\label{eq:w19}
+\end{equation*}
+For the probability sum over $X''$ by \eqref{eq:w12} and then over $X'$ in the actual law. There is no restriction on the other components in $X'$.
+
+\subsection{A polynomial bound}\label{sec:w7}
+
+Use the weighted norm $\|A\|_\sigma^2=\operatorname{Tr}\sigma A^\dagger A$ and
+\begin{equation*}
+{\cal G}(A)=\sum_{x,b}\|[U_{xb},A]\|_\sigma^2
+\end{equation*}
+for a complete onsite unitary basis, for instance shifts and phases. Let $\mathcal P$ pinch into microscopic records and $\mathcal C$ replace each block by its normalized trace times identity. Then
+\begin{equation*}
+\|A-\mathcal PA\|_\sigma^2\le C{\cal G}(A),\qquad
+{\cal G}(\mathcal PA)\le C{\cal G}(A).\tag{H20}\label{eq:w20}
+\end{equation*}
+Indeed the record tests are local commuting projections commuting with $\sigma$. Their pinchings are commuting orthogonal projections in this norm. Bound the squared loss of their product by the sum of individual squared losses. A commutator with a fixed local projection is controlled by the onsite commutators by expanding into basis products and telescoping. Right multiplication by a contraction on $m'$ sites costs at most $e^{C_\beta m'}$ in norm, since only incident commuting Hamiltonian terms enter its conjugation by $\sigma^{\pm1/2}$. For the second bound commute the disjoint pinchings past each onsite commutator and use the individual losses for the bounded number of incident pinchings. Each such loss is counted only boundedly often.
+
+For already pinched $A$ define $A^{(V)}$ by taking the normalized partial trace on a fixed set $V$, tensoring back the identity there and repinching. Product unitary twirling and the same telescoping give
+\begin{equation*}
+\|A-A^{(V)}\|_\sigma^2
+\le e^{C_\beta |V|}\sum_{x\in V,b}\|[U_{xb},A]\|_\sigma^2 .\tag{H21}\label{eq:w21}
+\end{equation*}
+It acts away from the interior of $V$, losing a fixed collar. In repinching, disjoint tests may be applied first. On each record on which $V$ contains all representatives of a factor with this margin, the replacement acts trivially on that factor.
+
+The number of connected sets of size $h$ through a specified bin is at most $\exp(C(d_*)h)$ by traversing a spanning tree. Increase $k$ once for $p_j\gg C(d_*)$. By \eqref{eq:w19} with probability $1-O(L^{-6})$ every component has size at most $C\log L$. On each such record every independent factor has its entire matrix algebra represented in a fixed enlargement of one of these sets or of a single bin. The number of possible enlarged sets is polynomial in $L$. Each contains $O_k(\log L)$ physical sites, regardless of the diameter of the set. On the normalized projector of a record the factors have product normalized trace. The squared distance to scalars is bounded by the sum of the squared distances to being trivial on individual factors, by commuting partial expectations. Use \eqref{eq:w21} once per possible set with a polynomial multiplicity bound, \emph{the same replacement on all records} for that set. For contractions the remaining records cost $O(L^{-6})$ in squared norm. By \eqref{eq:w20},
+\begin{equation*}
+\|A-\mathcal C A\|_\sigma^2
+\le C_k L^{C_k}{\cal G}(A)+O(L^{-6}),\qquad \|A\|\le1 .\tag{H22}\label{eq:w22}
+\end{equation*}
+The constants here and below may include $\beta$. \Aref{w9} turns \eqref{eq:w22} alone into a polynomial bound for every fixed positive Bell advantage.
+
+\subsection{Removing the dependence on system size}\label{sec:w8}
+
+We repeat the cut argument of \Aref{i8} at the intermediate level where the sum over thermal defects was stopped. All lengths in this section are in bins of side $B$. Constants subscripted $k$ are finite at the now fixed $k$. They can be arbitrarily large, a reason to distinguish a cut cost from a cost per interior bin.
+
+\subsubsection{Two local comparisons}\label{sec:w8.1}
+
+\textbf{Conditional exterior.} For two split records agreeing outside a ball of radius $r+O_k(1)$, the laws of the lists below $j$ restricted to the exterior beyond $r+l$ have pointwise ratio at most
+\begin{equation*}
+\exp(C_k(1+r)^3 e^{-c_k l})\tag{H23}\label{eq:w23}
+\end{equation*}
+in either direction, with shared zeros, for $l$ sufficiently large. We can require identical actual microscopic data and local circuits farther out with a fixed extra margin.
+
+To prove it at one step freeze the exterior list, including the absence of other insertions there. Fixed insertion tests are identical on both backgrounds. Their compatibility with the empty free list gives common feasibility. Substituting the fixed insertions gives a fixed-only tail difference and a free insertion sum with some candidates excluded. Compatible short changes are unaffected because of isolation. For long templates the substituted functions have the same supremum bounds. Apply the log expansion of \Aref{w4} also to this restricted gas. In the log probability subtract the unrestricted log. In the difference of this quantity for the two backgrounds, any surviving term has to touch both the background change and the exterior restriction. This follows term by term including candidate exclusions, whose tests have a fixed radius. The fixed-only tail difference obeys the same estimate. Connected support then gives the exponential with a volume factor at the change. For several steps successively enlarge the common exterior's inner radius by a share of the slack at each step. The one-step bound is uniform over all inner completions with that common exterior. Multiply the bounds and sum those hidden interiors, or condition successively on the previous restricted lists. The finite inverse radii and the fixed $j$ give \eqref{eq:w23}. This is a \emph{relative} bound, including for rare lists.
+
+\textbf{Partial exchange.} Fix a component $U$, a bin $x\in U$ and a sphere about $x$ of radius $r$. Let $I$ consist of \textbf{all} $U$-bins inside, $n'=|I|$. Write $t'$ for the number of $U$-bins in the band of width $l$ on each side, with $l$ larger than all fixed collars. There are admissible $X',X''$ erasing $I$ and retaining just $I$, respectively, up to $C_k t'$ possible altered bins at the cut, satisfying
+\begin{equation*}
+\frac{W(X)}{W(X')}
+\le e^{C_k t'+p_j n'/4}\frac{W(X'')}{W(Y)} .\tag{H24}\label{eq:w24}
+\end{equation*}
+For fixed inner and band lists and radius the preimage multiplicity of a pair is at most $e^{C_k t'}$.
+
+Exchange the residual microscopic representatives as in \Aref{w6} in the $d_*/3$ neighbourhood of $I$. Only near the radial cut of $U$ can the common-collar condition fail. Apply Lemma~\ref{blank} to thick boxes there and keep signs on inherited rows. Their total physical size, including operating margins, is $O_k(t')$. Choose $d_*$ with room for these fixed multiples of the propagation radius before choosing $k$. Other components remain separate. For existence of the exchanged sectors, use the marginal states of the two normalized decoded projectors on the selected sides, in product, keeping local factors whole. Use the local inverse circuits, omitting gates near the conflicts. Outside them the gates can be joined because either their cones are entirely inherited or they straddle a region of identical independent factors. A sufficiently enlarged blank covers every cone affected by omitted gates. Every inherited forbidden projector has expectation zero, proving support. Trace out any unused pads. Simply splicing a list of signs would not give this argument.
+
+Now apply the actual forward rules. Below $j$ new isolated insertions near the cut may be summed away. The representative of the result differs from the prescribed exchange only near that cut, by forward and inverse locality. At fixed $k$ all label counts there are finite, proving the multiplicity assertion. In the two rank products in \eqref{eq:w17}, the decoded local factors cancel off the altered region. Drop remaining rows meeting the altered registers or crossing the split, at most $C_k t'$ rows. The other rows are exchanged identically, up to the dimensions of the altered wires. Reinstating $m'$ commuting Pauli constraints with a nonzero joint space changes rank by a factor at most $2^{m'}$ by binary rank. Charge every scalar term meeting the altered region \emph{or} a fixed collar of the $t'$ band bins to $C_k t'$ by the absolute local sum in \eqref{eq:w17}. Include the propagation margin and $2d_*$ in this collar. Any remaining uncancelled term must read a transferred difference and an untransferred one. Their source bins are either in distinct components at distance greater than $d_*$, or on opposite sides of the sphere in $U$. In the latter case a pair within $d_*/2$ would lie in the charged band, taking $l>2d_*$. After propagation margins the remaining terms span at least $d_*/4$ bins. Sum \eqref{eq:w18} over the $O(n')$ bins in the fixed enlargement of $I$ to pay at most $p_j n'/4$. This proves \eqref{eq:w24}.
+
+\subsubsection{Choosing a sparse cut}\label{sec:w8.2}
+
+Choose $R$ large \textbf{after} $k$, and $l=C'_k(1+\log R)$ with room to make \eqref{eq:w23} at most two even using $l/3$ and $r\le R^2$. Use sides large enough for the following balls. For any $x\in U$ with $|U|\ge R$ choose deterministically a radius
+\begin{equation*}
+2d_* R\le r\le R^2,\qquad n'\ge R,\qquad
+t'\le (1+\log R)^{-2} n'.\tag{H25}\label{eq:w25}
+\end{equation*}
+Connectivity supplies $R$ bins by the starting radius minus $l$. If the band test fails at consecutive disjoint bands, the cumulative count grows by a factor greater than $1+(1+\log R)^{-2}$ each time, contradicting the cubic volume bound before $R^2$.
+
+For fixed $x,n'$ the number of possibilities for radius, $I$ and band list at a given $t'$ is bounded by
+$\exp(C(d_*)n'+C(1+t')\log R)$. Every piece of $I$ disconnected from $x$ must reach the band. Specify one root per piece in the ball, a composition of $n'$, spanning tree walks and the band positions. At fixed lists there are $e^{C_k t'}$ choices of the altered exceptional set of $X''$, which has size at least $n'-C_k t'$. Sum \eqref{eq:w24} using \eqref{eq:w12} for these sets, including the multiplicity. For each fixed $X'$ the total preimage weight divided by its weight, after the list count for $x,n'$, is bounded by $e^{-p_j n'/3}$. The estimate still holds with $1/4$ in place of $1/3$ if charged another fixed $e^{C_k t'}$ and a polynomial in $R$. First use $p_j\gg C(d_*)$, then $R$ so large that all other log costs are small fractions of $p_j n'$. This does not enumerate unrelated components inside the sphere.
+
+\subsubsection{Comparing quantum information across the cut}\label{sec:w8.3}
+
+For a pinched $A$ and microscopic history $a$, let $q_F(A,a)$ be the squared distance of its block from operators trivial on factor $F$, in normalized Hilbert--Schmidt norm on the sector. Each whole top component counts as one factor, and each local multiplicity is independent. Use \eqref{eq:w21} at $x$ with a ball of radius $3R^2$, denoting the result by $A^x$. Include in $\mathcal F_x(a)$ all factors with a centre or a component bin within $5R^2$ of $x$.
+
+Condition on $X$ and its erased $X'$. Couple microscopic histories $a,a'$ by drawing the common exterior beyond $r+l/3$ from the law under $X$, then the interiors conditionally. The $a'$ law is bounded by twice its true tilted conditional law under $X'$ by \eqref{eq:w23}. The exterior includes the identical local lower factors and inverse circuits with margin. A further blanking $a'\mapsto a''$ of $O_k(t')$ sites in the band gives
+\begin{equation*}
+\begin{aligned}
+q_U(A^x,a)&\le e^{C_k t'}\sum_{F\in\mathcal F_x(a'')} q_F(A^x,a''),\\
+\mathbb P_w(a')&\le e^{C_k t'}\mathbb P_w(a''),\qquad
+\#\{a'\text{ for fixed }a''\}\le e^{C_k t'}.            
+\end{aligned}\tag{H26}\label{eq:w26}
+\end{equation*}
+The second line uses the unconditional physical law, at fixed lists. Here are details of why the first line works for a quantum component.
+
+\begin{itemize}
+\item Select the common spatial wires of $U$ beyond radius $r+2l/3$ in the two decoded descriptions. Only $C_k t'$ rows cross from these outer wires to the rest. The other components have identical top spaces and can be left whole even when crossing the sphere. Use the disjoint operating collars of the old components. The changes near the cut of $U$ cannot reach the other ones. If bin adjacency groups previously separate components after a change, keep the actual wire sets separate for this comparison. The radius of the alterations about the old bins can be made less than $d_*/10$ by the original choice of $d_*$. No row joins the two old systems merely because the grouping changed.
+\item In the decoded description of $a'$, replace the outer marginal by the marginal from $a$, in product with the complementary marginal of $a'$. Include the independent local factors of $a'$. Invert its circuit. A cone away from the split sees its original marginal from $a'$ if it misses the outer wires. If it sees the outer wires it has the marginal from $a$ by the shared exterior and independence of other components. All cones seeing both sides of the affected component are covered by fixed enlargements of the listed band boxes. Use Lemma~\ref{blank} to disable the rows there in $a''$. The new state, with letters there changed, obeys every surviving constraint. All positions to be blanked can be chosen from the lists, without dependence on distant labels.
+\item To bound the density of this state, dropping $m'$ crossing Pauli constraints gives a product space with dimension at most $2^{m'}$ times the old rank. The marginal of a normalized Pauli projector is proportional to a projector, since tracing kills all stabilizer words except those supported on the retained subsystem. Its rank is at least the old rank divided by the opposite one-side dimension, hence at least $2^{-m'}$ times its own one-side dimension. The outer one-side space is common. The product of the substituted marginal ranks is therefore at least $2^{-C_k t'}\operatorname{rank}P_{a'}$. Local multiplicities are never split. Undoing the unitary preserves this estimate. The enlarged sector after deleting rows and freeing any affected input pads has rank at most $2^{C_k t'}\operatorname{rank}P_{a'}$. Thus the constructed state is dominated in operator order by $e^{C_k t'}$ times the normalized enlarged projector. The same cone test fixes every unaffected pad. Taking the partial trace preserves the operator inequality and removes the maximally mixed freed pads on the bounding side. The bounded energy change, finite label count and rank comparison give the second line of \eqref{eq:w26}.
+\item Use as spectators the factors outside $\mathcal F_x(a'')$. These are identical whole far factors of $a$, disjoint from $U$. Any newly separated fragment of a changed component has a bin near a cut end, and any merger has a bin near the change. Local factors away from the ball are identical by the common lists. For any matrix $C$ on the spectators, take its common representative away from the inner ball. The joint far output marginal of the constructed state equals the one from $a$, since its whole outer marginal, including all correlations there, was retained. Hence the squared norm of $A^x-C$ on $a$ equals its expectation as a squared difference on the constructed state. On $a$ it bounds $q_U$ from above. Apply operator domination and minimize on $a''$ over spectator matrices. Tensorization over the remaining factors gives \eqref{eq:w26}. No projection on the state of a distant logical operator has been inserted.
+\end{itemize}
+
+\subsubsection{Absorption}\label{sec:w8.4}
+
+Set
+\begin{equation*}
+Q(A)=\mathbb E_w\left[\sum_{F\ {\rm local}}q_F(A,a)+
+\sum_U |U|q_U(A,a)\right].
+\end{equation*}
+By \eqref{eq:w21} and bounded overlap, $\sum_x\|A-A^x\|_\sigma^2\le C_{k,R}{\cal G}(A)$. This pays for all local factors and components smaller than $R$, using each of their bins as a centre. It also pays the replacement errors from
+$q_U(A,a)\le2q_U(A^x,a)+2\|A-A^x\|_{2,a}^2$ for the larger ones. At a given $x$ there is at most one such marked component per record.
+
+For the remaining terms, at fixed $x,n'$ and lists use the conditional comparison \eqref{eq:w26}. Sum the ratios in \eqref{eq:w24} at fixed $X'$, then sum the $X'$ law with its true tilted conditionals. This gives a measure bounded by the physical law up to the factors in \Aref{w8.2}. Use the second line of \eqref{eq:w26} with its fixed band list and include the list count. The resulting bound is
+\begin{equation*}
+C\sum_x\sum_{n'\ge R} e^{-p_j n'/4}
+\mathbb E_w\sum_{F\in\mathcal F_x(a)}q_F(A^x,a).
+\end{equation*}
+Replacing $A^x$ back by $A$ here costs at most an additional $C_{k,R}{\cal G}(A)$, as the number of factors in the ball is bounded by $C_k(1+R)^6$. Each local factor occurs for $O(R^6)$ centres and each component for $O(R^6)|U|$ centres. The remaining coefficient on $Q(A)$ is at most $C_k(1+R)^6 e^{-p_jR/4}$ after the geometric sum. Make it less than $1/2$ and absorb. Tensorization and \eqref{eq:w20} now give
+\begin{equation*}
+\boxed{\ \|A-\mathcal C A\|_\sigma^2
+\le C_{k,\beta}{\cal G}(A)\ } .\tag{H27}\label{eq:w27}
+\end{equation*}
+Only distance from a commutative algebra is controlled. Classical observables can remain slow.
+
+\subsection{From the bounds on observables to a memory lifetime}\label{sec:w9}
+
+Use a complete Hermitian onsite basis $M$, a fixed $\alpha>0$, and the normalized uniform integral of $z\in[-1,1]$. For the actual perturbed Hamiltonian $H'=H+V$, put
+\begin{equation*}
+J_z=f_z({\rm ad}_{H'})M,\quad
+f_z(v)=e^{-\alpha v^2-\beta v/4+izv},\qquad
+K_z=\tfrac i2\tanh(\beta{\rm ad}_{H'}/4)(J_z^\dagger J_z).
+\end{equation*}
+Sum the integrated state generators $\mathcal D[J_z]-i[K_z,\cdot]$ over sites and basis elements, and add $-i[H',\cdot]$ once. Here $\mathcal D[J]\rho=J\rho J^\dagger-\{J^\dagger J,\rho\}/2$. This is the \cite[\S16]{crystal} example used in \Aref{i10}. Its filter has a fixed Gaussian width and retains cross-frequency terms. The full generator fixes $\sigma$. Indeed $J_z\sqrt{\sigma}=\sqrt{\sigma}J_z^\dagger$, so the dissipator applied to $\sigma$ has $mn$ entry $-(\sqrt{p_m}-\sqrt{p_n})^2(J_z^\dagger J_z)_{mn}/2$ in the energy basis, where $p_m$ are Gibbs probabilities. The correction cancels it. Since our deformed terms commute, the orbit of an operator under the Hamiltonian needs only incident terms. Both $J_z$ and $K_z$ have bounded support. Rate scales are independent of the side.
+
+For a stationary Lindblad evolution the product identity for the Heisenberg generator gives
+\begin{equation*}
+-2\,{\rm Re}\operatorname{Tr}\sigma A^\dagger\mathcal L A
+=\sum_\ell \|[J_\ell,A]\|_\sigma^2
+\ \ge\ c_\beta {\cal G}(A).\tag{H28}\label{eq:w28}
+\end{equation*}
+The inequality is the required assumption for other baths. For this example decompose each $M$ by the bounded set of incident gaps. The functions $f_z(v)$ for distinct $v$ are independent exponentials in $z$ multiplied by nonzero scalars, so the Gram matrix controls the square of the commutator with their unfiltered sum $M$. For a fixed periodic interaction there are finitely many local environments. The change of basis to onsite unitaries is bounded. This proves the floor and primitivity since a peripheral observable must commute with every onsite matrix.
+
+For uniformity even under additional bounded variations there is a useful refinement from \Aref{i10}. For at most $m$ nodes in a compact gap interval, take the prefix divided differences on the ordered nodes as a basis of evaluation functionals. They extend continuously to repetitions by integrating the corresponding derivative over the simplex. At a limit these functionals span the value and derivative functionals through the multiplicities, by triangular evaluation on the monic Newton polynomials. Applied to $f_z$ they give an invertible recombination of exponentials times polynomials in $z$, independent by applying the differential annihilators of the other frequencies. Compactness for each of the finitely many node counts gives a positive minimum Gram eigenvalue in this basis. On the constant function one the vector of divided differences is $(1,0,\ldots)$. This controls the unfiltered sum without any frequency separation, also for Hilbert space coefficients. Compact $\beta$ intervals work as well. The same floor holds for complete local Davies contact with a positive rate floor including zero, by summing the bounded number of pieces.
+
+Propagate the reader's three Pauli observables backwards from time $s$. Each is a contraction of weighted norm at most one. Integrating \eqref{eq:w28} yields a common intermediate time with summed gradients at most $3/(c_\beta s)$. The argument also works for time dependence with common stationarity and form floor. At that time insert the state channel dual to $\mathcal C$. It measures the microscopic record and prepares the normalized projector. It breaks entanglement with the reference, so the final Bell overlap is at most $1/2$. For the actual evolution the change in a Pauli correlation is bounded by the weighted norm of the change of its propagated observable by Cauchy--Schwarz in the joint state. The material marginal there is exactly $\sigma$. Use the four-term expansion of the Bell projector and \eqref{eq:w27} to obtain \eqref{eq:w1}. Using only \eqref{eq:w22} yields
+\begin{equation*}
+F_{\rm Bell}(s)\le\tfrac12+
+C_k L^{C_k}/\sqrt{s}+O(L^{-3}),
+\end{equation*}
+which gives the polynomial conclusion at fixed positive Bell advantage. The argument allows an arbitrary thermal encoder, including coherences between records. Observables off the records were controlled in \eqref{eq:w20}.

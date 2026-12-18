@@ -1,0 +1,93 @@
+
+-- build --
+clock certificate U+ nest 11 steps < 2^3186 budget 2^12288
+U+ 10705 AP words, 20480 instructions, 17909 registers, fcb1d31b697df52724d13e8e309ef3c5789956da7092c7c9b3fe762a89362b5d
+clock certificate U- nest 11 steps < 2^3186 budget 2^12288
+U- 10705 AP words, 20486 instructions, 17915 registers, 910c02d9c84d511d0526b078d08ce426112b675eb2b604c9721d2d940d12ac45
+clock certificate R8 nest 11 steps < 2^3186 budget 2^12288
+R8 10705 AP words, 20480 instructions, 17909 registers, 899faa378f7451fdf96651a5c51614a73f2fb67eea3e2606dafc0016707b3c18
+clock certificate large-U+ nest 11 steps < 2^8466 budget 2^32768
+large-U+ 27825 AP words, 30920 instructions, 30959 registers, 57bf70d61eaf21afd182cbca8ea7ec076fe83434b14cb3b20c64200d8111ad16
+clock certificate large-U- nest 11 steps < 2^8466 budget 2^32768
+large-U- 27825 AP words, 30926 instructions, 30965 registers, eef8f2b78914a43ae328e510f9ae17e91369ab207a7c5912f2bf3e8ac1ff77a3
+clock certificate large-R8 nest 11 steps < 2^8466 budget 2^32768
+large-R8 27825 AP words, 30920 instructions, 30959 registers, ffa206fd7423cc822e8030ba8519b6bda52faed0e0720803ccd58c5aab9206a7
+ROM prefixes match regeneration. Remaining bits are zero. R+ and R- reuse U+ and U-.
+PASS build
+
+-- test_graph --
+the tuned construction baseline: 3286 gate addresses and 52 single-neighbour opcode-10 disagreements rejected
+AP gadgets: 88 input triples including ignored inputs, exact extension multiplicities
+CPU: 48 full-width transitions, all 16 opcodes, PC, memory and 8 outputs
+ROM: 10705 AP words, 125952 pin cases, 1308160 local pairs, 20480 reader instructions
+Self-read: 56 planar list entry pairs through native and bytecode, including text and final copies, missing guard killed
+PASS test_graph
+
+-- test_css --
+CSS: 10752 mask cases, 247 focused queries against the tuned construction, all three stages and all row kinds
+CSS: all 15 nonempty deletions, dependencies, implied earlier qubits, degree boundary and corruptions
+Chambers: inverse lookup in 112 placement cases, actual used/unused switch and both 512-edge pin histograms
+PASS test_css
+
+-- test_letters --
+Axial: 3024 endpoint cases, 243 overlapping resets, all flag intersections
+Shift: straight/displaced at both slab boundaries, 32 signal pairs and two generated charts
+Ports: whole/cut in 3 orientations, 216 slice cases, active boot, wrong mode/index/pulse/padding rejected
+R8: combined negative terminal through 4175065 bytecode steps, all output words agree
+Markers: 64 sign/type boundaries, dyadic inequalities, 60 fast positions, 51 slow ages
+Energy: U and R both signs, R8 exact fast weight, private Z, near and remote collar failures, terminal boot
+PASS test_letters
+
+-- test_restore --
+B2: repeat endpoints from 10368 record cases at four length pairs, corrupt endpoints rejected
+B2: 4096 incidence patterns, 93 with the crossing hypotheses, 510 union-bound atoms
+B2: 9 reset faces with shared reports, 27 wrong normal/transverse offsets rejected
+B3: 254 boundary masks, 6561 ternary bins, 12608 nontrivial assigned cuts
+PASS test_restore
+
+-- test_comp --
+rule.json sha256 241c06acf599a384e379b3de2258a17073ec66c8fc44ae72933a65f050026cd0
+lift: 144 axial rows, 240 affine taps, 729 flag/endpoint triples, 64 face cases; 296380 prototype walks
+commands: 96 routes, 32 symbolic split orders, 11 polynomial nodes, 64 dyadic terminal branches
+placement: all 7 strata, 16 residue phases and marginal digits, 2016 installations
+compensation: 10720 formal owner/observer cases, 30 restriction examples, 729 halo pairs
+interface: 12000 visible payload cases, 375 paired ports, 49152 expanded position examples
+AP planar interior: 82005 varying-anchor candidates, 8 cases, 97 settings
+AP planar cuts: both axes and sides, all 63 nonempty masks, 532 cases, 1624 settings
+AP vertical: 36 moves and 6 launches, 294 paired histogram settings
+Printed words: both input colours at all 49 marked/unmarked crossings, forbidden mismatch rejected
+End to end: sparse Q and switched ticket, two E outputs, exchanged equal physical windows, QXXXQ rows
+A4: exact deletion coefficients on 256 pattern/observer pairs with induced qubits
+AP raster: full 1967 frame, 582 classes, 2015 exact histogram comparisons/settings
+PASS test_comp
+
+-- test_sparse --
+Sparse arithmetic: 2025 signed cases, all shift boundaries on 15 representatives
+Sparse vs dense: dyadic threshold ties and neighbours, 36 letters, 216 crops, both Q windows
+Full scale: U+/R+, U-/R-, R8 symbolic alphabet, 9 advancing overlaps, CSS, energy and invalid words
+PASS test_sparse
+
+-- test_mutants --
+rejected axial 'j==14))'
+rejected axial '(f==1)&last'
+rejected flags_for '1'
+rejected emit_label 'return 1 if (s==1)&(rank==0) else 0'
+rejected emit_label 'if rank<1:'
+rejected fast_child 'i<=b-2+f'
+rejected fast_child 'a+c-i*z+1'
+rejected terminal_bond '>(g>>2)'
+rejected switch 'real!=ticket'
+rejected path_site '(y==0)!=pin'
+rejected ticket_ok 'return css(ticket,2*D,1)'
+rejected face 'if get(lo,i,G)!=0 else crop'
+rejected chart_ok 'if i==2 else 1'
+rejected raw_bond 'if False:'
+rejected U cost sqrt(2) for nonzero g
+Mutations: 14 recompiled readers and one energy function killed
+PASS test_mutants
+
+-- test_controller --
+PASS controller, per-machine padding, switch and fields; 666 accepting-machine tiles; broken routing rejected
+PASS test_controller
+
+PASS all listed checks. See the paper appendix for coverage and limits.

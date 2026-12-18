@@ -1,0 +1,82 @@
+\section{A halting computation in the equilibrium weights}\label{sec:switch}
+
+What distinguishes the two dynamical regimes is which rows act on the same qubits. A classical computation selects the regime. The computation must have an exact effect even though every physical configuration at finite temperature has positive probability. We obtain zeros only after summing auxiliary signs.
+
+\subsection{An exact thermal witness for a finite computation}\label{sec:u2}
+
+There is a finite, computably specified, entirely classical controller on each horizontal plane. It sees a binary spin $s_x\in\{+,-\}$ at each site. After summing its own variables its partition factor $W(s)$ has the following properties.
+
+\begin{enumerate}
+\item On nonhalting inputs it is independent of \textbf{every} spin on the torus.
+\item On halting inputs there is $\delta>0$ independent of $L,x$ and of the rest of the spins such that for large $L$
+\begin{equation*}
+W(s_x=-,s_{\ne x})\ge(1+\delta)W(s_x=+,s_{\ne x}).\tag{U12}\label{eq:u3}
+\end{equation*}
+\end{enumerate}
+
+\textbf{Local pictures.} Use a finite set of square tiles with edge colours including blank. A tile can be absent. Occupied components are joined by matched nonblank edges. Require an occupied bottom-left corner to carry a mark. The only tiles with a mark are such corners. The following details specify the reduction to tiles.
+
+Use horizontal statuses left, interior, right and vertical statuses bottom, interior, top. Blank on the west is equivalent to left, on the east to right, and likewise for south and north. On horizontal nonblank bonds carry the common vertical status and the ordered pair of horizontal statuses, allowing only left-to-interior, interior-to-interior and interior-to-right. Use the transposed rule vertically. Minimum side three is harmless. From a mark, the horizontal run must end before it can reenter the blank west face. It has length at most $L$. The same holds vertically. Each subsequent row repeats the columns because the vertical bonds copy the horizontal statuses and the horizontal bonds copy the vertical status. Induction gives a rectangle with exactly that one mark, also if opposite blank sides abut across a seam. Cycles without marks need no interpretation.
+
+Take a deterministic one-sided tape machine, with left boundary, arranged to return to cell zero in a distinguished state after halting and then idle. This conversion preserves blank-input halting, with two tracks if needed to fold a two-sided tape. Each row records the finite tape with head state included in the symbol at its position. At the bottom require blank tape with initial head at the left. At the top require the returned state at the left. Require the local deterministic update between rows, forbidding a move out of the supplied tape. For an edge implementation store at a tile its triple of consecutive tape symbols with exterior sentinels exactly at the sides. Horizontal colours check the overlapping pairs. The north colour contains the computed next centre symbol and the south colour the current one, except at the blank outside edges. Forbid overflow at the head, including any attempted artificial return at the right edge. Omit a tile if more than one head would arrive at its centre. The one-head invariant follows from the bottom and deterministic update. Padding the accepting computation gives a finite rectangle iff the machine halts. Every translate of such a rectangle fits on all sufficiently large tori.
+
+\textbf{Making the tests exact with finite energies.} For each oriented positive bond in the plane put an independent uniform sign for each nonblank colour at the tail site. The two ends use the same sign. Include at each site a private fair sign and a uniform choice among $D$ symbols. Use one symbol per tile and pad with dummy symbols. If a tile is selected, let $q_x$ be the product of the indicated nonblank edge signs, with a blank contributing 1. For a dummy, or for a marked tile at a plus spin, use the private sign instead. The sole energy here is $-q_x$. This is a rational nearest-neighbourhood table. The word ``uniform'' describes counting measure before its Boltzmann weight.
+
+Divide out the local cardinalities and $(\cosh\beta)^N$. Each factor is now $1+q_x\tanh\beta$. Expanding, averaging the private signs kills forbidden selections. On every bond the expectation vanishes unless the two nonblank colours agree or both ends are blank. Thus exactly
+\begin{equation*}
+W(s)=\sum_{\mathcal P}\prod_{C\in\mathcal P}
+u^{|C|}\prod_{x\text{ marked in }C}1_{\{s_x=-\}},
+\qquad u=(\tanh\beta)/D,\tag{U13}\label{eq:u4}
+\end{equation*}
+where the sum is over disjoint collections of connected coloured components with blank exterior. Disjointness is the only exclusion, since nonblank edges are internal. The empty collection is allowed. This is an identity after summation. Every physical classical state has strictly positive Gibbs weight. A forbidden computation has zero \emph{expansion coefficient}.
+
+If the input never halts no component in \eqref{eq:u4} has a mark. Conversely fix one accepting rectangle $B$ of area $m$ rooted at $x$. Write $d_T$ for the number of real tiles. There are at most $16^{n}d_T^n$ possible coloured components of $n$ sites through a given site by a traversal of a spanning tree. Choose $D>64(d_T+1)$. Then the sum of activities of components meeting $B$ is at most $m\sum_{n\ge1}4^{-n}=m/3$, uniformly even for winding components. Removing them bounds the unrestricted sum at $s_x=+$ by $e^m$ times the sum avoiding $B$. At $s_x=-$ all the old terms remain, and we can append this rectangle to every collection avoiding $B$. These are new, distinct terms. This proves \eqref{eq:u3} with $\delta=e^{-m}(\tanh(1)/D)^m$. The area $m$ enters the proof of the bias only.
+
+\subsection{Equal spectra with different qubit structure}\label{sec:u3}
+
+We use the two-species isospectral switch of \DM{} \cite[\S4]{old}. In the inactive realization the basis convention differs by onsite Hadamards. We apply the switch conditionally on fluctuating spins and separately on components after the mixed boxes have been removed.
+
+Wrap \textbf{each} constituent bank separately. Add a spare bank of the same number of qubits per site, the spin $s$ and the plane controllers. Denote the original qubits by $A$, the spare ones by $B$. Pay an integer $D_s$ for each unequal nearest-neighbour spin pair in three dimensions. Keep the letter energy. For each enabled row let $C_i$ be the smallest axis-aligned box containing its support and anchor in local coordinates. Its size is bounded. Denote by $h_i(s)$ the indicator that the box is monochromatic. Replace the row energy by
+\begin{equation*}
+J I - J h_i(s)\,(I+\widehat S_i)/2 .\tag{U14}\label{eq:u5}
+\end{equation*}
+Disabled rows have zero energy as before. On a plus box implement both kinds on $A$. On a minus box implement $X$ on $A$ and $Z$ on $B$. When the box is mixed the energy is just the constant $J$. For fixed classical data all intersecting nonconstant rows of opposite regimes are impossible, and all checks commute within a regime. The entire table commutes.
+
+For analysis call the same formula with both kinds always on $A$ the \textbf{virtual Hamiltonian}, $H_v$. In a fixed classical block, the physical Hamiltonian is $U H_v U^\dagger$. Indeed in each nearest-neighbour minus component take the list of enabled homogeneous checks. The joint signs of its original and rerouted lists have identical ranks on the doubled bank. A row product is identity iff both its binary $X$ sum and its binary $Z$ sum vanish. In either realization this product then has positive sign, since the $X$'s can be put first by commutation. Expanding the joint sign projectors and tracing proves the rank equality for every sign assignment, including inconsistent ones. Match orthonormal bases of the corresponding subspaces. Choose this unitary separately per component by a fixed rule using just positions and the two row lists there. Take identity elsewhere and control by the classical block. No spatial locality of this basis change on large components is presumed.
+
+Two consequences are crucial.
+
+\begin{itemize}
+\item The joint law of the classical registers and the \textbf{virtual} full bank record, after summing the plane controllers, is proportional to the original bank weights times
+\begin{equation*}
+W(s)\exp\left[-\beta D_s\,|\partial s|-\sum_i b_i(1-h_i(s))\right],
+\qquad b_i=\beta J\,1_{\{\text{enabled and full sign }+\}}\ge0.\tag{U15}\label{eq:u6}
+\end{equation*}
+\end{itemize}
+
+Here $\partial s$ is the set of unequal bonds. The spare dimension cancels. Full signs in this formula are resolved even on mixed boxes. This is valid in the virtual representation, where all the original checks commute with $H_v$.
+\begin{itemize}
+\item For a physical edit in a fixed ball, fix the input and output classical strings. They agree outside that ball on a nonzero block. All minus components on which the two unitaries can differ either touch an enlarged constant ball or come from splitting or joining components touching it. The row lists elsewhere agree. If input minus components have diameter at most $r$, all changes lie within distance $C(r+1)$ of the edit. This follows by taking the last exit of a path from the changed neighbourhood. Thus conjugating a local matrix block by $U$ on these strings enlarges its quantum support only to that ball. The controller need never be preserved dynamically.
+\end{itemize}
+
+\subsection{Spin estimates, with the signs held fixed}\label{sec:u4}
+
+Here is a finite-volume argument. It includes the geometry needed for the converse. The representation is a version of the Edwards--Sokal coupling with field \cite{ES,CV}. We give the details since the hyperedge coefficients in \eqref{eq:u6} can be very inhomogeneous.
+
+Order plus below minus. In the nonhalting case the conditional spin law in \eqref{eq:u6} is a zero-field ferromagnet. In the halting case it stochastically dominates the same ferromagnet with a minus field $h=\log(1+\delta)>0$, meaning a factor $\exp(h\#\{-\})$. To see this, the conditional log odds for minus in the comparison law are $h$ plus the sum of the monochromatic rewards times
+\begin{equation*}
+1_{\{\text{all others in box minus}\}}-1_{\{\text{all others in box plus}\}}.
+\end{equation*}
+Include the ordinary bonds with reward $\beta D_s$. This expression is increasing in the other spins. By \eqref{eq:u3} the actual conditional odds are at least the comparison odds at the same boundary. Run random single-site heat baths with shared sites and shared uniforms from ordered initial states. They stay ordered and both marginals converge since all conditional probabilities are strictly positive on a finite set. Only the uniform bound on the conditional ratios of $W$ enters this comparison.
+
+In the comparison law, allowing also $h=0$, expand each reward as $1+(e^w-1)1_{\rm mono}$. Call selected edges or boxes open. Given the selected set, spins are constant on its clusters and independent between clusters, with minus-to-plus odds $e^{h|C|}$ on $C$. Cluster weights are $1+e^{h|C|}$. For any ordinary bond, conditioning on all other selections, adding it either leaves the clusters unchanged or merges two. The ratio of the new to old cluster factors is at least $1/2$, since $2(1+uv)\ge(1+u)(1+v)$ for $u,v\ge1$. Hence the probability any specified $m$ ordinary bonds are all closed is at most $(2e^{-\beta D_s})^m$. Use separate indices for coincident rewards.
+
+\textbf{Geometry of closed bonds.} Join ordinary bonds if they lie on the same elementary square. With probability at least $1-CN e^{-c r}$ every connected set of closed bonds has size below $r$, for $D_s$ large. A walk tracing a spanning tree bounds the number of sets by $3N C_0^m$ for an absolute $C_0$. Take $1\ll r<L/100$. On this event there is an ordinary open component $K$ containing a path winding oddly in the first direction. Moreover every nearest-neighbour connected set disjoint from $K$ is enclosed in a lifted box of side $O(r)$ and has at most $C r$ sites in \textbf{each coordinate slice}.
+
+Here is a proof of the last assertions. A binary edge field with even sum around every square and supported on closed bonds splits into fields on the separate closed components. Each piece still has even square sums. It is supported in a contractible coordinate box of side $O(r)$ by walking its bonds. It is the gradient mod 2 of an indicator $1_V$ vanishing outside a slightly larger such box. Indeed its sums along parallel straight circuits agree by squares and are zero by moving the circuit away. These circuits and squares generate all cycles by commuting coordinate steps and cancelling backtracking. Integrate from the connected exterior. Thus $|\partial V|\le r$, with $\partial V$ the edge cut. Every line parallel to a given axis that meets $V$ has a crossing of this cut, so every slice normal to that axis contains at most $r$ sites of $V$.
+
+If no ordinary open component has an odd first winding, the field which is 1 on a first-direction seam and 0 elsewhere integrates to vertex values on the open graph. Subtract their gradient on the whole torus. The remaining field is supported on closed bonds and has even square sums but retains odd period, a contradiction. Choose $K$ deterministically from the ordinary bond graph. Split the gradient of $1_{K^c}$ as above. Each potential vanishes on $K$, by constancy along its paths and the winding. Their sum is $1_{K^c}$. Each is also constant along every nearest-neighbour path entirely in $K^c$, since a zero bond of the original gradient is zero in every piece. Each such component therefore lies in at least one of the sets $V$. This proves the assertions without counting all closed bonds inside an enclosure.
+
+At $h=0$ the sign on $K$ is fair conditional on the selected edges and boxes. Use the spin-only test that a plus component has torus diameter at least $L/4$ in max distance. On the event just proved it identifies the sign of $K$ and is unchanged by any edit on one fixed-radius ball, for large $L$. Indeed if $K$ is plus, a path winding in the first direction contains a subpath spanning the long complementary interval of first coordinates outside the edited slab, hence still has diameter at least $L/4$. If $K$ is minus, all old plus components are small and a new component touching the edit stays in its $O(r+1)$ neighbourhood. The opposite-sign islands in the unedited array have diameter $O(r)$. These consequences concern the actual spins and require no bond registers in the decoder.
+
+At $h>0$ the probability of a plus sign on $K$ is at most $e^{-h L}$, even with the extra open boxes. It follows that all plus components of the comparison spins satisfy the enclosure and slice bounds except with probability $CN e^{-cr}+e^{-hL}$. The property of admitting such enclosures is inherited by subsets of the plus sites. The coupling therefore proves it for the actual spins in \eqref{eq:u6} on halting inputs. The bounds were uniform over full signs and letters. Taking $r=C_1\log L$ with $C_1$ large makes the exceptional probability $o(1)$. We will use precisely the slice bound, since the volume of an island need not be logarithmic.

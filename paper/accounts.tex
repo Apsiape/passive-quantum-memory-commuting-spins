@@ -1,0 +1,227 @@
+\section{Equilibrium accounting}\label{sec:r5}
+
+Here is the weight induction. Its purpose is to separate a signed quantity, which can be large, from the local price of a change. It also specifies which histories are counted after summing isolated insertions.
+
+\subsection{Positive starting weights and ordinary inverse}\label{sec:r5.1}
+
+Use the bare resolution $\Pi_\xi$ of \eqref{eq:r5} into letters and signs of enabled rows. In one layer denote its ideal energy on this projection by $E_\xi$. For a possibly noncommuting $V$ use the positive expansion of \cite[\S14]{crystal}. Briefly, expand
+\begin{equation*}
+e^{\beta H_e/2}e^{-\beta(H_e+V)}e^{\beta H_e/2}.
+\end{equation*}
+The ordered factors of imaginary time in $[-\beta/2,\beta/2]$ are conjugated perturbation terms. Only incident ideal interactions enter, giving fixed supports and norm $C_J\epsilon$ with all energies now fixed. Group touching distinct anchors into connected sets $A$. Summing multiplicities and interleavings gives compatible products of Hermitian $P_A$ with norm at most $(e^{2C_J\epsilon}-1)^{|A|}$, by time reversal and the simplex volume. Set $Q_A=P_A+\xi_0^{|A|}I$ with $\xi_0$ larger than that base and arbitrarily small. The remaining negative-activity gas has a real convergent local logarithm $\Psi_0$ with any prescribed fixed exponential weight by taking $\xi_0$ small enough. Indeed there are at most $C^l$ connected sets of size $l$ through one anchor, and the sum touching a set of size $m$, weighted by $e^{(a+2)l}$, is at most $m/4$ for fixed $a$. The rooted tree estimate exponentiates the unordered children, spending one unit of exponent. The logarithm exponentiates to the finite gas by continuation from zero. Its exclusion tests read occupied anchors locally.
+
+Thus there is a positive sum with bare marginal $\operatorname{Tr}(\Pi_\xi e^{-\beta(H_e+V)})$, with weights
+\begin{equation*}
+e^{-\beta E_\xi+\Psi_0(\mathcal S)}
+\operatorname{Tr}\big(\Pi_\xi\prod_{A\in\mathcal S} Q_A\big),\qquad
+0\le Q_A\le2\xi_0^{|A|}I .
+\end{equation*}
+For $V=0$ one may omit the expansion. Delete fixed neighbourhoods of mismatches, minus signs and selected supports, including the bare deletion collar. Initially both packings have these same omissions. Put the small scalar factors outside and sandwich normalized effects with the set-aside signed projections. The trace uses commuting exterior constraints and disjoint positive contractions at gaps. This expansion is used only to bound bare probabilities. It does not dephase the perturbed Gibbs state.
+
+\subsection{The three boundary reserves}\label{sec:r5.2}
+
+For $X_j$ let $Z_{i,a}$ denote the total \eqref{eq:r2} of stopped cells of the residual step $i<j$, and $D_{j,a}^{\rm live}$ the total on \textbf{all} cells of the current classical packing. A subscript on $Z_{i,a}$ here denotes the signed sum for that level and axis. Write $t_i$ for the number stopped, $h_i$ for residual boundaries and $u_0$ for initial missing thickened volume in that history. Define
+\begin{equation*}
+B_j=u_0+\sum_{i<j}s^i h_i,\qquad
+T_j=\sum_{i<j}g^i t_i,\qquad a_j=A_0g^j .
+\end{equation*}
+Include initial $u_0$ at $j=0$ as well. These sums can be distributed over current ordinary components by descent. They need not be observable by a local test.
+
+Up to a common volume constant, keep the following explicit log terms:
+\begin{equation*}
+-\sum_a\Big(c_{j,a}D_{j,a}^{\rm live}+\sum_{i<j}c_{i,a} Z_{i,a}\Big)
+-\beta K g^j\!\!\sum_{\rm ordinary}\zeta
++\sum_{\rm deep} f_j+\Psi_j.\tag{9}\label{eq:r9}
+\end{equation*}
+Ordinary means the quantum packing. Deep means beyond the fixed window and cut margins of its gaps. All other factors are a regular constrained trace with gap effects and nonnegative component scalars $w_j$. For all stages with the indicated periods,
+\begin{equation*}
+\begin{aligned}
+&\tfrac12 F\le c_{j,a}\le 3F,\qquad |c_{j,a}-c_{i,a}|\le C_b\lambda^{-i}\quad(i<j),\\
+& f_j=f_j^0+f_j^m,\quad \|f_j^0\|_\infty\le C_b,\qquad
+|f_j^m(x)|\le C_b g^j\!\!\sum_{\text{fixed neighbourhood of }x} \zeta,\\
+&\sup_y\sum_{U:U\cap B_1(y)\ne\varnothing} e^{\delta_0 a_j n(U)}\|\psi_U\|_\infty
+\le e^{-\delta_0 a_j},\qquad \Psi_j=\sum_U\psi_U .                 
+\end{aligned}\tag{10}\label{eq:r10}
+\end{equation*}
+Here $n(U)$ is the unit-ball covering number of a connected spatial template including paths. In the first two lines the error constants are independent of $F,K,A_0,J$ once the small-activity estimates hold.
+
+At fixed ordinary exterior and shape the component estimate, writing $\nu_j$ for private dimension, is
+\begin{equation*}
+\sum_{\rm decorations} w_j(G)\nu_j(G)
+\exp\{D_0[B_j(G)+3s^j h_j(G)]+K_0 T_j(G)\}
+\ \le\ \exp[-a_j M(G)-A_0 2^j P_\partial(G)].\tag{11}\label{eq:r11}
+\end{equation*}
+One may take $K_0=K/10$ and $D_0$ sufficiently large depending on $b,F,K,A_0$. Neither the explicit \eqref{eq:r9} nor the regular trace is in $w_j$. In particular \eqref{eq:r11} is a bound with the signed accounts \textbf{factored out}. This is needed when conditioning on an exterior. It is false reasoning to count the unpenalized decorations and then apply the best signed bound for each separately.
+
+\subsection{Proof of the weight recursion}\label{sec:r5.3}
+
+We give the step from a joint law on $X_i$ to its exact pushforward on $X_{i+1}$. It is important that the logarithm is formed at the \textbf{repaired child} before passing pure sources through another compensation. All constants called $C_b$ below may include the fixed geometry and alphabets. Except where a penalty is displayed, constants in the pure terms, placement counts and coefficient errors are chosen independently of $F,K,D_0,J$ and the final perturbation size. The order of choices is in C8.
+
+\subsubsection*{C1. The inverse and component-local data}\label{step:C1}
+
+Fix a propagation bound $C_0$ in parent units for a bounded number of recognition, inflation and Clifford lookups. This is possible by A2--A4 and \cite[\S13]{crystal}. Place the restoration trial box above that bound, $P\gg A+C_0,\ D\gg P$, and $\ell=100D$. The ordinary smallness and cap tests of \Aref{r4} are used. Put $v(F)=|F^{+1}|,\ M(F)=\max(M_0,v(F))$ and $P_\partial(F)$ the maximum cardinality of a $10D$-separated subset of the topological boundary, zero on a full gap. Increase $M_0$ as in \cite[\S12]{crystal}. Select all active blocks whose centres are farther than $P\lambda$ from the union of residual ordinary gaps and ordinary terminal cells. The new gaps contain its $P-2$ enlargement after rescaling and are contained in the $P+2$ enlargement. Indeed a retained point is within two parent units of its passing centre, and beyond the larger enlargement the whole recognition collar is available and that centre passes. These inclusions use the actual corners, also for terminal parent outputs.
+
+The following two inequalities hold for any \textbf{fixed} $\alpha>0$ used here and all sufficiently large $b$. Use $\Sigma=\sum_{F\to G}M(F)$, $n$ the number of ordinary terminal children sent to $G$, and $P_F=P_\partial(F)$.
+\begin{equation*}
+\Sigma+\alpha b^{-2}n\ge (5/3)M(G),\qquad
+\sum_{F\to G}P_F\ge 2P_\partial(G).\tag{C1}\label{eq:gC1}
+\end{equation*}
+One old component cannot straddle groups since its links rescale to $<\ell$. Child components within $D\lambda$ also go together. For volume, a unit net has $O(v(F))$ points joined at steps $\le\ell+2$. Traverse a spanning tree twice, sampling every $\lambda/2$ of travel. Thickening gives at most $C_{P,\ell}(1+v(F)/\lambda)$ per child in new units. Beyond these collars a point covered because of a terminal box is itself terminal by constancy of mode, giving at most $2n/\lambda^3$. Choose $M_0$ and then $b$ so the first sum is $\le .02\Sigma$. For the floor two children give $2M_0$, one nonsmall child gives $>100M_0$. A lone small child must have intact terminal exterior, since a near neighbour would go to the same group and an active isolated child would have been removed. Its surrounding box supplies at least $c\lambda^3$ terminals in this group. With no children, a terminal component without any gap interface fills the torus. This proves the first inequality, including the smaller terminal coefficient used in the rational bank. It is the proof of \cite[\S5]{crystal} with $\lambda$ as the distance scale.
+
+For the second use \cite[\S12]{crystal}, Lemma ``Boundary packing''. At a chosen new boundary point the nearest obstacle in child distances lies at $(P\pm2)\lambda$. A shortest approach through the filled active ball ends on a residual gap boundary, since an intact neighbourhood cannot change mode. If no second boundary point in the $3D\lambda$ ball about the start is at least $10D$ from this contact, the annulus of radii $11D,2D\lambda$ about the contact is connected, contains the start, and is filled active. It traps a small isolated component by the grouping distance and cap, contradicting residuality. Both contacts go to this same group. Different chosen starts give pairs separated by at least $4D\lambda$ in child distance. Sorting by child proves \eqref{eq:gC1}.
+
+Use the following exact representation at every scale.
+
+\begin{enumerate}
+\item Outside gaps keep matching ordinary cells with positive regular constraints away from the cut. In a gap keep the spatial records, set-aside constraints, private factors and a positive contraction on the indicated factors and regular collar. Keep each entry at its position, including those of earlier levels. Grouping for a sum does not replace them by a label at a remote representative. Include the classical extra cells inside ordinary gaps. Their complement together with the ordinary exterior specifies the holes.
+\item From $Y_i$ (after ordinary repairs), store its residual data in each new gap and in a fixed parent strip, copying the overlap with ordinary inflation. Outside the strip both child arrays are determined by the actual parent corners, their type prefix sums and the printer. To test a purported output reconstruct this child, require agreement on the strip, check old hard tests, absence of eligible residual components, both forward projections and equality of the output data. Off the strips these tests are identities on a matching parent patch. In particular every full matching grid has an admissible lift with no lower gaps by inflation. Even a terminal parent inflates to active children. At the bottom impose exactly the prescribed defects, selections and omissions.
+\item The previous tests are per component with a bounded ordinary exterior. To check this inductively, a component and all its $O(D)$ child collar read within a further $O(D/\lambda+C_0)$ parent margin. Projection needs $P+O(C_0+A)$. The search for a small component is capped within $O(r_0)$ child distance. Isolation needs $D\lambda+O(r_0)$, and a pair relevant to it is in the same new component. The B test reads within $A+O(1)$ parent units. Thus a fixed collar, say $4D$ with slack in the scale choices, closes under reconstruction. Widen stored strips for the cut where needed. Different components have disjoint such collars. Neither inversion of a tail query nor regeneration of a distant ordinary interior requires performing the forward isolation search. These assertions use only filled local patches. No constraint of global extendibility of a gridded patch is imposed.
+\item A predecessor differs from $Y_i$ exactly by allowed isolated insertions into the repaired active boxes. A label specifies the entire change and decoration and must produce the indicated small component and refill exactly to the given box on \emph{both} arrays. Requiring the canonical lift and rounding makes the label unique. Require separation from residual components and other insertions by the isolation test. Choose boxes and their local consistency collars much smaller than $D\lambda$. On the residual exterior the only long exclusion test here is absence of other ordinary gaps at that separation. Distances to two proposed components can be tested pairwise. All data changes and non-exclusion tests are disjoint for compatible boxes. An insertion cannot turn a residual component from ineligible to eligible. Deleting one leaves all other insertions isolated and cannot leave a residual component newly isolated because the inserted component was itself isolated. Residual exterior tests and collars are untouched. In the deleted core the regular lower history is regenerated by inflation. B1 resets exactly the additional classical fields there. This proves legality under arbitrary deletions and conversely legality of every compatible set of passing labels. Induction downwards gives one legal \textbf{residual history}, choosing no isolated predecessors at every prior level. The scalar weight may already sum many other histories.
+\end{enumerate}
+
+These are the two-array extensions of \cite[\S5]{crystal}, ``Exact inversion of one step''. The representation is a bijection before summing the insertion choices. Areas, masses and histories used in estimates are functions of these data, never new choices.
+
+For the quantum part use \cite[\S5]{crystal} and \cite[\S14]{crystal}. In the protected pair omit the affected rows with collar, choose the avoiding coordinates including parity images and use the common-frame omitted-syndrome decomposition. In each Pauli sector avoidance is immediate or follows the intrinsic parity descent, which does not increase weight. On an enlarged omission extend the actual syndrome by zeros. Taking both sets of safe coordinates and their Cartesian cross choices still avoids all affected positions. Potentials restricted from that mesh differ by layer constants, giving only parent flips and a possible syndrome phase. These are precisely the hypotheses of \cite[\S3]{crystal}, ``Changing the safe mesh on a nonzero syndrome'', and \cite[\S13]{crystal}. Therefore on the retained exterior space every changed box effect acts by identity on the continuing factor times a local contraction $D_{\rm loc}$ on the omitted syndrome, free, private and padding factors. Take the trace multiplier $\operatorname{Tr}D_{\rm loc}/\dim S_{\rm clean}\le C_b\nu_i(F)$, where $S_{\rm clean}$ is just the locally free factor on the clean side and $\nu_i$ the old private dimension. If the exterior has zero weight the identity of the two traces still holds, without division by it. Remote effects pass through. The local identifications are disjoint for isolated boxes and realize all allowed tuples on a nonzero clean space, so the multipliers multiply.
+
+At a cut conjugate only by complete stages available away from obstacles. Extract individual generated fixed bits and parent rows deep inside. The reverse local generation makes unused deep rows redundant. Restrict to fixed factors, keep the remaining constraints, and trace just free factors disjoint from all surviving supports. Eliminate a whole chamber or keep it. Positive effects remain contractions under compression, with any set-aside projectors sandwiched. The extra classical estimator acts on none of these spaces. This is why the ordinary cut can be used without a quantum repair of B2.
+
+\paragraph{Two slow energies.}
+The same induction will prove the rational variant of \Aref{u12}. A corner command again emits $g$ from one and two ones from $g$. In that variant the energy counts nonzero labels and ignores their values. We use $\mathrm R$ for the interval weights and $\mathrm U$ for these integer weights. In the combined material use the unsigned $d$ and the fast term as specified in \eqref{eq:r26}.
+
+\subsubsection*{C2. The invariant and its initial value}\label{step:C2}
+
+Let $\chi=1$ for the interval construction and 0 for the rational bank. Write $g=\sqrt2,\ a_i=A_0g^i,\ A_0=b^2K,\ K_0=K/10$, $s=\lambda^{6/5}$. For the scaling at lower temperatures see \Aref{r9.1}. Until then use $1\le\beta\le2$. Put
+\begin{equation*}
+q_i(z)=g^i z\quad(\mathrm R),\qquad
+q_i(z)=\#\{\text{nonzero slow descendants after }i\text{ steps}\}\quad(\mathrm U).
+\end{equation*}
+They obey the same exact recurrence under summation of children. In the rational bank, $g^i z/g\le q_i(z)\le g^i z$, since nonzero descendant weights lie between 1 and $g$. Thus the microscopic energy of the rational bank is exactly rational with $q_0=1_{z\ne0}$.
+
+For a set of level $i$ cells define the additive scalar price
+\begin{equation*}
+C_i(S')=\sum_{x\in S'}\left(\sum_{a=1}^3c_{i,a}D_{i,a}(x)+\mu_i\lambda^i H_c(x)\right).
+\end{equation*}
+Suppress the last term outside \Aref{r8} and its extensions. Use unsigned $d$ there, $e d$ otherwise. Let $L_i$ be the classical cells, $O_i$ the ordinary ones, and $Z_r$ the sets stopped in the residual history. Let $u_0$ be the thickened initial omissions on that history. Define
+\begin{equation*}
+B_i=u_0+\sum_{r<i}s^r h_r,\qquad T_i=\sum_{r<i}g^r |Z_r|.
+\end{equation*}
+Each past group maps to a unique present component by \eqref{eq:gC1} and containment. The historical $h_r$ is measured at the residual child. The current $h_i$ is measured on the actual $X_i$ under consideration. Along a residual inverse they coincide when the latter becomes the former. Thus every term has a unique owner.
+
+After dividing by common volume factors the weight is the constrained trace times $\prod_G w_i(G)$, times the exponential of
+\begin{equation*}
+-C_i(L_i)-\sum_{r<i}C_r(Z_r)-\beta K\sum_{O_i}q_i(\zeta)
++\sum_{\rm deep} f_i+\Psi_i.\tag{C2}\label{eq:gC2}
+\end{equation*}
+The weights $w_i$ are nonnegative. Hard tests can set them to zero. Use short radius $W$ covering the rescaled short supports below and a deep threshold larger than their radii and the cut margins, both within the grouping slack. For instance use the long threshold $D/4$ after buffering, $W=D$, deep distance $2D$, with bounded parent lookups much smaller than $D/4$. Old deep tests read through only a bounded further collar. The induction claims \eqref{eq:r10} and the stronger bound at each fixed ordinary exterior and shape
+\begin{equation*}
+\sum_{\rm dec} w_i(G)\nu_i(G)
+e^{D_0(B_i(G)+3s^i h_i(G))+K_0T_i(G)}
+\ \le\ e^{-a_i M(G)-\chi A_0 2^i P_\partial(G)}.\tag{C3}\label{eq:gC3}
+\end{equation*}
+In particular the signed terms of \eqref{eq:gC2} are \textbf{absent} from \eqref{eq:gC3}. They can have either sign at fixed exterior. The bound is on the sum, including any unbounded historical labels. We carry common prices from $\beta F$ and, for \Aref{r8}, $2\beta F$, with increments bounded by $C_b\lambda^{-i-1}$ at step $i+1$. Take $F$ sufficiently large that both prices $c_{i,a},\mu_i-c_{i,a}$ when applicable are in $[.9\beta F,1.1\beta F]$.
+
+At level zero the interval construction uses \cite[\S14]{crystal} with the commuting ideal Hamiltonian including the diagonal energies. Conjugating an interaction-picture anchor uses only incident terms because the ideal terms commute. The support is fixed and the uniform factor in its norm is finite after the energies are chosen. Connected ordered sums on a distinct anchor set $A'$ are Hermitian by time reflection and reversal, with norm $\le(e^{2C_J\epsilon}-1)^{|A'|}$ by the multinomial simplex integral. Different components factor by disjointness and interleavings. Add $\xi_0^{|A'|}I$ to obtain positive $Q_{A'}\le2\xi_0^{|A'|}I$ and expand the subtraction as a negative scalar gas restricted by selected anchors. The local logarithm estimates of \cite[\S14]{crystal} give the real local log at arbitrary fixed exponent by taking $\xi_0$ small, and the exact marginal $\operatorname{Tr}\Pi_\xi e^{-\beta(H+V)}$. The restriction reads occupancy locally. Extract the small scalar powers. After fixing letters sandwich normalized effects by set-aside signed projectors. This gives the positive contractions in C1 without assuming the perturbation commutes with the bare projections. In the rational bank the scalar log is supplied directly by \eqref{eq:u2} or its radius version. The set of selected $Q$'s is empty in that case.
+
+Delete the prescribed neighbourhoods of mismatches, minus signs and selected supports, identically for both packings. Every initial component with $m$ such defect and occupied anchors satisfies $M+P_\partial+u_0+h_0\le C_b m$, by bounded deletion radii, unit nets and at least one anchor per component. At fixed shape the missing and strip sites have at most $e^{C_b m}$ label, sign, occupancy and dimension cost, since there are finitely many microscopic registers per site and occupancies determine their connected sets. Missing type, fast and slow energies cost at most $C_b(F+K)m$ in the log. Choose $J$ large for the defect terms and $2\xi_0$ small for occupied sites to pay all this and \eqref{eq:gC3}, then $\epsilon$ last. The sum over possible $m$ is also covered by leaving an extra $2m$ in the exponent. The rational bank needs just $J$ for this step. Initially $f_0=0$ here. The indicated tails meet the prescribed starting norm by their choice.
+
+\subsubsection*{C3. Payment for stopped runs and isolated activities}\label{step:C3}
+
+For a one-sign run the possible gain of the negative price in \eqref{eq:gC2} is at most $C F p^r$ per open run per line by B4. A circle gives no gain. For \Aref{r8} keep the type and fast contributions \textbf{together}. In the terminal formula replace the two $w$'s by $v_r$'s. The cost difference per cell, denoted $\mathcal E_r$ with its actual sign, is bounded by $C_b F\lambda^{-r}$, since $v_r-w=p^{2r}d/(\lambda-p)$. In physical transverse line units the modified negative-sign cost is exactly
+\begin{equation*}
+(\mu_r-c_{r,a})p^r\sum_{\rm run}(-d)
++\mu_r p^r(u_{\rm first}-u'_{\rm last}).
+\end{equation*}
+This follows by multiplying $p^r$ by the transverse area $\lambda^{2r}v_r v_r$. For a plus sign it is $c_{r,a}p^r\sum d$. Both branch slopes are positive in their signed variables and $0\le u\le2$. Thus the same endpoint estimate applies with the additional cell loss $C_bF\lambda^{-r}$. Each stopped run belongs wholly to a receiving group, even inside an old gap. Summing at the original prices gives
+\begin{equation*}
+-\sum_{r<i} C_r(Z_r(G))\le C_b F B_i(G)
++1_{\rm fast} C_b F\sum_{r<i}\lambda^{-r}|Z_r(G)|.\tag{C4}\label{eq:gC4}
+\end{equation*}
+Choose $K_0,D_0$ to dominate these constants with slack. In the one-sign case this also bounds the negative parts of separate stopped directional totals.
+
+Insert one specified isolated component $G$ into the repaired $Y_i$. The only new histories charged in \eqref{eq:gC2} are those of $G$. Outside the box the residual groups retain their histories. Without a classical boundary the box was already full by its intact shell and unchanged by B1. Otherwise $h_i(G)\ge c$, and both arrays in the fixed box have at most $C_b$ cells there, giving possible live gain $\le C_b F\lambda^i h_i(G)$, also for the fast label. This and \eqref{eq:gC4} are paid pointwise by the exponent of \eqref{eq:gC3}. The lost slow cost is at most $C(r_0)K g^i$ with $C(r_0)$ fixed before $b$, since only overwritten sites can lose that energy. Changing deep status and the short terms costs at most $C_b(1+g^i)$ by \eqref{eq:r10} at the input scale. The multiplier is $\le C_b\nu_i(G)$.
+
+Specify the anchor in a unit bin and include in its label the ordinary data of the replaced box on both sides, the shape and the finite ordinary collar used by these tests. There are at most $e^{C_b(1+i)}$ such choices, since simultaneous corners pack in bounded volume and each possible physical position costs $O_b(1+i)$ bits relative to its bin. The isolation ball may be included in this count. Any previous unbounded data internal to the insertion are its decoration. No external old decoration is consulted, since the exterior is regular through the testing collar. Thus one may take suprema of the activity excluding $\Psi_i$ \textbf{before} summing labels. A hard exclusion farther out can only set it to zero. Using \eqref{eq:gC3} on each fixed exterior and $P_\partial(G)\ge1$, $M(G)\ge1$, yields
+\begin{equation*}
+\sum_{\alpha\ {\rm in\ bin}}\sup_{Y_i}|z_\alpha(Y_i)|
+\le \exp\{C_b(1+i+g^i)+C(r_0)K g^i-a_i-\chi A_0 2^i\}
+\le e^{-a_i/2-\chi A_0 2^i}.\tag{C5}\label{eq:gC5}
+\end{equation*}
+Here $b^2\gg C(r_0)$ and then $K$ is large. Activities of compatible insertions multiply by C1, disjoint changes of explicit short terms, and the disjoint historical owners. Deleting one at fixed others is injective for that label. The change of the old tail is bounded by $C_b e^{-\delta_0 a_i}\le\log 2$, summing its local norm on the overwrite. Comparison by deletion therefore gives twice \eqref{eq:gC5} as a probability bound, also at fixed next record and under conditioning on any positive-probability event determined by it. This proves \eqref{eq:r12} and its rational counterpart from the \textbf{input} invariant, with no use of the next one.
+
+In particular the one-sign interval bound on the sum of the activity suprema in one bin is
+\begin{equation*}
+ \exp(-a_i/2-A_0 2^i).\tag{12}\label{eq:r12}
+\end{equation*}
+
+\subsubsection*{C4. The local logarithm and its rescaling}\label{step:C4}
+
+Write $\Lambda_i=\delta_0a_i$. The tail norm is the supremum over unit balls of the sum over templates touching that ball of $\|\psi_U\|_\infty e^{\Lambda_i n(U)}$, bounded by $e^{-\Lambda_i}$, where $n(U)\ge1$ counts unit covering balls of a connected support including paths. Templates read only spatial records. Translation covariance means covariance under physical integer shifts, even when rescaled periods are nonintegral. Choose a distinguished root by construction or average over roots with total weight one. Use periodic distances, lifting small supports locally. Bins for counting never choose a preferred phase of the rule.
+
+The exact inverse sum after factoring out the repaired tail is
+\begin{equation*}
+Z(Y)=\sum_{S\ {\rm compatible}}\prod_{\alpha\in S}z_\alpha(Y)
+\exp\{\Psi_i(Y_S)-\Psi_i(Y)\}.
+\end{equation*}
+Here $Y_S$ has those insertions and $Z\ge1$. This expression multiplies the repaired weight even when its regular trace is zero, by C1. Expand the exponential as a product of $1+(e^{\psi_U(Y_S)-\psi_U(Y)}-1)$. A selected template occurs once even if it meets several changed boxes. Its factor vanishes if it meets none. Give each insertion its full test ball, radius $3D\lambda$ with any needed fixed slack, so all incompatibilities are contacts. Join selected objects at unit-buffered contact. Each connected selection, including its internal compatibility tests, is a polymer. Different such components factor, since all changes relevant to a selected template are inside its component. Duplicate uses or incompatible polymers are excluded by contact. Primitive majorants are $u_\alpha=\sup|z_\alpha|$ and $u_U=4\|\psi_U\|_\infty$, the latter by the exponential difference bound at small norm.
+
+For precision choose $\delta_0<1/20$ so $\delta_0 n_\alpha<1/20$ for every insertion ball. From \eqref{eq:gC5} and the old norm the primitive sum touching a unit ball, weighted by $e^{\Lambda_i n/2}$, is $\le C_b e^{-\Lambda_i}$. The number of anchor bins for an insertion touching the test ball is a constant depending on $b$. A primitive of size $n$ has contacts through at most $C n$ unit neighbourhoods by covering its support with fixed enlargement. Bound connected selections rooted at one primitive by rooted spanning trees, relaxing exclusions. At retained exponent $\Lambda_i/3$, if the previous depth has local sum at most $C_b e^{-\Lambda_i}$, the sum over unordered children at a vertex is at most $\exp(C n C_b e^{-\Lambda_i})\le e^n$, paid by $\Lambda_i n/6$. This proves the same bound at all depths. Distinct children in a selection may be ordered with $1/k!$ at $k$ children before allowing repetitions. Root at a primitive touching the specified neighbourhood. Sizes of selections here are sums of their primitive sizes.
+
+For the hard-core logarithm use the expansion of the logarithm of the compatibility sum into connected graphs on labelled occurrences, with the $1/m!$ factor. This follows by partitioning a graph into connected components in the exponential generating function. In the incompatibility graph the modulus of the alternating connected sum is at most the number of spanning trees. Indeed order the edges and sort each connected subgraph by its greedy minimum spanning tree. The other permitted edges are exactly those larger than every edge of the tree path joining their ends, independently includable. Each such Boolean interval contributes at most one in modulus. Rooting a log term at an occurrence reaching the test ball pays the root choice with the factorial, leaving unordered children as above. Repeat the estimate from $\Lambda_i/3$ to $\Lambda_i/4$, spending $\Lambda_i/12$. All inequalities hold with slack for large $A_0$. The sums converge absolutely even with a small increase in activity scales, so exponentiation of the formal log is valid up to the stated values. One can first truncate the summable tail and then pass by absolute convergence. Connecting and buffering the supports costs only a universal covering factor because the large isolation balls were already included. Thus $\Psi_i(Y)+\log Z(Y)$ has local norm at exponent $\Lambda_i/C_2$ bounded by $C_b e^{-\Lambda_i/2}$ with $C_2$ independent of $b$. This supplies the estimates of \cite[\S14]{crystal} on the present input.
+
+Read $Y$ from the next record by the stored strip or inflation, with \textbf{no new search}. A connected support of size $n$ maps to a connected support of covering size $n'\le C_3(1+n/\lambda)$ in parent units. Traverse a tree on its unit covering with bounded link lengths, sample every $\lambda/2$, and include a fixed lookup margin at each sample. The margin uses C1's spatial storage even on an extended gap. Long supports of diameter above $D/4$ after lookup require $n\ge cD\lambda$ and $n'\le C_4 n/\lambda$. For large $b$, $g(n'+2)\le n/(2C_2)$. Each parent unit ball requires $O_b(1)$ child bins, so the extra exponent pays that factor and gives the exact outgoing norm $\le e^{-\Lambda_{i+1}}$ at $\Lambda_{i+1}=g\Lambda_i$. Winding terms are long above the chart cutoff.
+
+Assign short terms by their translated roots to the containing parent cell or missing region. At deep ordinary cells the relative physical offsets are fixed by the corner, level and neighbouring type words. The sum is \textbf{one common new short function} $u_{i+1}^{\rm short}$ of norm $\le C_b e^{-\Lambda_i/2}\le1$. Indeed the rooted terms meeting a bounded neighbourhood are absolutely summable with that bound, and the lookup there is determined by a matching collar. Translate identical collars by the integer difference of their physical corners. No rounding to an external bin is involved. Extend the function boundedly on unused words. Other short terms are spatial strip terms with total magnitude $C_b M(G)$ per component. No tail term reads the aggregate charge of an old gap. C4 is independent of any bound at step $i+1$.
+
+\subsubsection*{C5. Pure functions and coefficients}\label{step:C5}
+
+In the pure part keep separate the most recent short source $u_i^{\rm short}$, the stable type tensors, and the propagated command or marked sources. Apply \eqref{eq:r4} \textbf{only to $u_i^{\rm short}$} at the next step, adding the clean log multiplicity there. Use the tensor basis $v_i,e d$ per axis, $e=1$ for \Aref{r8}. It and its inverse have bounded norm uniformly since $v_i=\mathbf1-(1-p^{2i})d/(\lambda-p)$. A tensor with $l$ signed factors sums on children to $\lambda^{3-2l}$ times the next such tensor by $Sv_i=\lambda v_{i+1}$, $Sd=pd$. The bounded new type source in the \emph{parent} basis has coefficients at most $C_b$. Terms with $l=2,3$ obey a geometric bound $H_{i+1}\le\lambda^{-1}H_i+C_b$. The $l=0$ term is the volume of the individual parent in its own units. Subtract its bounded coefficient times \textbf{total} parent volume, including missing regions, retaining the exact difference at the gaps. Its absolute cost there is $O_b(M(G))$. The one-signed tensors equal $D_{i+1,a}/\lambda^{i+1}$. Absorb the negative of their new coefficients divided by $\lambda^{i+1}$ into $c_{i+1,a}$. Old signed terms use exact additivity away from the errors below. Thus $|c_{j,a}-c_{i,a}|\le C_b\lambda^{-i}$ for $j>i$. In particular the volume constants removed in a fixed band starting at $k$ have total log cost $\le C_b V_k$.
+
+For the corner version of A5 a marked source is supported only near a nonzero slow marker. Sum it by actual descendant centres. At age $u$ there are at most a constant number of contributing centres per nonzero descendant, including across nearby block faces. Only ancestors in a fixed collar can matter. A lookup of radius $r$ needs at most $C_0+O(r/\lambda)$ parent cells, so this collar stays bounded. The descendant mass is $g^u$ times the corresponding ancestor mass. Thus the absolute bound at age $u$ is $C_b g^u\sum_{\rm collar}\zeta$. Summing the ages gives $C_b g^i\sum_{\rm collar}\zeta$. These statements are local on matching patches by inflating a sufficiently large fixed collar successively, as the inverse radius bound shows. They do not require a global extension.
+
+In the reserved version apply \eqref{eq:r27} separately to each source when born. If the birth age is level $r$, extract $\lambda^{i-r}\kappa H_c$ at level $i$, changing $\mu$ at birth by $-\lambda^{-r}\kappa$. The remainder propagates by actual child summation since $B H_c=\lambda H_c$. The sum of errors is bounded by $C_b(1+g^i\zeta)$ using the geometric series for $p^u$ and $g^u$. For the split form in \eqref{eq:r10}, on fast-only sites use the decaying part, on sites with a slow source use the slow bound including the bounded age-zero term, and on blank use zero. Together these calculations prove the first two lines of \eqref{eq:r10}, the claimed $\mu$ bound and the short estimate for the rational bank. Passing the norm of the full accumulated $f_i$ through the compensation operator at every stage would give no such bound.
+
+For partial domains sum the full identities at deep owners and observers with intact collars. Paired transfers cancel. At the edge include each unmatched incidence once. A parent at which a required collar is unavailable has only strip terms. The number of affected old or new centres is at most $C_b M(G)$ by the volume estimate for fixed strip enlargements. This includes discarded terminal child interiors inside the gap, charged here only for bounded and marked short functions. Thus the log loss from pure functions, the traced multiplicity and missing volume is $\le C_b(1+g^i)M(G)$. This bound does \textbf{not} include the explicit slow energy or a growing price per missing site.
+
+\subsubsection*{C6. Exact updates on the residual step}\label{step:C6}
+
+Fix a receiving component. After the isolated sum the current arrays in \eqref{eq:gC2} are those of $Y_i$, so its surviving child histories are precisely the residual ones. All older stopped coefficients remain frozen. By B4 the live cost at old prices equals the new live cost at those prices plus the newly stopped cost, up to absolute error
+\begin{equation*}
+C_b F\lambda^i H,\qquad H=\sum_{F\to G}h_i(F).
+\end{equation*}
+This also holds for the fast scalar. Put the signed difference, with its actual sign, into the component log. C5 produces new price increments at deep ordinary parents. Extending them over \textbf{all} live parents including extra classical cells inside ordinary gaps costs only $C_b M(G)$, since each increment is $O_b(\lambda^{-i-1})$ against $O_b(\lambda^{i+1})$ per cell. This is the only extension of the signed price by a strip count. It would be invalid for the old coefficient of order $F$.
+
+On \textbf{every} ordinarily retained parent block, including those near the boundary, the child marker sum with weight $q_i$ is exactly $q_{i+1}$ of that parent. The actual old regular active children tile the block. The slow energy on other ordinary active children is nonpositive in the log and is retained as such in the exact component scalar. Ordinary terminals contribute at most $-\kappa_s K g^i n$ with $\kappa_s=1$ for the interval construction, $1/g$ for the rational bank. If $t'$ counts all new classical stops in this group then
+\begin{equation*}
+n\le t'\le n+C_*\Sigma .
+\end{equation*}
+Indeed an extra cell has interior disjoint from every ordinary cell, hence lies in old gaps. Its volume is bounded below by a numerical constant, so $C_*$ is independent of $b$. This is essential since $A_0/K=b^2$ is fixed before $K$.
+
+It follows from C1--C6 that the outgoing weights have exactly form \eqref{eq:gC2}. To be explicit about the scalar definition, multiply the old component scalars, include any extracted cut multiplicities, subtract the common volume log, and exponentiate the old explicit log plus the new insertion log less the new explicit log, allocating the \textbf{uncancelled} local terms just described to their groups. The long log is kept as a spatial function. Complete deep identities cancel the interior differences. The local transfers are allocated by their unmatched ends. Hence this definition does not require computing a global ratio or applying a scalar test on a distant component. It is nonnegative even when a hard test fails, by setting that scalar to zero.
+
+\subsubsection*{C7. Summing decorations}\label{step:C7}
+
+At fixed new shape and ordinary exterior enumerate the ordinary residual child cells in the new strip, including the gap volume and the copied margin. Their complement specifies all the child gap shapes and their local ordinary exteriors. Outside, inflation is deterministic. There are $O_b(M(G))$ slots for simultaneously present cells by disjoint interiors and a net on the gap. A position relative to a unit bin uses $O_b(1+i)$ bits on the physical mesh. Hence the log count is $\le C_b(1+i)M(G)$, even for many separate origins. A thin gap surrounding a regular region does not require listing that whole region. The new private dimension is $\le e^{C_b M(G)}\prod_F\nu_i(F)$ by the cut. Extra classical cells in old gaps and lower residual histories are old decorations. Given those and the ordinary strip, the new classical cells are determined. If some current-scale strip values are fixed first they cost at most the same log count. No choices of old microscopic interiors are enumerated again.
+
+For each fixed ordinary strip divide the new tilted summand by the product of the old tilted scalar-dimension factors in \eqref{eq:gC3}, or omit zero summands. The budget changes are exactly $s^i H$ in $B$, $g^i t'$ in $T$, and a new current term $3s^{i+1}h_{i+1}(G)\le .3s^i H$ by B3. The logarithm of the ratio, including the enumeration allowance, is bounded pointwise by
+\begin{equation*}
+C_b(1+i+g^i)M(G)
++[C_b F\lambda^i-1.7D_0s^i]H
+-\kappa_s K g^i n+K_0g^i(n+C_*\Sigma).\tag{C6}\label{eq:gC6}
+\end{equation*}
+Here $3-1-.3=1.7$. Choose $D_0$ large to drop the bracket. This step allocates the historical unit separately. Using only a single current unit in the induction would leave a deficit. The remaining bound is independent of the old decorations. Drop compatibility restrictions for an upper bound and sum the products by \eqref{eq:gC3} at those fixed child exteriors. Equivalently take the supremum over strips \textbf{after} their enumeration allowance and the old sums have been included. This gives the additional negative terms
+\begin{equation*}
+-A_0g^i\Sigma-\chi A_0 2^i\sum_F P_F .
+\end{equation*}
+Use \eqref{eq:gC1} with $\alpha=\kappa_s/2$. The available negative mass divided by $A_0g^i$ is at least
+\begin{equation*}
+(1-C_*/(10b^2))\Sigma +(\kappa_s-.1)b^{-2}n
+\ \ge\ .87(\Sigma+\alpha b^{-2}n)
+\ \ge\ 1.45M(G).
+\end{equation*}
+Both $\kappa_s=1$ and $1/\sqrt2$ satisfy the middle inequality. Since $1.45>g$, the excess absorbs $C_b(1+i+g^i)M(G)$ by increasing $K$ once, uniformly in $i$. The other inequality in \eqref{eq:gC1} pays the full outgoing $2^{i+1}$ exponent. This proves \eqref{eq:gC3} at the next level. The proof is a weighted sum at fixed exterior throughout. It uses neither the best signed bound on an already counted decoration space nor the actual earlier defects in the histories already summed by C4.
+
+\subsubsection*{C8. Closing the induction and choosing constants}\label{step:C8}
+
+The induction is simultaneous. Start C2 with large fixed exponents. At a given scale use its price, short, tail and component bounds for C3. C4 then produces the next short source and tail. C5 bounds the prices and accumulated pure terms using the entire sequence of sources of norm $\le1$. C6--C7 give the next component estimate. The initial constants can therefore be chosen from the majorants of unit sources alone.
+
+Choose the range of the requested perturbations and the compact temperature interval first. Bound the fixed propagation and trial margins, choose the projection and isolation constants as in \Aref{r7.1}, then the auxiliary mass floor, cap and enclosing radius $r_0$. Choose the bare grouping distance and cap using this $r_0$, then $W,R_{\rm ov}$. Choose $h$ for the catalogue and $U$ for protected lists, then $n$ for the last lists, ports, geometry and strict contractions, including $b^2$ versus $C(r_0),C_*$. All virtual dependence estimates have a common bound for large $U$ before $h$ is chosen. Choose the small $\delta_0$ for C4. Bound the coefficient series and take $F$ large. Now take $K$ large after $F,b,\delta_0$, setting $K_0,A_0$ as stated. Choose $D_0$ large after these and $J$ large after $D_0$, then $\xi_0,\epsilon$ for the relative Gibbs expansion. For the rational bank instead choose the starting scalar norm and finally the spin penalties and padding. There is no choice depending on a period, or, for the bank, on a computation time.

@@ -1,0 +1,124 @@
+\section{One material with both orientations}\label{sec:r8}
+
+There is a \textbf{single} variant of \eqref{eq:r5} for which \eqref{eq:r1} holds for \textbf{every} sufficiently small translation-invariant Hermitian perturbation of the prescribed range, with no restriction to separate layers. This is for the spatially local stationary dynamics of \Aref{r1}. In particular it applies to the complete exact Davies bath whenever the perturbed Hamiltonian has a bounded-range commuting decomposition with common local bounds. No continuity of the exact-frequency channels has to be assumed. The preceding sections give a simpler intermediate result in which the sign is selected externally. Here both choices are made available \emph{inside the same terminal alphabet}. Simply allowing the other sign in \Aref{r2} would make early termination energetically favourable.
+
+\subsection{The two terminal orientations}\label{sec:r8.1}\label{sec:fast}
+
+Keep $b,S,p,w$ and the same axial substitution. Use $d=d_+$ in the Hamiltonian regardless of the terminal choices. Put an independent sign $\tau_a$ in each terminal axis word. The sign is constant by matching in a filled terminal patch. Use that sign's potential and density constraint from \Aref{r2}. Include the next potential in the current terminal data with equality checked along the axis. There are no signs in the active geometry. Write
+\begin{equation*}
+H_c(x)=\sum_{a:\tau_a=-} w(x_{a'})w(x_{a''})
+[-d(x_a)+u_a-u'_a]\tag{25}\label{eq:r25}
+\end{equation*}
+on a terminal cell, where $a',a''$ are the other axes, $u'_a$ is the next potential and $w={\bf1}-d/(\lambda-p)$. Each bracket is at least $\lambda^{-26}$ by the negative terminal test. An empty sum gives zero. We will implement a nonnegative scalar field $H_c$ on letters whose sum on all children is exactly $\lambda H_c$ of the parent. It is separate from the slower $\zeta$.
+
+An active site carries either one of the fast labels defined below, a slow marker, or neither. A terminal carries its label prescribed by \eqref{eq:r25} and the unit slow marker. The two emissions use disjoint sites. Use the central circuit (within-site circuit index $U/2$ on each axis) of the reserved virtual box in A4. This box is \textbf{blank throughout a fixed surrounding halo} in every chamber assignment. Broadcast a single visible instruction in this circuit cube for the entire marker command, only if nonempty. Take the first subcell of its first raw site. The offsets there have $t^3>\lfloor b^{5/2}\rfloor+2$ available positions. Put the slow outputs at the first two as needed and the other children in order thereafter. Recognize this location from the instruction, first flags and offsets. A blank has no visible location. The corner convention for the slow marker in \Aref{r3} is replaced here by this one. The circuit checks the command from the parent letter and its hidden index. No counts of the full child array are computed in the verification program. For a queried subtree, counts are intersections of consecutive intervals in an ordered leaf list.
+
+A terminal may send slow and fast together. An active source has at most one kind. Blank sends the same default as every other cube. Every observer whose histogram can change is within one circuit, and its entire visible input is within two circuits of the command. That patch has fixed residues, no flag, and the same empty input complex in every chamber assignment. Other commands are out of range. Therefore the difference is a function of the centre command alone. In this argument even an unrealized all-blank command patch is given \textbf{one common} reference value. A real change in the hidden parent proposal can change verification signals throughout its block. A1 cancels its effect on all the other counts, even when individual raw letters change.
+
+For the arithmetic in \eqref{eq:r25}--\eqref{eq:r27} use $p=1/\lambda,\ \Delta=\lambda-p,\ w_B=\lambda/\Delta,\ w_A=(1-p)w_B$. Write $b=1967\cdot2^J$ locally. The first dyadic denominator $D_\rho$ at least $8b^{26}$ equals $2^{288+26J}$. Truncate the series $p=\sum_{m\ge0}\binom{2m}{m} b^{-2m-1}/(m+1)$ after $b^{-25}$, obtaining $p_0$. Use numerators $\lfloor D_\rho p_0\rfloor\pm17$. The tail times $D_\rho$ is bounded by $16\cdot4^{13}/[b(1-4/b^2)]<1$ and $11<D_\rho/b^{26}<12$. The rounding margin gives the strict bounds of \Aref{r2} for large $b$. Use the tested next potential. Each negative-axis bracket is at least $p-\rho_->p^{26}$. For $z=H_c$ and $Q=D_\rho(b^2-4)$, compute in the power basis $1,p$
+\begin{equation*}
+x+yp=\lambda\Delta\sum_{a:\tau_a=-}
+[D_\rho(u_a-u'_a-1_{A_a})+D_\rho p]\!
+\prod_{c\ne a}(1-1_{A_c}p).
+\end{equation*}
+Since $\Delta^2=b^2-4$, this is $Qz/w_B$. Thus $a=(-y,x+y)$ satisfies $aw=Qz$. The coefficients have magnitude $O(b^{32})$, for example by $p^2=bp-1$ and the bounded number of linear factors. Put $d_1=64,\ M=\lfloor b^{5/2}\rfloor$. With $l=(p,1-p)$, $lw=1$,
+\begin{equation*}
+a S^{64}=\lambda^{64}Qz\,l+p^{64}a(I-wl).
+\end{equation*}
+For $z>0$ the smaller main entry is at least $c\lambda^{64}Qp^{27}$, the error $O(b^{32}p^{64})$. The total is $O(b^{64}Q)+O(b^{32}p^{64})<M^{64}$ for large $b$. For zero use blank. These integer operations and comparisons of quadratic numbers require $O(\log b)$ bits up to fixed factors.
+
+Use the two nonnegative counts as A then B in a prefix of a depth-64 list. At a node of depth $d>0$ with counts $a_1,a_2$, child $i<M$ gets their intersections with $[iM^{d-1},(i+1)M^{d-1})$. Emit blank if empty, a recurrent symbol at depth zero, otherwise the two counts and remaining depth. Weight is leaf weight divided by $\lambda^d$, each recurrent leaf having weight $w_A/Q$ or $w_B/Q$. Recurrent labels use rows of $S$. The slow slots come first and fast children start at rank 2 in the distinguished repeat, which has $t^3>M+2$ since $b=C2^nt$. Thus every fast sum is exactly $\lambda$ times its source, with no collisions. The finite format may allow all nonempty count pairs within capacity at each depth.
+
+Use a \emph{single} layer with energy
+\begin{equation*}
+J\sum1_{\rm mismatch}+J\sum1_{\rm enabled}(I-S_{\rm row})/2+
+K\sum\zeta+F\sum_{x,a} d(x_a)+2F\sum_x H_c(x).\tag{26}\label{eq:r26}
+\end{equation*}
+In choosing the range in \Aref{r5}, include the maximum diameter of the ideal terms as well as $r_p$. The alphabet and ideal weights are fixed before $L,\beta$ vary. For instance one can use rational approximations in \eqref{eq:r26} sufficiently close in local interaction norm by the perturbation conclusion below.
+
+The response of any command statistic will be needed in the weight recursion.
+
+For a function $a$ of a command vanishing on blank let $B a$ sum its values on child commands. For every $u\ge0$,
+\begin{equation*}
+B^u a(x)=\lambda^u \kappa(a) H_c(x)+E_u(x),\qquad
+|E_u(x)|\le C_b\|a\|_\infty (p^u+g^u\zeta(x)).\tag{27}\label{eq:r27}
+\end{equation*}
+
+For any function $a_0$ of labels zero on blank, on the recurrent pair apply $S^u=\lambda^u wl+p^u(I-wl)$. After at most 64 steps every fast source is a list of recurrent ones. Sum the recurrent identity on that list and use preservation of weight. Absorb the bounded number of initial ages by a constant. The slow list contributes at most $g^u\zeta\|a_0\|_\infty$ at positive ages. A combined terminal splits on its first step. At age zero enlarge the constant for the possible joint test. This proves \eqref{eq:r27} with $\kappa=Q\,l(a_0)_{\rm rec}$ and error $C_b\|a_0\|_\infty(p^u+g^u\zeta)$. When evaluating a command statistic on the parent, use its pullback along the emission instruction, with zero on blank. Terminal labels carry no extra unrestricted field.
+
+\subsection{Transfer of all short preferences}\label{sec:r8.2}
+
+A stronger version of \eqref{eq:r4} holds. The remainder is a function of the \textbf{centre command alone}, vanishing on blank. Indeed after the circuit count the only windows affected by turning the visible command off are inside the reserved halo. There the visible complex, neighbours, background residues and flags are fixed. Changing hidden inputs elsewhere has exactly zero effect on the count. The uncommanded histogram is defined on the visible interface with the lists fixed as in \Aref{r3.2}. One can use the same reference histogram for the blank halo for every command. No real or copied fragment sees that halo. Thus the command contribution is independent of parent types except as encoded by the command itself. A short function here can include every perturbed field, including checks of proposed signals and repeated symbols.
+
+For the command contribution use \eqref{eq:r27}.
+
+On the two recurrent labels this is spectral projection of $S$ with $\kappa(a)=Q(p,1-p)a_{\rm rec}$. A transient label becomes a fixed list of recurrent labels within $d_1$ steps, with exactly the weighted sum prescribed above. Enlarge the constant for the bounded initial segment. The slow commands give the second error by their mass law. On a combined terminal command first emit its two disjoint lists. This proves \eqref{eq:r27} even for a preference that couples both markers on a terminal site. The centre command can encode the emitted tree counts instead of the source label. The pullback to labels suffices for \eqref{eq:r27}.
+
+In \eqref{eq:r9} add, with a minus sign, the running coefficient $\mu_j$ times $\lambda^j H_c$ on the whole live classical packing, and the frozen coefficients $\mu_i$ times $\lambda^i H_c$ on stopped cells. Use $d$ in all $D$ sums. The initial $\mu_0=2\beta F$. The bounded new command sources at each step have the response \eqref{eq:r27}. Extract its first term at each age, with increment to $\mu$ of size at most $C_b\lambda^{-i-1}$ for a source introduced at $i+1$. The remaining sum has the two bounds for $f_j$ in \eqref{eq:r10}. Equivalently keep the stable and slow parts and sum them by $B$ at the next step, since $B H_c=\lambda H_c$. A centre function of commands sums by $B$ directly, independently of type. The type calculation in \Aref{r5.3} is unchanged. Thus uniformly
+\begin{equation*}
+c_{j,a}=\beta F+O_b(1),\quad
+\mu_j=2\beta F+O_b(1),\quad
+|\mu_i-\mu_j|\le C_b\lambda^{-i}\quad(i<j).
+\end{equation*}
+Choose $F$ so large that the two prices $c_{j,a}$ and $\mu_j-c_{j,a}$ lie between $0.9\beta F$ and $1.1\beta F$. The errors in the next steps allow continuous intervals of all these prices. No coefficient depending on a desired temperature has been set in \eqref{eq:r26}.
+
+All classical projection errors, including \eqref{eq:r8} for the integrated \textbf{total} of the new marker, cost at most $C_b\lambda^i h_i$ before coefficients. This uses the exact emission law on unchanged blocks and the bounded weight per site elsewhere. For an isolated insertion the live command is unchanged through a full classical box, or charged to its boundary as before. The stopped command is nonnegative. To check the possibly negative stopped \textbf{type} sums it is essential now to keep their command costs with them. The next calculation does this and proves \eqref{eq:r11} with the same reserves.
+
+\subsection{Two prices and their errors}\label{sec:r8.3}
+
+For a stage $j$ freeze the coefficients at $c_a=c_{j,a}$, $\mu=\mu_j$ in all budgets. Changing the older coefficients in inequalities costs $C_b\sum_{i<j}t_i$ as in \Aref{r6.1}. Set
+\begin{equation*}
+\begin{gathered} A_a^+=c_a,\quad A_a^-=\mu-c_a,\quad
+r_+=\{-pL\},\quad r_-=\{pL\},\\
+b_a^*=\min(A_a^+r_+,A_a^-r_-),\quad R'_j=L^2\sum_a b_a^* .\end{gathered}
+\end{equation*}
+Braces denote fractional part. Each optimizing residue is between $r$ and $2r$. For each axis use an optimizing sign in \Aref{r2}. Pull back the count row with signed excess that residue. Equation \eqref{eq:r3} then gives an excess per interval between $\lambda^{-22}/2$ and $4\lambda^{-20}$. Each circular word with its potential exists. Different numbers of cells on the three axes present no problem. Their physical lengths are all $L$. Formula \eqref{eq:r15} holds with $R'_j$ by the calculation below, since the additional cost discrepancy on the terminal witness is $O_b(V_k)$ and both the type and marker sums inflate exactly. Different signs may be optimal at different comparison stages. Also $|R'_j-R'_k|\le C_b\lambda^{-k}r L^2$ for $j>k$, by using the minimizer at each end in turn.
+
+For terminal cells of level $i$, replace $w_{a'}w_{a''}$ in \eqref{eq:r25} by $v_i(x_{a'})v_i(x_{a''})$. Keep the difference as a \textbf{local} cost $\mathcal E_i$ on that cell including $\mu\lambda^i$. It has absolute value $\le C_b F\lambda^{-i}$ since $v_i-w=p^{2i}d/(\lambda-p)$. The constant multiplying $F$ in this bound can be taken absolute. On stopped cells the sum is paid by the $K_0$ reserve, choosing $K$ large after $F$. On a full live terminal grid this is an explicit term kept for comparison. For a negative terminal run the modified cost integrated in direction $a$ is
+\begin{equation*}
+(\mu-c_a)p^i\sum_{\rm run}(-d)
++\mu p^i(u_{\rm first}-u'_{\rm last})
+\end{equation*}
+per physical transverse line. For a positive run it is $c_a p^i\sum_{\rm run}d$. The endpoint term costs $C_b F\lambda^i h_i$ after integration and vanishes for a circle. On \textbf{either} sign, $p^i\sum_{\rm run}d_{\tau_a}\ge -2p^i$. Thus a stopped component has possible gain at most $C_b F(\lambda^i h_i+t_i)$, with the respective contributions of that component. This proves the isolated activity bound with the same proof as \Aref{r5.3}, including the case of earlier coefficient values. For the live marker the step increment over classical cells inside ordinary gaps costs $C_b M(G)$, as for the three type coefficients. All these constants are fixed before choosing the relevant reserves. This completes the induction for \eqref{eq:r26}.
+
+Here is a precise replacement for \eqref{eq:r13}--\eqref{eq:r16}. Denote by $\mathcal C_j$ the live and historical cost with common coefficients just described, including the new marker, excluding the slow marker. Let
+\begin{equation*}
+f_a(x)=\max(c_a x,-(\mu-c_a)x).
+\end{equation*}
+This function is subadditive and $C F$-Lipschitz. Its minimum on $r_++\mathbb Z$ is $b_a^*$. Continue the live packing as in \Aref{r4.2} until all contributions are terminal runs. If the last grid is full, continue on the cover to its terminal, also for the new marker. In this case the number of further levels is bounded by a constant depending on the cutoff and $b$. For an incomplete final grid one may discard it at cost $C_b F\lambda^i h_i$ as in \Aref{r4.2}, including the line error. Every terminal run contributes its indicated linear branch of $f_a$ on its \textbf{unsigned} (sign convention $+$) count. A branch can be too small by at most $C F p^i$ for an open run by the endpoint bound. Therefore the sum of the branch prices on each line is at least $b_a^*$ up to these endpoint errors and the $C F$-weighted absolute error in telescoping the unsigned count. This argument also works with different orientations in disconnected terminal regions. The marker sum itself telescopes by total value, without claiming a separate conservation law for its transverse lines.
+
+For explicit bookkeeping let $I_{j,a}$ denote the set of lines entirely in the current live terminal region. On these lines let $y_a$ be the price of the live circle, using its actual sign. It equals $A_a^{\tau_a}(r_{\tau_a}+n)$ for an integer $n\ge0$. Other historic contributions there are nonnegative up to the same open-run errors. We may thus use $y_a$ instead of $b_a^*$ on those lines. Write
+\begin{equation*}
+X_j^*=\sum_a\int_{I_{j,a}}(y_a-b_a^*)\ \ge 0 .
+\end{equation*}
+In estimating the total, a live terminal run can be stopped immediately before isolated repairs. Any removed terminal island lies in a repair box with classical hole boundary, since a complete matching active exterior admits no terminal island without holes. Charge the changed portion to \eqref{eq:r8}. Alternatively keep those runs in the account and add the live post-repair active cells, with exactly this same bounded error. Full terminal lines pass unchanged outside those boxes. Using \eqref{eq:r7} for the future errors gives
+\begin{equation*}
+\mathcal C_j\ \ge\ R'_j+X_j^*+
+\sum_{\text{live terminal}}\mathcal E_j
+-C_b F\left(W_j+\sum_{i<j}t_i+\lambda^{-j} n_{\rm act}\right),\tag{28}\label{eq:r28}
+\end{equation*}
+where $n_{\rm act}$ is the number of live active classical cells. To check the last term, new terminal cells in the continuation come from active volume. Up to projection and repair collars that volume in later units is bounded by the initial active volume divided by $\lambda^{3(i-j)}$. A collar at step $i$ changes at most $C_b h_i$ cells there and the corresponding rescaled volume later. Summing $\lambda^{-i}$ times those counts gives the asserted bound plus $C_b W_j$. No future correction is charged on a live terminal cell a second time. At the small full-grid cutoff the same volume argument uses the actual periods on the cover.
+
+Bound the two live error terms crudely by $C_b F V_j$ for the global tilt. Equations \eqref{eq:r15}--\eqref{eq:r16} thus hold with $R'_j$ and $X_j^*$ replacing $R_j$ and the excess sum. This needs no full grid at the stage of the upper bound. In \eqref{eq:r17} the old cost includes the new marker, so enlarge the constant by $\max H_c$ and the coefficient bounds. Use \eqref{eq:r28} to get live \textbf{cost} at $j_0$ at least $c F rL^2$, enlarging the fixed offset if necessary. In \Aref{r6.2} use $j_1=k+C_1$ with $C_1$ fixed sufficiently large to make $C_b F\lambda^{j_1}V_{j_1}<c F rL^2/2$. This allows for the largest transitory marker. The same majority argument works by summing the two projection errors, with $M_*$ enlarged. The bounded-$m_*$ argument is unchanged.
+
+\subsection{Nearly tied orientations}\label{sec:r8.4}
+
+There is a final uniformity issue. A full circle in the majority sign can be slightly more costly than the optimum. There is no lower bound on a nonzero price difference.
+
+At each candidate $H$ discard $X_H^*>C_*' U_*$ by \eqref{eq:r16} as modified, with probability $C e^{-c U_*}$, using the normalization comparison of \Aref{r6.3}. Here and below the coefficients used in the comparison are those at $H$. For each direction, the same sign $\tau_a$ holds on all but $O(m'h')$ volume of the terminal majority, by the coordinate-segment argument for mode applied also to the sign. Thus full lines of that sign have measure at least $L^2(1-C h'/m'^2)$. Those with $n>0$ in the circle formula have measure at most $C_b U_*/F=o(L^2)$. We can choose the three comparison lines from the majority signs with $n=0$ by exactly the variation argument of \Aref{r6.3}. Set
+\begin{equation*}
+\delta_a=A_a^{\tau_a}r_{\tau_a}-b_a^*\ge0 .
+\end{equation*}
+Since each majority circle pays at least this difference,
+\begin{equation*}
+\delta_a L^2\le 2C_*' U_*,\qquad
+X_H^*\ge L^2\sum_a\delta_a-C_b U_*h'/m'^2 .
+\end{equation*}
+The reference grid has cost $R'_H+L^2\sum_a\delta_a+\sum_Y\mathcal E_H$. Subtract it from \eqref{eq:r28}. The local errors on coinciding terminal cells cancel \textbf{exactly}. Also $n_{\rm act}\le C m'h'$. The additional log cost compared with \Aref{r6.3}, apart from reserves already provided in \eqref{eq:r11}, is at most
+\begin{equation*}
+C_b(U_*h'/m'^2+\lambda^{-H}m'h')
+\le C_b g^H m'h'=o(s^H)h'.
+\end{equation*}
+It vanishes when $h'=0$. This proves \eqref{eq:r20} with the same two rates, uniformly even at a tie. Using only the crude $O_b(V_H)$ estimate here would not prove small probability of a single defect.
+
+All later steps use only the bare projector comparison and \eqref{eq:r21}. The command fields have not changed the locality of the bare reduction, the equilibrium marginal expansion or the number of fresh qubits. This proves the stronger theorem for \eqref{eq:r26}. In particular one may round the same finite list of local matrices at every translate, preserving Hermiticity and the local norm bound. A sufficiently small entrywise tolerance suffices since the dimensions and incidence are fixed. Rounding just the scalar weights of the commuting terms keeps exact Davies locality.

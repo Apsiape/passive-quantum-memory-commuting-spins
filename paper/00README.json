@@ -1,0 +1,172 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/CHECK.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/SHA256SUMS",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/ap.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/bounds.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/build.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check_all.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/controller.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/energy.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/large-minus.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/large-plus.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/large-single.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/machine.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/manifest.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/minus.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/model.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/plus.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/query.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/address.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/compile_rule.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/execute.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/material.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/paint.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/planes.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/printer.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/rule.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/reference/rule.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/rules.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/single.rom.zlib",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/sparse.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_comp.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_controller.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_css.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_graph.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_letters.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_mutants.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_restore.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/test_sparse.py",
+      "usage": "ignore"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+\section{A nearly uniform cube in independent disorder}\label{sec:i11}
+
+We use the balanced material of \cite[Theorem E]{crystal} with no terminal mode. The proof also applies to the interval crystal of Theorem~\ref{B} and, with a condition on the law, to the tuned one. We resume the P numbering.
+
+\begin{mainthm}[A lower bound for iid disorder]\label{G}
+
+Fix a finite radius $r$. Choose the balanced material for perturbation diameter $2r$ and take $\epsilon>0$ so small that $(2r+1)^3\epsilon$ is within its homogeneous local norm allowance. At each lattice site place an iid Hermitian interaction $V_x$ on its translated radius-$r$ neighbourhood, with $\|V_x\|\le\epsilon$. The common law can be discrete, continuous, singular, or supported away from zero. There is no commutation or centering condition. With probability tending to one as $L\to\infty$, for every $1\le\beta\le2$ there exist a write $E$ taking $I_2/2$ to the full disordered Gibbs state and one readout $D$ satisfying
+\begin{equation*}
+\sup_{0\le t\le c(\log L/\log\log L)^\nu}
+\|D T_t E-\mathrm{id}_2\|_\diamond
+\le C(\log L/\log\log L)^{-\nu},\tag{P24}\label{eq:i24}
+\end{equation*}
+for some $\nu>0$. The exceptional probabilities are summable in $L$. The good disorder event works for the whole temperature interval, but the channels may depend on the realization and temperature. This holds for the bath of \Aref{i10} using the actual Hamiltonian and for stationary dynamics with a decomposition as in Theorem~\ref{B} satisfying $\sup_x\sum_{s\ge0} e^{c_0s}\|\mathcal L_{x,s}\|_{\rm cb}\le C_0$, where the summands act on balls of radius $s$ about $x$. This bound per centre is stronger than the total budget of Theorem~\ref{B}. For time-dependent dynamics use the same bounds uniformly. Here $b$ denotes the independently chosen dilation of the balanced material.
+
+\end{mainthm}
+
+The mechanism is a region that is nearly homogeneous in \textbf{the couplings}. It does not ask for a thermal fluctuation that clears a region of excitations at the writing time. Three details are important. A strong exterior need not impose benign boundary conditions. One must average the \emph{number} of poor reading locations before selecting one. A decoder in the centre of a periodic surrogate must be a local observable in the actual material.
+
+\subsection{A deterministic local estimate}\label{sec:i11.1}
+
+Suppose on a cube of side $u$ all interior interactions differ by at most $1/u$ per anchor from translates of one allowed interaction $V_*$. Denote by $\rho$ the restriction of the actual Gibbs state to this cube. Let $\sigma_*$ be the Gibbs state of the \textbf{periodic} cube with uniform change $V_*$. Cut across its boundary, add the periodic closure on the cube and change the interior. The new Hamiltonian is a tensor sum with norm difference $O(u^2)$ since the exterior crossed only a bounded-width boundary and $u^3/u=u^2$. Gibbs relative entropy is at most twice $\beta$ times this difference, by the log partition function variational inequality. Monotonicity under restriction gives
+\begin{equation*}
+D(\rho\|\sigma_*)\le C u^2.\tag{P25}\label{eq:i25}
+\end{equation*}
+The bound allows arbitrary bounded interactions outside the cube, including noncommuting couplings through its faces.
+
+Use \cite[\S14]{crystal}, Positive expansion, Summed weights, and the tilt and seam inequalities. Write $j_*=\lfloor(\log_b u)/4\rfloor$, $v_i=(u/b^i)^3$, $a_i=A_0\gamma^i$, $\gamma=2^{1/4}$. Measure the periodic bare record on both states and conditionally append to each the \textbf{same} auxiliary law of marks given that record under $\sigma_*$. The second distribution is the positive law of DM. The relative entropy of the first from the second is at most \eqref{eq:i25}. Denote these classical laws by $P,Q$. Nothing is asserted about actual marks of $\rho$. Under $Q$,
+\begin{equation*}
+\log\mathbb E_Q e^{a_{j_*} M_{j_*}}
+\le C[(1+j_*)v_{j_*}+u^2].
+\end{equation*}
+Here $M_i$ is the total auxiliary gap mass. For the number $N_i$ of isolated insertions at level $i<j_*$ we also have
+\begin{equation*}
+\log\mathbb E_Q e^{a_i N_i/4}\le C v_i e^{-a_i/4}.
+\end{equation*}
+Indeed condition on the next output. Removing any specified compatible subfamily is allowed. Its tail change costs at most $\log 2$ per insertion, by telescoping. The single-bin activity bound and summation over unordered distinct insertions then bound the factorial moments by $(C v_i e^{-a_i/2})^m$. Expand the exponential in factorial moments. Using just an additive small probability per point in \eqref{eq:i25} would not give this conclusion.
+
+The entropy inequality $\mathbb E_P f\le D(P\|Q)+\log\mathbb E_Q e^f$ now implies
+\begin{equation*}
+\mathbb E_P\frac{M_{j_*}}{v_{j_*}}
+\le C\frac{1+j_*+b^{3j_*}/u}{a_{j_*}},\qquad
+\mathbb E_P\frac{N_i}{v_i}\le C\frac{b^{3i}/u+e^{-a_i/4}}{a_i}.
+\end{equation*}
+For a specified fixed margin at level $l$, the fraction of physical centres with a gap nearby is bounded by
+\begin{equation*}
+C M_{j_*}/v_{j_*}+C\sum_{i=l}^{j_*-1}N_i/v_i .
+\end{equation*}
+Follow a residual gap until it is removed or reaches $j_*$. Its distance in current units to the same point stays bounded by projection containment. An isolated component has bounded diameter, so its influence on the count is at most $C b^{3i}$ physical points. For the final gaps use a unit net. The bare gaps are contained in the auxiliary ones by \cite[\S15]{crystal}, Comparison of the two repairs. This is deterministic for the appended marks. Put $\theta=(\log_b\gamma)/8$. The expected fraction of bad bare centres is at most
+\begin{equation*}
+C(u^{-\theta}+e^{-c a_l}).\tag{P26}\label{eq:i26}
+\end{equation*}
+In particular this holds, up to a constant factor, when averaging over the central half cube.
+
+\subsection{Genuine local operators and the channel}\label{sec:i11.2}
+
+Set $j=\lfloor(\theta/100)\log_b u\rfloor$ and use \eqref{eq:i26} with $l=j-1$ and the good margin of \cite[\S15]{crystal}, Support and one-sided commutation. There is a \textbf{deterministic} centre in the central half with failure probability $q\le C u^{-\theta}$ under $\rho$. The bare test is local there. Indeed the capped local searches, gaps and acceptance are computed within $C_b b^j$ by summing the radii of the earlier stages. The three partial qubit matrices $O_i$ and their acceptance projector have that support by the same lemma. They therefore define operators of the whole sample, with the same identities
+\begin{equation*}
+[M,O_i]P_{\rm good}=0
+\quad\text{for arbitrary matrices in balls of radius } b^{j/2}.
+\end{equation*}
+All operators needed for a ball meeting the support embed without touching the periodic surrogate seam. For one crossing the outside of the cube take matrix coefficients there, or use disjointness. The qubit algebra on acceptance and the decoder returning $I/2$ on rejection extend by identity on the exterior.
+
+For clarity here is the conversion, using the \textbf{actual} $\sigma$. A local generator summand annihilating identity is a sum of maps $A\mapsto U A V$ with $\sum UV=0$. A short such term on $O_i$ vanishes on the right of $P_{\rm good}$. Estimate by its map norm times $\sqrt q$, without paying for the expansion in matrices. Disjoint terms vanish. Longer terms use the spatial tails. With $a=b^j$ this gives
+\begin{equation*}
+\|\mathcal L O_i\|_\sigma+\|[H,O_i]\|_\sigma
+\le C a^3\sqrt q+C e^{-c\sqrt a}=:\Delta=O(u^{-0.47\theta}).
+\end{equation*}
+Individual terms may first be made to annihilate identity by subtracting left multiplication by their value at identity. Stationary unital Schwarz contraction and integration give observable drift $\le t\Delta$. The commutator integral for the Gibbs exponential gives $\|[\sigma,O_i]\|_1\le\beta\Delta$ by interpolation between the two endpoints using anti-Hermiticity. The commutator of the other two Paulis gives $|\operatorname{Tr}\sigma O_i|\le C\Delta$. Extending $O_i$ by identity on rejection and applying the square-root trace inequality for positive matrices gives $\|[\sqrt\sigma,O_i]\|_2\le C(\sqrt\Delta+\sqrt q)$ in Hilbert--Schmidt norm.
+
+Explicitly take the normalized Choi state
+\begin{equation*}
+\begin{gathered}
+\omega=2(I\otimes\sqrt\sigma)(\mathrm{id}\otimes D^*)(\Phi)
+(I\otimes\sqrt\sigma),\\
+\widehat\omega=\frac{\omega+[(1+s)I/2-\rho_R]\otimes\sigma}{1+s},
+\quad \rho_R=\operatorname{Tr}_{\rm mat}\omega,\ s=2\|\rho_R-I/2\|.
+\end{gathered}
+\end{equation*}
+The added numerator is positive, $s=O(\Delta)$, and the marginals are exactly $I/2$ and $\sigma$. The Bell expansion against the three $O_i$ gives infidelity $\le C(\sqrt q+\sqrt\Delta+t\Delta)$, by replacing each sandwich with $\sigma O_i$ and using the weighted drift. Diamond distance is at most four times the square root of this bound. This proves simultaneous error $O(u^{-\theta/100})$ through time $u^{\theta/100}$ with a single pair of channels. The finite-linewidth example is local for the general Hamiltonian by the Gaussian and sine-transform Lieb--Robinson estimates of \cite[\S16]{crystal}, which require only uniform local bounds. The argument never dephases the actual Gibbs state during storage.
+
+\subsection{Finding the cube}\label{sec:i11.3}
+
+The perturbation space per anchor has a fixed finite real dimension $p$. A norm cover by $(C u)^p$ sets of diameter $1/u$ gives one set of probability at least $(C u)^{-p}$. Take $V_*$ in that set in the allowed ball. There is no regularity assumption on the distribution. Take
+\begin{equation*}
+u=\left\lfloor(c_1\log L/\log\log L)^{1/3}\right\rfloor .
+\end{equation*}
+For sufficiently small fixed $c_1$, all the anchors of any one cube fall in this set with probability at least $L^{-1}$. There are $\Omega((L/u)^3)$ independent disjoint trials. Failure has probability at most $\exp(-c L^2/u^3)$. The first successful cube supplies the hypothesis of \Aref{i11.1}. This gives \eqref{eq:i24} with $\nu=\theta/300$, also almost surely eventually for any coupling of these size laws by summability. The event is entirely about the realized material. An encoder may choose the best centre by the perturbed Gibbs probabilities. The bound allows unlimited computation for this choice and the exact write.
+
+\subsection{Tuned and interval crystals}\label{sec:i11.4}
+
+The same argument gives a comparison on the \textbf{very same tuned material as Theorem~\ref{E}}. Assume $\beta=1$ and that zero belongs to the support of the bounded iid law. Take $V_*=0$. For the quantitative rate \eqref{eq:i24} it suffices that $\Pr(\|V_x\|\le 1/u)\ge c u^{-p'}$ for some finite $p'$. This includes an atom at zero and ordinary full-dimensional noise with density bounded below near zero. With no mass-rate assumption one still gets a diverging time. Choose $u=u(L)\to\infty$ sufficiently slowly that $u\le(\log L)^{1/3}$ and $\Pr(\|V_x\|\le 1/u)^{u^3}\ge L^{-1}$. Every fixed $u$ eventually qualifies.
+
+Here are the changes to the proof. Use the tuned bare law, with no marks. At $j_*=\lfloor(\log_b u)/4\rfloor$ use \eqref{eq:i2} and tilt by $a_{j_*}(M_{j_*}+\alpha\sum\zeta)$. As in \cite[\S11]{crystal}, the log unnormalized moment is at most $C_b(1+j_*+\mu^{j_*})v_{j_*}$. For the denominator fit a terminal witness at $h=\lfloor(\log_b u)/3\rfloor$ using the two lengths $b^h$ and $b^h+(b^h-1)/(b-1)$. Their difference is a unit modulo $b^h$ and $u/b^{2h}\to\infty$, so a nonnegative fit exists. Its marker sum at $j_*$ is at most $v_{j_*}(\gamma/b^3)^{h-j_*}$. The log lower bound after summing lower insertions is thus
+\begin{equation*}
+-C_b(1+\mu^{j_*})v_{j_*}
+-\alpha a_{j_*} v_{j_*}(\gamma/b^3)^{h-j_*}.
+\end{equation*}
+This is precisely the argument of the pressure comparison there, at the shallower depths required by \eqref{eq:i25}. The expected bad fraction at the comparison scale is polynomially small since $\mu<\gamma$. For descent, a terminal cell, as well as a gap, either lies in a box overwritten by an isolated repair or creates a gap at the next level. Include both in \eqref{eq:i26}. Use any sufficiently small positive $\theta$ in place of the balanced value.
+
+For both constructions with terminals, apply \eqref{eq:i26} at $l=j$ and $l=j-1$. Average the sum of the two failure probabilities over centres before choosing a single centre. The bound changes only by a constant factor. A full active array can project to a full terminal array, so activity at the finer scale alone would be insufficient. The seed in the tuned printer is in a block of the selected level, so the support radius gains a fixed factor $b$. For the local operator assertion choose acceptance with a fixed filled active margin at level $j$ and goodness as the intersection of this acceptance event with a much larger filled active margin at $j-1$, including the entire inverse image of the acceptance test and the edit collar. The proof in \cite[\S8]{crystal}, One-edit property, propagates a ball of changed data and matrix support by $z\mapsto z/b+20D$. This estimate does not depend on how many entries changed in the starting ball. Capped searches and the spatially stored cut are the reason. At $j-1$ a radius $b^{j/2}$ edit is in the permitted small puncture for large $j$. On the good input every resulting local hole heals in isolation to the same array. The common-puncture identification on the actual syndrome leaves the continuing qubit unchanged. A distant single-site matrix intertwines both accepted blocks or both rejected blocks, giving exact support by commutation with the whole distant algebra, as in \cite[\S11]{crystal}. This verifies the local hypotheses of \Aref{i11.2}. Neither terminal part of this argument asks for a permanently empty microscopic patch.
+
+For the interval material \eqref{eq:r26} of \Aref{r8}, the same conclusion holds throughout the band for every sufficiently small bounded iid law of the prescribed range. Here the signed estimate takes the place of the tuned estimate.
+
+For verification, set $b$ in the cube argument equal to the interval dilation $\lambda$ and use $g=\sqrt2$ for $\gamma$. At $j_*=\lfloor\log_\lambda(u)/4\rfloor$ the upper tilted sum in \eqref{eq:r16} with \Aref{r8.3} and the lower witness in \eqref{eq:r15} give
+\begin{equation*}
+\log\mathbb E_Q \exp(c g^{j_*} M_{j_*})
+\le C[(1+j_*)v_{j_*}+U_*].
+\end{equation*}
+The same unavoidable price cancels. Indeed the witness depth $k_0$ lies between $\frac12\log_\lambda u-O(1)$ and $\log_\lambda u+O(1)$ and exceeds $j_*$. The lower bound is evaluated at $j_*$ directly by inflating that witness. Its term $U_*=g^{k_0}(u/\lambda^{k_0})^3$ is $o(u^2)$ since $g<\lambda$. The constants for the bounded pure terms cost $C v_{j_*}$ even when the depth difference grows, by \eqref{eq:r10}. For $l=j,j-1<j_*$ use the same descent as for the tuned material. An unremoved terminal at $l$ forces a gap at $l+1$, so only gaps need be counted at $j_*$. The single-insertion bound \eqref{eq:r12} is a sum of activity suprema, so the same deletion and factorial moment argument works. Use the two ordinary geometries of \Aref{r7.1} for the actual channel. Good auxiliary active interiors imply the identical bare active interiors. The local radius recursion has denominator $\lambda$ and bounded additive constant, which gives the local version of the one-edit argument exactly as for the tuned seed. The positive law used for this comparison is only the one of the \emph{homogeneous surrogate}. Thus this extension does not assume the signed insertion cancellations survive nonuniform perturbations.
+
+Conversely, the deterministic input to \Aref{i11} needs only one growing cube with the indicated total deviation $O(u^2)$ from a permitted homogeneous surrogate. It places no probabilistic assumption on its exterior. This explains why rare favourable regions give a meaningful positive result for iid fields, whereas the large \textbf{thermal} regions of \Aref{i7}--\Aref{i9} in a periodic \textbf{sample} do not. In the former, the couplings identifying the good region are fixed throughout the storage experiment. In the latter, a quantum observable that selected a large component must itself be compatible with local changes of the component. Equations \eqref{eq:i16}--\eqref{eq:i21} charge this compatibility.
+
+% END OPTIONAL PERIODIC FIELD RESULTS
